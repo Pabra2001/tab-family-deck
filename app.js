@@ -411,33 +411,33 @@ function getAdById(id) {
 }
 
 const OUTFIT_GALLERY = [
-  { key: 'founder', img: './assets/cast/tab-founder.png', classic: true, who: 'Daniel · Managing partner, Midtown', voice: '“Board deck’s in their inbox. You’ve got eleven minutes before the car’s downstairs.”' },
-  { key: 'chef', img: './assets/cast/tab-chef.png', classic: true, who: 'Mateo · Private chef, Carroll Gardens', voice: '“Duck legs came in early from Hudson Valley. Want me to hold the menu till six?”' },
-  { key: 'garden', img: './assets/cast/tab-garden.png', classic: true, who: 'Claire · Landscape designer, Hudson', voice: '“Frost warning dipped to 31 tonight—bring the figs inside before dark.”' },
-  { key: 'music', img: './assets/cast/tab-music.png', classic: true, who: 'Toby · Record buyer, Bushwick', voice: '“Japanese pressing of that Sade LP just hit Discogs under forty. Move quick.”' },
-  { key: 'nana', img: './assets/cast/tab-nana.png', classic: true, who: 'Ruth · 78, lives in Queens', voice: '“Dr. Patel moved to Thursday, sweetheart. Same driver, same coat, nothing to rush.”' },
-  { key: 'pajama', img: './assets/cast/tab-pajama.png', classic: true, who: 'Sasha · Pediatric ER nurse', voice: '“Notifications off till four. Sleep—I’ll wake you if the shift board changes.”' },
-  { key: 'rain', img: './assets/cast/tab-rain.png', classic: true, who: 'Owen · Bike courier turned florist', voice: '“Sideways rain on Bedford. Switched the peonies to a van so they don’t drown.”' },
-  { key: 'soccer', img: './assets/cast/tab-soccer.png', classic: true, who: 'Leo · High school track coach', voice: '“Track’s dry at 6 AM. Cleats are by the door and the parent carpool is set.”' },
-  { key: 'ad-lost-luggage', img: './assets/cast/ad-lost-luggage.png', who: 'Marcus · Keynote speaker, on the road', voice: '“Delta missed the transfer. Claim’s filed and a 40R blazer is already heading to your room.”' },
-  { key: 'ad-concert-drop', img: './assets/cast/ad-concert-drop.png', who: 'Jules · Lives for live sets', voice: '“Secret Brooklyn Steel show tonight—grabbed two floor spots and texted Alex.”' },
-  { key: 'ad-fashion-emergency', img: './assets/cast/ad-fashion-emergency.png', who: 'Camille · Art advisor, Tribeca', voice: '“Someone else is in that dress. Two backups in your size are already on a courier.”' },
-  { key: 'ad-ceramic-mug', img: './assets/cast/ad-ceramic-mug.png', who: 'Sora · Ceramicist, Greenpoint', voice: '“Wave one’s gone. I paused the ad spend so you can just stay at the wheel.”' },
-  { key: 'ad-studio-handoff', img: './assets/cast/ad-studio-handoff.png', who: 'Elena · Brand director, SoHo', voice: '“Files exported, invoice out, corner booth at Balthazar at eight. Go celebrate.”' },
-  { key: 'ad-hudson-weekend', img: './assets/cast/ad-hudson-weekend.png', who: 'Sam & Ari · Five years this Friday', voice: '“Glass cabin’s booked and Clara has Barnaby. Just don’t tell Ari about dinner.”' },
-  { key: 'ad-sunday-vinyl', img: './assets/cast/ad-sunday-vinyl.png', who: 'Nico · Hosts eight every Sunday', voice: '“Burrata’s twenty minutes out, pet-nat’s chilling, and the courtyard playlist is queued.”' },
-  { key: 'ad-house-bills', img: './assets/cast/ad-house-bills.png', who: 'Ben · Bed-Stuy brownstone', voice: '“Split utilities four ways and talked Xfinity down forty bucks. Zero awkward texts.”' },
-  { key: 'ad-kyoto-trip', img: './assets/cast/ad-kyoto-trip.png', who: 'Mina · Planner of the group chat', voice: '“We’re actually going. Ryokan’s locked and your window seats on the Shinkansen are saved.”' },
-  { key: 'ad-birthday-box', img: './assets/cast/ad-birthday-box.png', who: 'Hannah · Sister lives in Austin', voice: '“NYC bagels hit her porch before she wakes up. Call at nine—she’s an hour behind.”' },
-  { key: 'ad-chicago-closeout', img: './assets/cast/ad-chicago-closeout.png', who: 'David · Consultant, 40 flights a year', voice: '“Receipts scanned, holds cleared, Finance copied. No spreadsheets tonight.”' },
-  { key: 'ad-big-sur', img: './assets/cast/ad-big-sur.png', who: 'Rory · Out of the city by Friday noon', voice: '“Top-down weather past Carmel. Keys wait at the lot and sunset’s at 6:34.”' },
-  { key: 'ad-family-audit', img: './assets/cast/ad-family-audit.png', who: 'Priya · Runs the five-line plan', voice: '“Found $120 a month hiding in phone and car bills. Moved it straight to savings.”' },
-  { key: 'ad-sunday-brunch', img: './assets/cast/ad-sunday-brunch.png', who: 'Grace · Three generations, one table', voice: '“Patio for seven with a highchair, berry cake paid, and Nana’s car arrives at eleven.”' },
-  { key: 'ad-snow-day', img: './assets/cast/ad-snow-day.png', who: 'Rachel · Working mom, Montclair', voice: '“School’s closed. Pushed your nine to Zoom and hot cocoa’s already on the porch.”' },
-  { key: 'ad-maya-hire', img: './assets/cast/ad-maya-hire.png', who: 'Kenji · Seed-stage founder', voice: '“Maya signed. MacBook ships pre-loaded today so she’s pushing code Monday morning.”' },
-  { key: 'ad-coat-popup', img: './assets/cast/ad-coat-popup.png', who: 'Noemi · Independent coat label', voice: '“Milan shipment stalled—shifted thirty coats from SoHo and got Porto Loom on overnight air.”' },
-  { key: 'ad-malibu-surf', img: './assets/cast/ad-malibu-surf.png', who: 'Kai · Dawn patrol before 9 AM calls', voice: '“Four-foot clean swell at Surfrider. Alarm’s set for 5:15 and your 3/2 wetsuit is dry.”' },
-  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Buyer cleared for the Leica lens. Label’s printed—drop it at UPS on your walk.”' }
+  { key: 'founder', img: './assets/cast/tab-founder.png', classic: true, who: 'Daniel · Midtown partner', voice: '“You’re about to say yes to another 7 PM dinner you’ll hate. Want me to be the bad guy?”' },
+  { key: 'chef', img: './assets/cast/tab-chef.png', classic: true, who: 'Mateo · Private chef, Brooklyn', voice: '“If you buy grocery-store basil one more time I’m locking your card. The good stuff’s on the way.”' },
+  { key: 'garden', img: './assets/cast/tab-garden.png', classic: true, who: 'Claire · Landscape designer, Hudson', voice: '“The figs are sulking again and it’s hitting 31 tonight. Bring them in before they make it my problem.”' },
+  { key: 'music', img: './assets/cast/tab-music.png', classic: true, who: 'Toby · Vinyl obsessive, Bushwick', voice: '“Don’t tell anyone I found this, okay? Mint Japanese pressing of Sade just popped up for thirty-eight bucks.”' },
+  { key: 'nana', img: './assets/cast/tab-nana.png', classic: true, who: 'Ruth · 78, lives in Queens', voice: '“Good morning, lovely. Take your time with the tea—Marcus isn’t downstairs for another hour.”' },
+  { key: 'pajama', img: './assets/cast/tab-pajama.png', classic: true, who: 'Sasha · Pediatric ER nurse', voice: '“Hey. Put the phone down. Everybody can wait till four, I’ve got the door.”' },
+  { key: 'rain', img: './assets/cast/tab-rain.png', classic: true, who: 'Owen · Florist on a cargo bike', voice: '“Yeah no, you’re not biking through sideways rain with eighty peonies. I got you a van.”' },
+  { key: 'soccer', img: './assets/cast/tab-soccer.png', classic: true, who: 'Leo · High school track coach', voice: '“Up. 5:40. Wet track builds character and you promised the sophomores you wouldn’t bail.”' },
+  { key: 'ad-lost-luggage', img: './assets/cast/ad-lost-luggage.png', who: 'Marcus · Always on a flight', voice: '“Delta lost your bag again. Relax—you’re not doing a keynote in sweatpants on my watch.”' },
+  { key: 'ad-concert-drop', img: './assets/cast/ad-concert-drop.png', who: 'Jules · Lives for live sets', voice: '“STOP EVERYTHING. Parcels secret show at Brooklyn Steel tonight. Tell me I’m grabbing two.”' },
+  { key: 'ad-fashion-emergency', img: './assets/cast/ad-fashion-emergency.png', who: 'Camille · Art advisor, Tribeca', voice: '“Tragedy averted—yes, she’s wearing your dress, and no, you will not be caught dead in a twin moment.”' },
+  { key: 'ad-ceramic-mug', img: './assets/cast/ad-ceramic-mug.png', who: 'Sora · Ceramicist, Greenpoint', voice: '“Your mugs vanished in twelve minutes, you weird genius. Stay muddy—I’ll handle the internet.”' },
+  { key: 'ad-studio-handoff', img: './assets/cast/ad-studio-handoff.png', who: 'Elena · Brand director, SoHo', voice: '“You survived another rebrand without crying in a cab. Corner booth at Balthazar is yours at eight.”' },
+  { key: 'ad-hudson-weekend', img: './assets/cast/ad-hudson-weekend.png', who: 'Sam & Ari · Five years Friday', voice: '“Cabin’s booked, dog’s covered, and my lips are sealed about dinner. Try to act normal till Friday.”' },
+  { key: 'ad-sunday-vinyl', img: './assets/cast/ad-sunday-vinyl.png', who: 'Nico · Sunday dinner host', voice: '“Eight people, zero chill, three bottles of pet-nat. Tell me we’re starting with Italian disco.”' },
+  { key: 'ad-house-bills', img: './assets/cast/ad-house-bills.png', who: 'Ben · Bed-Stuy brownstone', voice: '“Relax, I already shook down your roommates for electric so you don’t have to send the passive-aggressive text.”' },
+  { key: 'ad-kyoto-trip', img: './assets/cast/ad-kyoto-trip.png', who: 'Mina · Group chat general', voice: '“Three years of ‘we should totally go to Japan’ and I finally made them put cards down. You’re welcome.”' },
+  { key: 'ad-birthday-box', img: './assets/cast/ad-birthday-box.png', who: 'Hannah · Sister lives in Austin', voice: '“Bagels are great and all, but actually pick up the phone at nine—she misses your voice.”' },
+  { key: 'ad-chicago-closeout', img: './assets/cast/ad-chicago-closeout.png', who: 'David · 40 flights a year', voice: '“I know you were gonna lose that steakhouse receipt in your blazer pocket forever. Already handled it.”' },
+  { key: 'ad-big-sur', img: './assets/cast/ad-big-sur.png', who: 'Rory · Escapes every Friday', voice: '“Forget the 101. Take the coast road, drop the top past Carmel, and don’t look at Slack till Monday.”' },
+  { key: 'ad-family-audit', img: './assets/cast/ad-family-audit.png', who: 'Priya · Five-line family CFO', voice: '“T-Mobile thought they could sneak another $65 past us. Cute. I already moved the savings.”' },
+  { key: 'ad-sunday-brunch', img: './assets/cast/ad-sunday-brunch.png', who: 'Grace · Three generations, one table', voice: '“Highchair for Leo, sunny spot for Nana, cake nobody had to bake at midnight. Breathe—you’re good.”' },
+  { key: 'ad-snow-day', img: './assets/cast/ad-snow-day.png', who: 'Rachel · Working mom, Montclair', voice: '“Snow day. Your 9 AM can deal with a toddler cameo, and yes, I already ordered the extra marshmallows.”' },
+  { key: 'ad-maya-hire', img: './assets/cast/ad-maya-hire.png', who: 'Kenji · Seed-stage founder', voice: '“She signed!! Let’s actually look like a real company by Monday—laptop’s already on a truck.”' },
+  { key: 'ad-coat-popup', img: './assets/cast/ad-coat-popup.png', who: 'Noemi · Independent coat label', voice: '“Milan customs is being dramatic again. Don’t panic—I already raided SoHo stock and found us a backup mill.”' },
+  { key: 'ad-malibu-surf', img: './assets/cast/ad-malibu-surf.png', who: 'Kai · Dawn patrol before work', voice: '“Clean four-foot sets at Surfrider and zero wind. Tell your 9 AM you’re ‘in transit.’”' },
+  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Guy buying your 35mm lens actually shoots Portra and didn’t lowball you. Miracle. Ship it before he ghosts.”' }
 ];
 
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
@@ -1373,6 +1373,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFamilies();
   renderPersonaExhibit();
   initComparisonPlayer();
-  initEconControls();
   refreshLivingTabs();
 });
