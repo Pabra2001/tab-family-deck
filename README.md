@@ -8,15 +8,15 @@ Interactive executive presentation for **Tab Family** (`tab.bot`) — reintroduc
 ## Narrative Architecture (6 Chapters + Closing Ecosystem)
 
 1. **Opening Hero** — Unified `Tab Family.` + `“Can you keep tabs on that?”` lockup beside an interactive 9-character living Tab constellation (`initLivingTabs()` gaze tracking, blinking, hover/click delight) and philosophy-first introduction opening naturally from a Family of One to shared life.
-2. **01 / Continuity (`#system`)** — *One product. An entire world around it.* Architectural relationship diagram (`Tab Identity` → `Tab World` + `Tab People` → `15-second films` → `Tab Family`) paired with the preserved 5-part continuity strip, everyday idiom strip, and transition bridge into people and lives.
-3. **02 / The people and the families (`#structures`)** — *Every life takes a different shape.* Separates three distinct levels of personalization (`Family Structure`, `Individual Archetype`, `Personalized Tab`) across all 6 preserved structures (`Family of One` through `Founder Household`), allowing visitors to explore distinct people inside each structure and jump straight to related films in the Screening Room. Followed by the **Identity and personalization** exhibit demonstrating 4 dimensions (`Appearance`, `Communication`, `Context`, `Execution`) with authentic living Tab characters.
-4. **03 / The possibilities (`#ads`)** — *What does intelligence look like?* Creative-intent introduction, 4-stage **Anatomy of a Tab film** (`0:00–0:15`, supporting both reactive requests and proactive observations), **Fixed vs. Adaptive** comparison, 6-step **Research & Production Architecture**, and the **Expanded 12-Film Screening Room** with world filters (`All`, `Lifestyle`, `Culture`, `Business`, `Travel`, `Finance`, `Care`, `Shared life`) and three inspection modes (**Watch**, **Creative breakdown**, and **Execution breakdown** with paused frame inspection and verified math/operational ledgers).
+2. **01 / Continuity (`#system`)** — *One product. An entire world around it.* Architectural relationship diagram (`Tab Identity` → `Tab World` + `Tab People` → `Tab Ads` → `Tab Family`) paired with the preserved 5-part continuity strip, everyday idiom strip, and transition bridge into people and lives.
+3. **02 / The people and the families (`#structures`)** — *Every life takes a different shape.* Separates three distinct levels of personalization (`Family Structure`, `Individual Archetype`, `Personalized Tab`) across all 6 preserved structures (`Family of One` through `Founder Household`), allowing visitors to explore distinct people inside each structure and jump straight to related Tab Ads in the Screening Room. Followed by the **Identity and personalization** exhibit demonstrating 4 dimensions (`Appearance`, `Communication`, `Context`, `Execution`) with authentic living Tab characters.
+4. **03 / The possibilities (`#ads`)** — *What does intelligence look like?* Creative-intent introduction, 4-stage **Anatomy of a Tab Ad** (`0:00–0:15`, supporting both reactive requests and proactive observations), **Fixed vs. Adaptive** comparison, 6-step **Research & Production Architecture**, and the **Expanded 12-Ad Screening Room** with world filters (`All`, `Lifestyle`, `Culture`, `Business`, `Travel`, `Finance`, `Care`, `Shared life`) and three inspection modes (**Watch**, **Creative breakdown**, and **Execution breakdown** with paused frame inspection and verified math/operational ledgers).
 5. **04 / The integration (`#integration`)** — *Life is shared. Intelligence should understand that.* Conceptual **Relationship Architecture** diagram (`Tab Family` → individual members with private boundaries → permissioned shared context), grounded competitive framing (**Tab Family** vs. **OpenAI · Dots**, **Meta · Muse**, **Instinct**), creative specificity spotlight (`Coat Pop-Up Rescue`), and 3 product pillars.
 6. **05 / Unit economics (`#economics`)** — *A service that grows with the people who use it.* Modeled Base + Per-Seat economics (`$200` base + `+$85` full + `+$35` care/light + optional `+$100` Ops Pool) with uncapped seat scaling, explicit **hardware amortization ($3.50/seat/month)** toggle, **usage intensity sensitivity** (`Light`, `Baseline`, `Heavy`), COGS-vs-profit visual bar, and live-synced configuration table. All figures are explicitly framed as modeled planning assumptions.
 7. **06 / Physical expansion (`#wearables`)** — *A presence beyond the screen.* Emotional narrative leading into the fiber-equipment service-kit analogy, **Digital-to-Physical Archetype Continuity** mapping, preserved Service Kit unboxing, 10-variant dressed OLED modular palette, and 38mm carry diptychs.
 8. **Closing Ecosystem Synthesis (`#ecosystem`)** — Radial hub-and-spoke composition built from official Tab assets and the living eye-tracking engine, uniting all six dimensions around *“As many Tabs as there are ways to live.”*
 
-## Film Library (`assets/videos/` — 12 Rendered 15s Films)
+## Tab Ad Library (`assets/videos/` — 12 Rendered Tab Ads)
 
 - `01-family-of-one` — **7:15 AM Deal-Day Reset** (Travel / Business · Coordination)
 - `02-sunday-for-eight` — **Sunday Courtyard for Eight** (Shared life / Lifestyle · Coordination)
@@ -35,11 +35,11 @@ Interactive executive presentation for **Tab Family** (`tab.bot`) — reintroduc
 
 - `index.html` — Full 6-chapter + closing synthesis semantic markup
 - `styles.css` — Stone-ivory (`#f0efeb`) editorial design system (`P052-Roman` serif display + `Inter` body + architectural 1px hairlines, responsive down to 360px)
-- `app.js` — Family & archetype explorer, personalization exhibit, 12-film Screening Room with 3 inspection modes, expanded unit economics modeler, and dynamic `initLivingTabs()` gaze engine
+- `app.js` — Family & archetype explorer, personalization exhibit, 12-ad Screening Room with 3 inspection modes, expanded unit economics modeler, and dynamic `initLivingTabs()` gaze engine
 - `assets/brand/` — Official Tab face (`tab-face.png`), typography (`P052-Roman.otf`, `Inter-Latin.woff2`), and reference artwork
 - `assets/cast/` — 8 transparent costumed Tab character PNGs
 - `assets/logos/` — Product-specific agent marks (`openai-dots.png`, `meta-muse.svg`, `instinct-stickman.png`)
-- `assets/videos/` — 12 compressed web-optimized 15-second preview MP4s + Act-2 poster JPGs
+- `assets/videos/` — 12 compressed web-optimized Tab Ad preview MP4s + Act-2 poster JPGs
 - `assets/wearables/` — Approved Service Kit unboxing, Dressed Modular OLED Palette, and 38mm carry diptychs
 
 ## Standing Creative & Brand Guardrails

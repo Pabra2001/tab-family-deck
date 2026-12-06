@@ -798,7 +798,7 @@ const ADS = [
     creativeSummary: {
       costume: 'Active Field 1:1 fitted terrycloth sweatband & striped knit collar',
       grammar: 'Golden-hour coastal courier portal culminating in a native iMessage Tapback from Maya',
-      visualPremise: 'Bridges work deadlines and family life inside one 15-second arc ending on a joyful human reaction.',
+      visualPremise: 'Bridges work deadlines and family life inside one Tab Ad ending on a joyful human reaction.',
       heroMoment: 'Hinged Malibu 4 PM Confirmation Pass transitions into Maya’s candid portrait and springing ❤️ Tapback.'
     },
     executionSummary: {
@@ -1035,7 +1035,7 @@ function syncVideoUi() {
   const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 15.0;
 
   if (timeEl) timeEl.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
-  if (playBtn) playBtn.textContent = video.paused ? 'Play 15s film' : 'Pause';
+  if (playBtn) playBtn.textContent = video.paused ? 'Play Tab Ad' : 'Pause';
 
   if (hintEl) {
     if (activeInspectMode === 'watch') {
@@ -1088,7 +1088,7 @@ function renderFilmCatalog() {
   if (!catalogEl) return;
 
   const visible = getFilteredAds();
-  if (countEl) countEl.textContent = `${visible.length} ${visible.length === 1 ? 'film' : 'films'}`;
+  if (countEl) countEl.textContent = `${visible.length} ${visible.length === 1 ? 'Tab Ad' : 'Tab Ads'}`;
 
   catalogEl.innerHTML = visible.map((a) => `
     <button type="button" class="catalog-row" aria-pressed="${a.id === activeAdId}" data-ad-pick="${a.id}">
@@ -1144,7 +1144,7 @@ function renderDirectorNotes() {
     const recHtml = rec ? `
       <div class="reconciliation-card">
         <div class="rec-head">
-          <span>Verified reconciliation depicted in film</span>
+          <span>Verified reconciliation depicted in Tab Ad</span>
           <strong>${rec.annualTotal}</strong>
           <small>${rec.monthlyTotal}</small>
         </div>
