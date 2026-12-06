@@ -459,23 +459,7 @@ function renderFamilies() {
   `).join('');
 
   showcaseEl.innerHTML = `
-    <div class="family-ad-col">
-      <div class="ad-video-frame family-video-frame">
-        <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" controls playsinline preload="auto"></video>
-      </div>
-      <div class="player-bar">
-        <div class="player-bar-top">
-          <button type="button" id="family-ad-play">Play Tab Ad</button>
-          <span id="family-ad-time">0.0s / 15.0s</span>
-        </div>
-        <div class="family-ad-meta">
-          <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
-          <small>${ad.apps}</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="family-detail-col">
+    <div class="family-header-band">
       <div class="family-head-inline">
         <h3>${fam.title}</h3>
         <span class="family-meta-pill">${fam.meta}</span>
@@ -493,8 +477,10 @@ function renderFamilies() {
           `).join('')}
         </div>
       </div>
+    </div>
 
-      <div class="archetype-detail-card">
+    <div class="archetype-detail-card is-contained">
+      <div class="arch-card-info">
         <div class="arch-card-head">
           <button type="button" class="arch-living-tab" data-living-tab="${arch.tabKey}" aria-label="${arch.name} Tab">
             <img src="${arch.tabImg}" alt="${arch.name} Tab">
@@ -511,11 +497,30 @@ function renderFamilies() {
             <dt>What Tab handles</dt>
             <dd>${arch.coordinates}</dd>
           </div>
+          <div>
+            <dt>Apps coordinated</dt>
+            <dd>${ad.apps}</dd>
+          </div>
         </dl>
 
         <div class="family-thread">
           <div class="imsg-blue">${arch.msgUser}</div>
           <div class="imsg-gray">${arch.msgTab}</div>
+        </div>
+      </div>
+
+      <div class="family-ad-col">
+        <div class="ad-video-frame family-video-frame">
+          <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" controls playsinline preload="auto"></video>
+        </div>
+        <div class="player-bar">
+          <div class="player-bar-top">
+            <button type="button" id="family-ad-play">Play Tab Ad</button>
+            <span id="family-ad-time">0.0s / 15.0s</span>
+          </div>
+          <div class="family-ad-meta">
+            <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
+          </div>
         </div>
       </div>
     </div>

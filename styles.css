@@ -639,21 +639,40 @@ main > section {
   box-shadow: inset 0 -2px var(--ink);
 }
 
-/* Chapter 02: Six Family Structures with Inline Person-Paired Tab Ads */
+/* Chapter 02: Six Family Structures with Description First + Contained Inline Tab Ad */
 .family-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.family-header-band {
+  max-width: 78ch;
+}
+
+.archetype-detail-card.is-contained {
+  margin-top: 0;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  background: var(--exhibit);
+  border-radius: clamp(14px, 1.6vw, 22px);
   display: grid;
-  grid-template-columns: minmax(290px, 380px) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4.5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+  gap: clamp(1.5rem, 4vw, 3.25rem);
   align-items: start;
+}
+
+.arch-card-info {
+  display: flex;
+  flex-direction: column;
 }
 
 .family-ad-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .family-video-frame {
-  max-width: 380px;
+  max-width: 340px;
 }
 .family-ad-meta {
   font-size: 0.82rem;
@@ -661,12 +680,6 @@ main > section {
   line-height: 1.4;
 }
 .family-ad-meta strong { color: var(--ink); font-weight: 640; }
-.family-ad-meta small {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--quiet);
-  margin-top: 2px;
-}
 
 .family-head-inline {
   display: flex;
@@ -3265,7 +3278,7 @@ footer.mast-foot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 3.5vw, 2.5rem);
   }
-  .editorial, .family-spread, .ad-reel-layout, .screening-room, .screening-room-v2, .econ-two-col, .modeler-grid, .flatlay-spread, .integration-pillars, .integration-lead-quote, .wearables-kit-spread, .palette-head, .wearables-lifestyle-grid, .persona-stage, .anatomy-head, .fixed-adaptive-grid, .creative-compare-card { grid-template-columns: 1fr; }
+  .editorial, .family-spread, .archetype-detail-card.is-contained, .ad-reel-layout, .screening-room, .screening-room-v2, .econ-two-col, .modeler-grid, .flatlay-spread, .integration-pillars, .integration-lead-quote, .wearables-kit-spread, .palette-head, .wearables-lifestyle-grid, .persona-stage, .anatomy-head, .fixed-adaptive-grid, .creative-compare-card { grid-template-columns: 1fr; }
   .family-ad-col, .reel-player-col { align-items: center; }
   .reel-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wearables-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
