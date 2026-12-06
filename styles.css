@@ -263,10 +263,10 @@ main > section {
 .intro { margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
 .chapter-copy { max-width: 58ch; }
 
-/* Architectural Horizontal Ruled Strip (Exact .system from tab.css) */
+/* Architectural Horizontal Ruled Strip (4-Part Continuity) */
 .system-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
   padding: 0;
   border-block: 1px solid var(--rule);
