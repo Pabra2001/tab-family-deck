@@ -410,97 +410,6 @@ function getAdById(id) {
   return ADS.find((a) => a.id === id) || ADS[0];
 }
 
-const PERSONAS = [
-  {
-    id: 'executive',
-    name: 'The Executive',
-    subtitle: 'Work, travel, coordination',
-    tabKey: 'founder',
-    tabImg: './assets/cast/tab-founder.png',
-    appearance: 'Architectural matte-black glasses, tailored cashmere styling, calm focused gaze.',
-    communication: 'Concise morning briefings, proactive delay alerts, approval-first summaries before spending.',
-    context: 'Flight seat preferences, dining regulars, board calendar cadence, corporate card & finance contacts.',
-    execution: 'Fly Delta & Nordstrom rush recovery, Expensify/Excel/Ramp reconciliation, DocuSign & Rippling operations.',
-    physical: 'Leather clasp or discreet watch-band mount carrying the live 38mm OLED core.',
-    films: ['lost-luggage', 'chicago-trip-closeout']
-  },
-  {
-    id: 'music-lover',
-    name: 'The Music Lover',
-    subtitle: 'Culture, events, experiences',
-    tabKey: 'music',
-    tabImg: './assets/cast/tab-music.png',
-    appearance: 'Over-ear studio headphones, varsity collar, expressive catchlight reactions.',
-    communication: 'Immediate proactive drop alerts, conversational energy, fast one-tap group plan sharing.',
-    context: 'Favorite artists, Brooklyn & downtown venues, neighborhood restaurants, close concert crew.',
-    execution: 'DICE floor tickets via Apple Pay, Resy pre-show pacing tables, Spotify playlists & iMessage coordination.',
-    physical: 'Mirror-chrome curb-chain belt carabiner clipped to everyday street carry.',
-    films: ['concert-drop-rescue', 'sunday-vinyl-pasta-night']
-  },
-  {
-    id: 'active',
-    name: 'The Active Individual',
-    subtitle: 'Movement, outdoors, rhythm',
-    tabKey: 'soccer',
-    tabImg: './assets/cast/tab-soccer.png',
-    appearance: 'Terrycloth sweatband, striped athletic jersey, high-contrast active voice halo.',
-    communication: 'Early-morning condition checks, hands-free voice prompts, crisp checklist confirmations.',
-    context: 'Weekend coast routes, weather pivots, early-morning routines, gear sizing, and outdoor crew calendars.',
-    execution: 'Airbnb coast houses, Turo pickups, Apple Maps routing, Zoom snow-day shifts, and rapid local couriers.',
-    physical: 'Electric volt-lime running-vest or backpack clip-on with push-to-talk voice halo.',
-    films: ['big-sur-coast-roadtrip', 'snow-day-work-pivot']
-  },
-  {
-    id: 'creative',
-    name: 'The Creative',
-    subtitle: 'Studio, drops, hosting',
-    tabKey: 'chef',
-    tabImg: './assets/cast/tab-chef.png',
-    appearance: 'Personalized studio wardrobe—French toque, gingham neckerchief, or sun hat depending on the day.',
-    communication: 'Proactive supplier alerts, visual status summaries, effortless client handoffs & group splits.',
-    context: 'Pop-up schedules, ceramic & apparel SKUs, Figma brand kits, favorite purveyors, and studio timelines.',
-    execution: 'Shopify inventory shifts, Faire & QuickBooks POs, Meta Ads caps, Klaviyo VIPs, Figma exports & Stripe billing.',
-    physical: 'Expressive bag charm or saddle-leather clasp attached to a studio tote.',
-    films: ['coat-popup-rescue', 'ceramic-mug-restock', 'studio-brand-handoff']
-  },
-  {
-    id: 'grandparent',
-    name: 'The Grandparent',
-    subtitle: 'Care, clarity, independence',
-    tabKey: 'nana',
-    tabImg: './assets/cast/tab-nana.png',
-    appearance: 'Gold wire-rim spectacles, cable-knit cardigan, familiar calm expression.',
-    communication: 'Large-print clarity, unhurried cadence, zero technical jargon, automatic caregiver sync.',
-    context: 'Pharmacy schedule, trusted physicians, preferred drivers, family birthdays and Sunday brunches.',
-    execution: 'CVS $0 copay refills, Zocdoc rescheduling, Uber Reserve door-to-door rides, shared Apple Calendar sync.',
-    physical: 'Simple open-front clip-on or ribbed wrist mount—direct voice access with zero smartphone friction.',
-    films: ['nana-thursday-care-sync', 'three-gen-sunday-brunch']
-  }
-];
-
-function openFamilyAdById(adId) {
-  for (const fam of FAMILIES) {
-    const match = fam.archetypes.find((a) => a.adId === adId);
-    if (match) {
-      activeFamilyId = fam.id;
-      activeArchetypeByFamily[fam.id] = match.id;
-      renderFamilies();
-      const target = document.getElementById('family-showcase');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-  }
-}
-
-function bindFilmJumpButtons(root) {
-  if (!root) return;
-  root.querySelectorAll('[data-open-film]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openFamilyAdById(btn.dataset.openFilm);
-    });
-  });
-}
-
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
 let activeFamilyId = FAMILIES[0].id;
 const activeArchetypeByFamily = {};
@@ -656,88 +565,6 @@ function renderFamilies() {
     });
   });
 
-  refreshLivingTabs();
-}
-
-// ---- 1b. Chapter 02: Identity & Personalization Exhibit ----
-let activePersonaId = PERSONAS[0].id;
-
-function renderPersonaExhibit() {
-  const el = document.getElementById('persona-exhibit');
-  if (!el) return;
-
-  const p = PERSONAS.find((x) => x.id === activePersonaId) || PERSONAS[0];
-
-  el.innerHTML = `
-    <div class="persona-exhibit-head">
-      <div>
-        <p class="chapter">Interactive personalization exhibit · Authentic living Tab cast</p>
-        <h4>Select a person to see how their Tab adapts across four dimensions.</h4>
-      </div>
-      <div class="persona-picker" role="tablist" aria-label="Choose a person">
-        ${PERSONAS.map((item) => `
-          <button type="button" class="persona-card-btn" aria-pressed="${item.id === p.id}" data-persona="${item.id}">
-            <span class="persona-mini-img"><img src="${item.tabImg}" alt="${item.name}"></span>
-            <span>
-              <strong>${item.name}</strong>
-              <small>${item.subtitle}</small>
-            </span>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-
-    <div class="persona-stage">
-      <div class="persona-hero-col">
-        <button type="button" class="persona-living-stage" data-living-tab="${p.tabKey}" aria-label="Interactive ${p.name} Tab">
-          <img src="${p.tabImg}" alt="${p.name} Tab">
-        </button>
-        <strong>${p.name}</strong>
-        <span>${p.subtitle}</span>
-        <div class="persona-films">
-          <small>Watch their Tab Ads</small>
-          <div class="related-films-row">
-            ${p.films.map((fid) => {
-              const film = getAdById(fid);
-              return `<button type="button" class="film-jump-chip" data-open-film="${film.id}">${film.title} <span>↗</span></button>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-
-      <dl class="persona-spec-grid">
-        <div>
-          <dt>01 / Appearance <em>Demonstrated</em></dt>
-          <dd>${p.appearance}</dd>
-        </div>
-        <div>
-          <dt>02 / Communication <em>Proposed</em></dt>
-          <dd>${p.communication}</dd>
-        </div>
-        <div>
-          <dt>03 / Context <em>Proposed</em></dt>
-          <dd>${p.context}</dd>
-        </div>
-        <div>
-          <dt>04 / Execution <em>Proposed</em></dt>
-          <dd>${p.execution}</dd>
-        </div>
-        <div class="is-full-span">
-          <dt>Physical expression (Chapter 06 continuity)</dt>
-          <dd>${p.physical}</dd>
-        </div>
-      </dl>
-    </div>
-  `;
-
-  el.querySelectorAll('[data-persona]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePersonaId = btn.dataset.persona;
-      renderPersonaExhibit();
-    });
-  });
-
-  bindFilmJumpButtons(el);
   refreshLivingTabs();
 }
 
@@ -1389,7 +1216,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
   renderFamilies();
-  renderPersonaExhibit();
   initComparisonPlayer();
   initEconControls();
   refreshLivingTabs();
