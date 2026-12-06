@@ -461,10 +461,7 @@ function renderFamilies() {
         <span class="sub-kicker">Select a person inside ${fam.tab} to watch their Tab Ad</span>
         <div class="archetype-pills" role="tablist" aria-label="Select a person">
           ${fam.archetypes.map((a) => `
-            <button type="button" class="arch-pill" aria-pressed="${a.id === arch.id}" data-arch="${a.id}">
-              <span class="arch-dot" aria-hidden="true"></span>
-              ${a.name}
-            </button>
+            <button type="button" class="arch-pill" aria-pressed="${a.id === arch.id}" data-arch="${a.id}">${a.name}</button>
           `).join('')}
         </div>
       </div>
