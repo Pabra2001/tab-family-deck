@@ -672,6 +672,7 @@ main > section {
 .family-ad-col {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
   width: 100%;
 }
@@ -680,6 +681,9 @@ main > section {
   max-width: 310px;
 }
 .family-ad-meta {
+  width: 100%;
+  max-width: 310px;
+  text-align: center;
   font-size: 0.82rem;
   color: var(--quiet);
   line-height: 1.4;
