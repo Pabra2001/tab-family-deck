@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tab Family — “Can you keep tabs on that?”</title>
   <link rel="icon" type="image/png" href="./assets/brand/tab-face.png">
-  <link rel="stylesheet" href="./styles.css?v=20261206h">
-  <script defer src="./app.js?v=20261206h"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261206i">
+  <script defer src="./app.js?v=20261206i"></script>
 </head>
 <body>
   <header class="project-mast">
@@ -371,7 +371,6 @@
             <p class="h2h-sub">Watch the original OpenAI Dots ad beside Tab’s <strong>SoHo Sushi Omakase</strong> to see how Tab pairs real multi-app execution with playful, tactile visual craft.</p>
           </div>
           <div class="h2h-actions">
-            <button type="button" id="compare-sync-btn" class="h2h-sync-btn">Play side-by-side</button>
             <button type="button" id="compare-reset-btn" class="h2h-reset-btn">Restart both</button>
           </div>
         </div>
@@ -383,7 +382,8 @@
               <h4>OpenAI · Dots (ChatGPT Ad)</h4>
             </div>
             <div class="ad-video-frame h2h-video-frame">
-              <video id="compare-ref-video" src="./assets/videos/openai-dots-reference.mp4" poster="./assets/videos/openai-dots-reference-poster.jpg" controls playsinline preload="auto"></video>
+              <video id="compare-ref-video" src="./assets/videos/openai-dots-reference.mp4" poster="./assets/videos/openai-dots-reference-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+              <button type="button" class="video-mute-btn" data-mute-for="compare-ref-video" aria-pressed="false" aria-label="Unmute OpenAI Dots video"></button>
             </div>
             <dl class="h2h-notes">
               <div>
@@ -403,7 +403,8 @@
               <h4>Tab · SoHo Sushi Omakase</h4>
             </div>
             <div class="ad-video-frame h2h-video-frame">
-              <video id="compare-tab-video" src="./assets/videos/sushi-soho-preview.mp4" poster="./assets/videos/sushi-soho-poster.jpg" controls playsinline preload="auto"></video>
+              <video id="compare-tab-video" src="./assets/videos/sushi-soho-preview.mp4" poster="./assets/videos/sushi-soho-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+              <button type="button" class="video-mute-btn" data-mute-for="compare-tab-video" aria-pressed="false" aria-label="Unmute Tab SoHo Sushi Omakase video"></button>
             </div>
             <dl class="h2h-notes">
               <div>

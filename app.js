@@ -413,6 +413,65 @@ function getAdById(id) {
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
 let activeFamilyId = FAMILIES[0].id;
 const activeArchetypeByFamily = {};
+let familyAudioUnmuted = false;
+
+const ICON_MUTED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+const ICON_UNMUTED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+
+function syncMuteButton(btn, video) {
+  if (!btn || !video) return;
+  const unmuted = !video.muted;
+  btn.classList.toggle('is-unmuted', unmuted);
+  btn.setAttribute('aria-pressed', String(unmuted));
+  btn.innerHTML = `${unmuted ? ICON_UNMUTED : ICON_MUTED}<span>${unmuted ? 'Mute' : 'Unmute'}</span>`;
+}
+
+function muteOtherVideos(activeVideo) {
+  document.querySelectorAll('video').forEach((v) => {
+    if (v !== activeVideo && !v.muted) {
+      v.muted = true;
+      const otherBtn = document.querySelector(`.video-mute-btn[data-mute-for="${v.id}"]`);
+      syncMuteButton(otherBtn, v);
+      if (v.id === 'family-ad-video') familyAudioUnmuted = false;
+    }
+  });
+}
+
+function bindAlwaysPlayingVideo(video, btn, { isFamily = false, wantUnmuted = false } = {}) {
+  if (!video || !btn) return;
+  video.loop = true;
+  video.playsInline = true;
+  video.muted = !wantUnmuted;
+
+  const ensurePlaying = () => {
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        // If browser blocks unmuted autoplay, stay playing muted
+        if (!video.muted) {
+          video.muted = true;
+          if (isFamily) familyAudioUnmuted = false;
+          syncMuteButton(btn, video);
+          video.play().catch(() => {});
+        }
+      });
+    }
+  };
+
+  syncMuteButton(btn, video);
+  ensurePlaying();
+
+  btn.addEventListener('click', () => {
+    const nextUnmuted = video.muted;
+    if (nextUnmuted) muteOtherVideos(video);
+    video.muted = !nextUnmuted;
+    if (isFamily) familyAudioUnmuted = nextUnmuted;
+    syncMuteButton(btn, video);
+    if (video.paused) ensurePlaying();
+  });
+
+  video.addEventListener('volumechange', () => syncMuteButton(btn, video));
+}
 
 function renderFamilies() {
   const tabsEl = document.getElementById('family-tabs');
@@ -478,7 +537,8 @@ function renderFamilies() {
 
       <div class="family-ad-col">
         <div class="ad-video-frame family-video-frame">
-          <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" controls playsinline preload="auto"></video>
+          <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" autoplay muted loop playsinline preload="auto"></video>
+          <button type="button" class="video-mute-btn" data-mute-for="family-ad-video" aria-pressed="false" aria-label="Unmute ${ad.title} Tab Ad"></button>
         </div>
         <div class="family-ad-meta">
           <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
@@ -486,6 +546,10 @@ function renderFamilies() {
       </div>
     </div>
   `;
+
+  const famVideo = showcaseEl.querySelector('#family-ad-video');
+  const famMuteBtn = showcaseEl.querySelector('.video-mute-btn[data-mute-for="family-ad-video"]');
+  bindAlwaysPlayingVideo(famVideo, famMuteBtn, { isFamily: true, wantUnmuted: familyAudioUnmuted });
 
   tabsEl.querySelectorAll('[data-family]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -508,52 +572,22 @@ function renderFamilies() {
 function initComparisonPlayer() {
   const refVid = document.getElementById('compare-ref-video');
   const tabVid = document.getElementById('compare-tab-video');
-  const syncBtn = document.getElementById('compare-sync-btn');
+  const refMuteBtn = document.querySelector('.video-mute-btn[data-mute-for="compare-ref-video"]');
+  const tabMuteBtn = document.querySelector('.video-mute-btn[data-mute-for="compare-tab-video"]');
   const resetBtn = document.getElementById('compare-reset-btn');
   if (!refVid || !tabVid) return;
 
-  const updateBtn = () => {
-    if (!syncBtn) return;
-    const playing = !refVid.paused || !tabVid.paused;
-    syncBtn.textContent = playing ? 'Pause both' : 'Play side-by-side';
-  };
-
-  if (syncBtn) {
-    syncBtn.addEventListener('click', () => {
-      const playing = !refVid.paused || !tabVid.paused;
-      if (playing) {
-        refVid.pause();
-        tabVid.pause();
-      } else {
-        if (refVid.ended) refVid.currentTime = 0;
-        if (tabVid.ended) tabVid.currentTime = 0;
-        // Mute reference during synced play so Tab's audio stays clean; user can unmute either anytime
-        refVid.muted = true;
-        tabVid.muted = false;
-        refVid.play().catch(() => {});
-        tabVid.play().catch(() => {});
-      }
-      updateBtn();
-    });
-  }
+  bindAlwaysPlayingVideo(refVid, refMuteBtn, { wantUnmuted: false });
+  bindAlwaysPlayingVideo(tabVid, tabMuteBtn, { wantUnmuted: false });
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       refVid.currentTime = 0;
       tabVid.currentTime = 0;
-      refVid.muted = true;
-      tabVid.muted = false;
       refVid.play().catch(() => {});
       tabVid.play().catch(() => {});
-      updateBtn();
     });
   }
-
-  ['play', 'pause', 'ended'].forEach((evt) => {
-    refVid.addEventListener(evt, updateBtn);
-    tabVid.addEventListener(evt, updateBtn);
-  });
-  updateBtn();
 }
 
 // ---- 3. Chapter 05: Expanded Unit Economics Calculator ----
