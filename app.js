@@ -410,6 +410,36 @@ function getAdById(id) {
   return ADS.find((a) => a.id === id) || ADS[0];
 }
 
+const OUTFIT_GALLERY = [
+  { key: 'founder', img: './assets/cast/tab-founder.png', classic: true, who: 'Daniel · Managing partner, Midtown', voice: '“Board deck’s in their inbox. You’ve got eleven minutes before the car’s downstairs.”' },
+  { key: 'chef', img: './assets/cast/tab-chef.png', classic: true, who: 'Mateo · Private chef, Carroll Gardens', voice: '“Duck legs came in early from Hudson Valley. Want me to hold the menu till six?”' },
+  { key: 'garden', img: './assets/cast/tab-garden.png', classic: true, who: 'Claire · Landscape designer, Hudson', voice: '“Frost warning dipped to 31 tonight—bring the figs inside before dark.”' },
+  { key: 'music', img: './assets/cast/tab-music.png', classic: true, who: 'Toby · Record buyer, Bushwick', voice: '“Japanese pressing of that Sade LP just hit Discogs under forty. Move quick.”' },
+  { key: 'nana', img: './assets/cast/tab-nana.png', classic: true, who: 'Ruth · 78, lives in Queens', voice: '“Dr. Patel moved to Thursday, sweetheart. Same driver, same coat, nothing to rush.”' },
+  { key: 'pajama', img: './assets/cast/tab-pajama.png', classic: true, who: 'Sasha · Pediatric ER nurse', voice: '“Notifications off till four. Sleep—I’ll wake you if the shift board changes.”' },
+  { key: 'rain', img: './assets/cast/tab-rain.png', classic: true, who: 'Owen · Bike courier turned florist', voice: '“Sideways rain on Bedford. Switched the peonies to a van so they don’t drown.”' },
+  { key: 'soccer', img: './assets/cast/tab-soccer.png', classic: true, who: 'Leo · High school track coach', voice: '“Track’s dry at 6 AM. Cleats are by the door and the parent carpool is set.”' },
+  { key: 'ad-lost-luggage', img: './assets/cast/ad-lost-luggage.png', who: 'Marcus · Keynote speaker, on the road', voice: '“Delta missed the transfer. Claim’s filed and a 40R blazer is already heading to your room.”' },
+  { key: 'ad-concert-drop', img: './assets/cast/ad-concert-drop.png', who: 'Jules · Lives for live sets', voice: '“Secret Brooklyn Steel show tonight—grabbed two floor spots and texted Alex.”' },
+  { key: 'ad-fashion-emergency', img: './assets/cast/ad-fashion-emergency.png', who: 'Camille · Art advisor, Tribeca', voice: '“Someone else is in that dress. Two backups in your size are already on a courier.”' },
+  { key: 'ad-ceramic-mug', img: './assets/cast/ad-ceramic-mug.png', who: 'Sora · Ceramicist, Greenpoint', voice: '“Wave one’s gone. I paused the ad spend so you can just stay at the wheel.”' },
+  { key: 'ad-studio-handoff', img: './assets/cast/ad-studio-handoff.png', who: 'Elena · Brand director, SoHo', voice: '“Files exported, invoice out, corner booth at Balthazar at eight. Go celebrate.”' },
+  { key: 'ad-hudson-weekend', img: './assets/cast/ad-hudson-weekend.png', who: 'Sam & Ari · Five years this Friday', voice: '“Glass cabin’s booked and Clara has Barnaby. Just don’t tell Ari about dinner.”' },
+  { key: 'ad-sunday-vinyl', img: './assets/cast/ad-sunday-vinyl.png', who: 'Nico · Hosts eight every Sunday', voice: '“Burrata’s twenty minutes out, pet-nat’s chilling, and the courtyard playlist is queued.”' },
+  { key: 'ad-house-bills', img: './assets/cast/ad-house-bills.png', who: 'Ben · Bed-Stuy brownstone', voice: '“Split utilities four ways and talked Xfinity down forty bucks. Zero awkward texts.”' },
+  { key: 'ad-kyoto-trip', img: './assets/cast/ad-kyoto-trip.png', who: 'Mina · Planner of the group chat', voice: '“We’re actually going. Ryokan’s locked and your window seats on the Shinkansen are saved.”' },
+  { key: 'ad-birthday-box', img: './assets/cast/ad-birthday-box.png', who: 'Hannah · Sister lives in Austin', voice: '“NYC bagels hit her porch before she wakes up. Call at nine—she’s an hour behind.”' },
+  { key: 'ad-chicago-closeout', img: './assets/cast/ad-chicago-closeout.png', who: 'David · Consultant, 40 flights a year', voice: '“Receipts scanned, holds cleared, Finance copied. No spreadsheets tonight.”' },
+  { key: 'ad-big-sur', img: './assets/cast/ad-big-sur.png', who: 'Rory · Out of the city by Friday noon', voice: '“Top-down weather past Carmel. Keys wait at the lot and sunset’s at 6:34.”' },
+  { key: 'ad-family-audit', img: './assets/cast/ad-family-audit.png', who: 'Priya · Runs the five-line plan', voice: '“Found $120 a month hiding in phone and car bills. Moved it straight to savings.”' },
+  { key: 'ad-sunday-brunch', img: './assets/cast/ad-sunday-brunch.png', who: 'Grace · Three generations, one table', voice: '“Patio for seven with a highchair, berry cake paid, and Nana’s car arrives at eleven.”' },
+  { key: 'ad-snow-day', img: './assets/cast/ad-snow-day.png', who: 'Rachel · Working mom, Montclair', voice: '“School’s closed. Pushed your nine to Zoom and hot cocoa’s already on the porch.”' },
+  { key: 'ad-maya-hire', img: './assets/cast/ad-maya-hire.png', who: 'Kenji · Seed-stage founder', voice: '“Maya signed. MacBook ships pre-loaded today so she’s pushing code Monday morning.”' },
+  { key: 'ad-coat-popup', img: './assets/cast/ad-coat-popup.png', who: 'Noemi · Independent coat label', voice: '“Milan shipment stalled—shifted thirty coats from SoHo and got Porto Loom on overnight air.”' },
+  { key: 'ad-malibu-surf', img: './assets/cast/ad-malibu-surf.png', who: 'Kai · Dawn patrol before 9 AM calls', voice: '“Four-foot clean swell at Surfrider. Alarm’s set for 5:15 and your 3/2 wetsuit is dry.”' },
+  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Buyer cleared for the Leica lens. Label’s printed—drop it at UPS on your walk.”' }
+];
+
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
 let activeFamilyId = FAMILIES[0].id;
 const activeArchetypeByFamily = {};
@@ -423,7 +453,9 @@ function syncMuteButton(btn, video) {
   const unmuted = !video.muted;
   btn.classList.toggle('is-unmuted', unmuted);
   btn.setAttribute('aria-pressed', String(unmuted));
-  btn.innerHTML = `${unmuted ? ICON_UNMUTED : ICON_MUTED}<span>${unmuted ? 'Mute' : 'Unmute'}</span>`;
+  btn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video');
+  btn.setAttribute('title', unmuted ? 'Mute' : 'Unmute');
+  btn.innerHTML = unmuted ? ICON_UNMUTED : ICON_MUTED;
 }
 
 function muteOtherVideos(activeVideo) {
@@ -538,10 +570,10 @@ function renderFamilies() {
       <div class="family-ad-col">
         <div class="ad-video-frame family-video-frame">
           <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" autoplay muted loop playsinline preload="auto"></video>
-          <button type="button" class="video-mute-btn" data-mute-for="family-ad-video" aria-pressed="false" aria-label="Unmute ${ad.title} Tab Ad"></button>
         </div>
         <div class="family-ad-meta">
-          <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
+          <span><strong>${ad.title}</strong> · ${ad.trigger}</span>
+          <button type="button" class="video-mute-btn" data-mute-for="family-ad-video" aria-pressed="false" aria-label="Unmute ${ad.title} Tab Ad" title="Unmute"></button>
         </div>
       </div>
     </div>
@@ -564,6 +596,127 @@ function renderFamilies() {
       renderFamilies();
     });
   });
+
+  refreshLivingTabs();
+}
+
+// ---- 1b. Chapter 02: Identity & Personalization Outfit Visualizer ----
+function renderPersonaExhibit() {
+  const el = document.getElementById('persona-exhibit');
+  if (!el) return;
+
+  el.innerHTML = `
+    <div class="outfit-gallery" role="list" aria-label="Tab outfits">
+      ${OUTFIT_GALLERY.map((item, idx) => `
+        <div class="outfit-item" role="listitem">
+          <button
+            type="button"
+            class="outfit-tab${item.classic ? ' is-classic' : ''}"
+            data-living-tab="${item.key}"
+            data-outfit-idx="${idx}"
+            aria-label="${item.who}"
+            aria-expanded="false"
+          >
+            <img src="${item.img}" alt="${item.who}">
+          </button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="outfit-popover" id="outfit-popover" role="tooltip" aria-hidden="true">
+      <span class="outfit-popover-who"></span>
+      <p class="outfit-popover-voice"></p>
+      <span class="outfit-popover-arrow" aria-hidden="true"></span>
+    </div>
+  `;
+
+  const popover = el.querySelector('#outfit-popover');
+  const whoEl = popover.querySelector('.outfit-popover-who');
+  const voiceEl = popover.querySelector('.outfit-popover-voice');
+  const arrowEl = popover.querySelector('.outfit-popover-arrow');
+  const buttons = [...el.querySelectorAll('.outfit-tab')];
+  let pinnedIdx = null;
+  let activeIdx = null;
+
+  function showFor(btn, idx) {
+    const item = OUTFIT_GALLERY[idx];
+    if (!item) return;
+    activeIdx = idx;
+    whoEl.textContent = item.who;
+    voiceEl.textContent = item.voice;
+    buttons.forEach((b, i) => {
+      b.classList.toggle('is-active', i === idx);
+      b.setAttribute('aria-expanded', String(i === idx));
+    });
+
+    popover.classList.add('is-visible');
+    popover.setAttribute('aria-hidden', 'false');
+
+    const hostRect = el.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const pad = 12;
+
+    const btnCenterX = btnRect.left - hostRect.left + btnRect.width / 2;
+    let left = btnCenterX - popRect.width / 2;
+    left = Math.max(pad, Math.min(hostRect.width - popRect.width - pad, left));
+
+    const placeBelow = (btnRect.top - hostRect.top) < (popRect.height + 18) && (btnRect.top < popRect.height + 84);
+    const top = placeBelow
+      ? (btnRect.bottom - hostRect.top + 10)
+      : (btnRect.top - hostRect.top - popRect.height - 10);
+
+    const arrowX = Math.max(18, Math.min(popRect.width - 18, btnCenterX - left));
+    popover.classList.toggle('is-below', placeBelow);
+    popover.style.left = `${left.toFixed(1)}px`;
+    popover.style.top = `${top.toFixed(1)}px`;
+    arrowEl.style.left = `${arrowX.toFixed(1)}px`;
+  }
+
+  function hide() {
+    activeIdx = null;
+    pinnedIdx = null;
+    popover.classList.remove('is-visible');
+    popover.setAttribute('aria-hidden', 'true');
+    buttons.forEach((b) => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      showFor(btn, idx);
+    });
+    btn.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (pinnedIdx === null) hide();
+      else if (pinnedIdx !== idx) showFor(buttons[pinnedIdx], pinnedIdx);
+    });
+    btn.addEventListener('focus', () => showFor(btn, idx));
+    btn.addEventListener('blur', () => {
+      if (pinnedIdx === null) hide();
+    });
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (pinnedIdx === idx) {
+        hide();
+      } else {
+        pinnedIdx = idx;
+        showFor(btn, idx);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (pinnedIdx !== null && !el.contains(e.target)) hide();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeIdx !== null) hide();
+  });
+  window.addEventListener('resize', () => {
+    if (activeIdx !== null) showFor(buttons[activeIdx], activeIdx);
+  }, { passive: true });
 
   refreshLivingTabs();
 }
@@ -837,7 +990,9 @@ const TAB_EYE_SPECS = {
   'ad-big-sur':           { eyes: [[0.4108, 0.4811], [0.5821, 0.4811]], r: 0.0325, maxGaze: 0.38 },
   'ad-nana-care':         { eyes: [[0.4112, 0.4836], [0.5825, 0.4836]], r: 0.0325, maxGaze: 0.30 },
   'ad-family-audit':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4805]], r: 0.0349, maxGaze: 0.38 },
-  'ad-sunday-brunch':     { eyes: [[0.4124, 0.4860], [0.5823, 0.4843]], r: 0.0327, maxGaze: 0.38 }
+  'ad-sunday-brunch':     { eyes: [[0.4124, 0.4860], [0.5823, 0.4843]], r: 0.0327, maxGaze: 0.38 },
+  'ad-malibu-surf':       { eyes: [[0.4105, 0.4802], [0.5819, 0.4807]], r: 0.0352, maxGaze: 0.38 },
+  'ad-camera-gear':       { eyes: [[0.4105, 0.4810], [0.5819, 0.4805]], r: 0.0352, maxGaze: 0.38 }
 };
 
 let livingEngine = null;
@@ -1216,6 +1371,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
   renderFamilies();
+  renderPersonaExhibit();
   initComparisonPlayer();
   initEconControls();
   refreshLivingTabs();
