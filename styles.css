@@ -308,6 +308,44 @@ main > section {
   display: block;
   border-radius: 12px;
 }
+.system-strip figure.strip-video-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--exhibit);
+  border: 1px solid var(--rule-light);
+}
+.strip-ad-video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--exhibit);
+}
+.strip-mute-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(23, 23, 25, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f0efeb;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 150ms ease;
+}
+.strip-mute-btn:hover {
+  background: rgba(23, 23, 25, 0.92);
+}
+.strip-mute-btn[aria-pressed="true"] {
+  background: #f0efeb;
+  color: #171719;
+}
 .system-strip figure.contain {
   padding: 0;
   display: flex;

@@ -1903,8 +1903,27 @@ function refreshLivingTabs() {
   else livingEngine.registerButtons();
 }
 
+function initStripAdVideo() {
+  const video = document.getElementById('strip-ad-video');
+  const muteBtn = document.getElementById('strip-ad-mute');
+  if (!video) return;
+
+  video.muted = true;
+  video.play().catch(() => {});
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (video.paused) video.play().catch(() => {});
+      muteBtn.setAttribute('aria-pressed', String(!video.muted));
+      muteBtn.textContent = video.muted ? 'Sound on' : 'Mute';
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
+  initStripAdVideo();
   renderFamilies();
   renderPersonaExhibit();
   renderAdScreeningRoom(false);
