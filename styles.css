@@ -18,7 +18,8 @@
   --quiet: #5c5b57;
   --rule: rgba(23, 23, 25, 0.2);
   --rule-light: rgba(23, 23, 25, 0.12);
-  --exhibit: #e5e4df;
+  --exhibit: #faf9f6;
+  --exhibit-border: rgba(23, 23, 25, 0.11);
   --apple-blue: #007aff;
 }
 
@@ -654,6 +655,7 @@ main > section {
   margin-top: 0;
   padding: clamp(1.15rem, 2.4vw, 2rem);
   background: var(--exhibit);
+  border: 1px solid var(--exhibit-border);
   border-radius: clamp(14px, 1.6vw, 22px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(200px, 35%, 310px);
@@ -3142,18 +3144,28 @@ main > section {
   padding-top: clamp(2rem, 3.8vw, 3rem);
   border-top: 1px solid var(--ink);
 }
+.continuity-diagram,
+.anatomy-exhibit,
+.head-to-head-exhibit,
+.relationship-arch,
+.econ-modeler,
+.ecosystem-diagram {
+  border: 1px solid var(--exhibit-border);
+}
+
 .wearable-archetype-map {
   list-style: none;
   padding: 0;
   margin: 1.75rem 0 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 .wearable-archetype-map li {
   background: var(--exhibit);
+  border: 1px solid var(--exhibit-border);
   border-radius: 16px;
-  padding: 1.15rem 1rem;
+  padding: 1.25rem 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;

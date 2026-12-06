@@ -9,166 +9,145 @@ const ADS = [
     id: 'lost-luggage',
     title: 'Lost Luggage',
     trigger: 'Proactive',
-    worlds: ['Travel', 'Business'],
     apps: 'Fly Delta · Nordstrom · Uber · Slack · Apple Wallet',
     video: './assets/videos/08-lost-luggage-preview.mp4',
-    poster: './assets/videos/08-lost-luggage-poster.jpg',
-    opening: '“Heads up, your suitcase missed the Dallas connection. Want me to file the bag claim and rush a blazer and shoes over?”',
-    payoff: 'Keynote ready. Right on cue.'
-  },
-  {
-    id: 'chicago-trip-closeout',
-    title: 'Chicago Trip Closeout',
-    trigger: 'Reactive',
-    worlds: ['Finance', 'Travel', 'Business'],
-    apps: 'Expensify · Microsoft Excel · Ramp · Gmail',
-    video: './assets/videos/11-chicago-trip-closeout-preview.mp4',
-    poster: './assets/videos/11-chicago-trip-closeout-poster.jpg',
-    opening: '“Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!”',
-    payoff: 'Every trip receipt, balanced and closed.'
-  },
-  {
-    id: 'maya-new-hire',
-    title: 'Maya New Hire',
-    trigger: 'Reactive',
-    worlds: ['Business'],
-    apps: 'DocuSign · Rippling · GitHub · Slack',
-    video: './assets/videos/10-maya-new-hire-preview.mp4',
-    poster: './assets/videos/10-maya-new-hire-poster.jpg',
-    opening: '“Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!”',
-    payoff: 'New hire day one ready in seconds.'
-  },
-  {
-    id: 'monthly-bill-audit',
-    title: 'Monthly Bill Audit',
-    trigger: 'Reactive',
-    worlds: ['Finance'],
-    apps: 'Rocket Money · Xfinity · Chase · GEICO · Wealthfront',
-    video: './assets/videos/09-monthly-bill-audit-preview.mp4',
-    poster: './assets/videos/09-monthly-bill-audit-poster.jpg',
-    opening: '“My monthly bills are out of control. Cut unused subscriptions, lower my internet bill, and save it!”',
-    payoff: 'Bills slashed, $1,440 saved.'
+    poster: './assets/videos/08-lost-luggage-poster.jpg'
   },
   {
     id: 'concert-drop-rescue',
     title: 'Concert Drop Rescue',
     trigger: 'Proactive',
-    worlds: ['Culture'],
     apps: 'DICE · Resy · iMessage',
     video: './assets/videos/07-concert-drop-rescue-preview.mp4',
-    poster: './assets/videos/07-concert-drop-rescue-poster.jpg',
-    opening: '“Heads up! Parcels just dropped secret Brooklyn Steel tickets for tonight at 8 PM. Want me to grab two?”',
-    payoff: 'Front row tonight. Zero scramble.'
+    poster: './assets/videos/07-concert-drop-rescue-poster.jpg'
   },
   {
     id: 'fashion-emergency',
     title: 'Fashion Emergency',
     trigger: 'Reactive',
-    worlds: ['Culture'],
     apps: 'SSENSE · NET-A-PORTER',
     video: './assets/videos/fashion-emergency-preview.mp4',
-    poster: './assets/videos/fashion-emergency-poster.jpg',
-    opening: '“Tab, someone else is wearing my dress to the gala tonight.”',
-    payoff: 'Different dress. Same entrance.'
+    poster: './assets/videos/fashion-emergency-poster.jpg'
   },
   {
     id: 'ceramic-mug-restock',
     title: 'Ceramic Mug Restock',
     trigger: 'Reactive',
-    worlds: ['Business'],
     apps: 'Shopify · Meta Ads · QuickBooks · Klaviyo',
     video: './assets/videos/12-ceramic-mug-restock-preview.mp4',
-    poster: './assets/videos/12-ceramic-mug-restock-poster.jpg',
-    opening: '“Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.”',
-    payoff: 'Waitlist notified. Restock ready.'
+    poster: './assets/videos/12-ceramic-mug-restock-poster.jpg'
   },
   {
-    id: 'client-sprint-ship',
-    title: 'Client Sprint Ship',
+    id: 'studio-brand-handoff',
+    title: 'Studio Brand Handoff',
     trigger: 'Reactive',
-    worlds: ['Business'],
-    apps: 'Figma · Stripe · Linear · Dropbox · Slack',
-    video: './assets/videos/client-sprint-ship-preview.mp4',
-    poster: './assets/videos/client-sprint-ship-poster.jpg',
-    opening: '“Just wrapped the Solstice rebrand! Ship the Figma files, send the Stripe invoice, and close the sprint.”',
-    payoff: 'Rebrand shipped, $8,500 invoiced.'
+    apps: 'Figma · Stripe · Resy · Slack',
+    video: './assets/videos/studio-brand-handoff-preview.mp4',
+    poster: './assets/videos/studio-brand-handoff-poster.jpg'
   },
   {
-    id: 'coat-popup-rescue',
-    title: 'Coat Pop-Up Rescue',
-    trigger: 'Proactive',
-    worlds: ['Business'],
-    apps: 'Gmail · Shopify · Faire · FedEx · Slack',
-    video: './assets/videos/06-coat-popup-rescue-preview.mp4',
-    poster: './assets/videos/06-coat-popup-rescue-poster.jpg',
-    opening: '“Your coat factory just emailed: a delay will affect the December pop-up. Redirect stock or lock a backup?”',
-    payoff: 'December coat drop back on track.'
+    id: 'hudson-anniversary-weekend',
+    title: 'Hudson Anniversary Weekend',
+    trigger: 'Reactive',
+    apps: 'Airbnb · Rover · Resy · Apple Calendar',
+    video: './assets/videos/hudson-anniversary-weekend-preview.mp4',
+    poster: './assets/videos/hudson-anniversary-weekend-poster.jpg'
   },
   {
-    id: 'dinner-party-oven-rescue',
-    title: 'Dinner Party Oven Rescue',
-    trigger: 'Proactive',
-    worlds: ['Home & Life'],
-    apps: 'Caviar · Thumbtack · Instacart',
-    video: './assets/videos/dinner-party-oven-rescue-preview.mp4',
-    poster: './assets/videos/dinner-party-oven-rescue-poster.jpg',
-    opening: '“Your oven died 2 hours before your 6-guest dinner. Want me to rescue the menu, rush hot mains, and book a tech?”',
-    payoff: 'Dinner is saved. Guests delighted.'
+    id: 'sunday-vinyl-pasta-night',
+    title: 'Sunday Vinyl & Pasta Night',
+    trigger: 'Reactive',
+    apps: 'Spotify · Instacart · Uber Eats · Messages',
+    video: './assets/videos/sunday-vinyl-pasta-night-preview.mp4',
+    poster: './assets/videos/sunday-vinyl-pasta-night-poster.jpg'
   },
   {
-    id: 'snow-day-work-pivot',
-    title: 'Snow Day Work Pivot',
-    trigger: 'Proactive',
-    worlds: ['Home & Life', 'Business'],
-    apps: 'Zoom · DoorDash · Thermostat · iMessage',
-    video: './assets/videos/snow-day-work-pivot-preview.mp4',
-    poster: './assets/videos/snow-day-work-pivot-poster.jpg',
-    opening: '“Snow day! School is closed and your train is delayed. Move 9 AM to Zoom, order cocoa, heat the house, and text Maya?”',
-    payoff: 'Your snow day just got cozy.'
-  },
-  {
-    id: 'puppy-pickup-rescue',
-    title: 'Puppy Pickup Rescue',
-    trigger: 'Proactive',
-    worlds: ['Home & Life'],
-    apps: 'Gmail · Chewy · Petco',
-    video: './assets/videos/puppy-pickup-rescue-preview.mp4',
-    poster: './assets/videos/puppy-pickup-rescue-poster.jpg',
-    opening: '“Big news! Golden Paws Rescue just emailed that Milo is cleared to come home tomorrow at 9 AM. Prep tonight?”',
-    payoff: 'Milo comes home already settled.'
-  },
-  {
-    id: 'early-arrival-welcome',
-    title: 'Early Arrival Welcome',
-    trigger: 'Proactive',
-    worlds: ['Travel', 'Home & Life'],
-    apps: 'British Airways · Uber · DoorDash · WhatsApp',
-    video: './assets/videos/early-arrival-welcome-preview.mp4',
-    poster: './assets/videos/early-arrival-welcome-poster.jpg',
-    opening: '“Just saw Chloe’s London flight touched down 90 mins early at JFK. Want me to rush the welcome surprise before customs?”',
-    payoff: 'Welcome home, before customs.'
+    id: 'house-bills-wifi-reset',
+    title: 'House Bills & Fiber Reset',
+    trigger: 'Reactive',
+    apps: 'Splitwise · Xfinity · Con Edison · Apple Pay',
+    video: './assets/videos/house-bills-wifi-reset-preview.mp4',
+    poster: './assets/videos/house-bills-wifi-reset-poster.jpg'
   },
   {
     id: 'kyoto-trip-plan',
     title: 'Kyoto Trip Plan',
     trigger: 'Reactive',
-    worlds: ['Travel', 'Culture'],
     apps: 'Airbnb · Shinkansen · Maps',
     video: './assets/videos/kyoto-trip-plan-preview.mp4',
-    poster: './assets/videos/kyoto-trip-plan-poster.jpg',
-    opening: '“Turn my Kyoto bucket list into a real trip. Book the ryokan, Shinkansen, and map day one!”',
-    payoff: 'Kyoto booked, autumn awaits.'
+    poster: './assets/videos/kyoto-trip-plan-poster.jpg'
   },
   {
-    id: 'desert-weekend-rescue',
-    title: 'Desert Weekend Rescue',
+    id: 'cross-country-birthday-box',
+    title: 'Cross-Country Birthday Box',
+    trigger: 'Reactive',
+    apps: 'Goldbelly · FedEx · Apple Calendar · Messages',
+    video: './assets/videos/cross-country-birthday-box-preview.mp4',
+    poster: './assets/videos/cross-country-birthday-box-poster.jpg'
+  },
+  {
+    id: 'chicago-trip-closeout',
+    title: 'Chicago Trip Closeout',
+    trigger: 'Reactive',
+    apps: 'Expensify · Microsoft Excel · Ramp · Gmail',
+    video: './assets/videos/11-chicago-trip-closeout-preview.mp4',
+    poster: './assets/videos/11-chicago-trip-closeout-poster.jpg'
+  },
+  {
+    id: 'big-sur-coast-roadtrip',
+    title: 'Big Sur Coast Road Trip',
+    trigger: 'Reactive',
+    apps: 'Airbnb · Turo · Resy · Apple Maps',
+    video: './assets/videos/big-sur-coast-roadtrip-preview.mp4',
+    poster: './assets/videos/big-sur-coast-roadtrip-poster.jpg'
+  },
+  {
+    id: 'nana-thursday-care-sync',
+    title: 'Nana’s Thursday Care & Ride',
+    trigger: 'Reactive',
+    apps: 'CVS Pharmacy · Zocdoc · Uber Reserve · Apple Calendar',
+    video: './assets/videos/nana-thursday-care-sync-preview.mp4',
+    poster: './assets/videos/nana-thursday-care-sync-poster.jpg'
+  },
+  {
+    id: 'family-plan-rate-audit',
+    title: 'Family Plan Rate Audit',
+    trigger: 'Reactive',
+    apps: 'T-Mobile · GEICO · Chase · Wealthfront',
+    video: './assets/videos/family-plan-rate-audit-preview.mp4',
+    poster: './assets/videos/family-plan-rate-audit-poster.jpg'
+  },
+  {
+    id: 'three-gen-sunday-brunch',
+    title: 'Three-Gen Sunday Brunch',
+    trigger: 'Reactive',
+    apps: 'OpenTable · Whole Foods Market · Uber XL · Apple Calendar',
+    video: './assets/videos/three-gen-sunday-brunch-preview.mp4',
+    poster: './assets/videos/three-gen-sunday-brunch-poster.jpg'
+  },
+  {
+    id: 'snow-day-work-pivot',
+    title: 'Snow Day Work Pivot',
     trigger: 'Proactive',
-    worlds: ['Travel', 'Home & Life'],
-    apps: 'Gmail · Airbnb · Turo · Resy',
-    video: './assets/videos/desert-weekend-rescue-preview.mp4',
-    poster: './assets/videos/desert-weekend-rescue-poster.jpg',
-    opening: '“Morning! Your Joshua Tree Airbnb just canceled over a burst pipe. Want me to rescue the whole desert weekend?”',
-    payoff: 'Desert weekend, totally saved.'
+    apps: 'Zoom · DoorDash · Thermostat · iMessage',
+    video: './assets/videos/snow-day-work-pivot-preview.mp4',
+    poster: './assets/videos/snow-day-work-pivot-poster.jpg'
+  },
+  {
+    id: 'maya-new-hire',
+    title: 'Maya New Hire',
+    trigger: 'Reactive',
+    apps: 'DocuSign · Rippling · GitHub · Slack',
+    video: './assets/videos/10-maya-new-hire-preview.mp4',
+    poster: './assets/videos/10-maya-new-hire-poster.jpg'
+  },
+  {
+    id: 'coat-popup-rescue',
+    title: 'Coat Pop-Up Rescue',
+    trigger: 'Proactive',
+    apps: 'Gmail · Shopify · Faire · FedEx · Slack',
+    video: './assets/videos/06-coat-popup-rescue-preview.mp4',
+    poster: './assets/videos/06-coat-popup-rescue-poster.jpg'
   }
 ];
 
@@ -183,8 +162,8 @@ const FAMILIES = [
       {
         id: 'exec-solo',
         name: 'The Executive',
-        tabKey: 'founder',
-        tabImg: './assets/cast/tab-founder.png',
+        tabKey: 'ad-lost-luggage',
+        tabImg: './assets/cast/ad-lost-luggage.png',
         summary: 'High-stakes client travel where a missed connection or lost bag cannot derail a morning keynote.',
         coordinates: 'Delayed luggage claims, tailored wardrobe sourcing, local couriers, backstage producer updates, and hotel prep.',
         msgUser: 'Wait, seriously? Yes—file the bag claim and rush a blazer and shoes over!',
@@ -194,8 +173,8 @@ const FAMILIES = [
       {
         id: 'music-solo',
         name: 'The Music Lover',
-        tabKey: 'music',
-        tabImg: './assets/cast/tab-music.png',
+        tabKey: 'ad-concert-drop',
+        tabImg: './assets/cast/ad-concert-drop.png',
         summary: 'Tracking secret concert drops, neighborhood dining, and spontaneous nights out with close friends.',
         coordinates: 'Proactive ticket drop alerts, Apple Pay floor tickets, pre-show Resy pacing, and group iMessage coordination.',
         msgUser: 'WAIT WHAT?! Parcels at Brooklyn Steel tonight—grab two right now!',
@@ -205,8 +184,8 @@ const FAMILIES = [
       {
         id: 'style-solo',
         name: 'The Style Insider',
-        tabKey: 'classic',
-        tabImg: './assets/brand/tab-face.png',
+        tabKey: 'ad-fashion-emergency',
+        tabImg: './assets/cast/ad-fashion-emergency.png',
         summary: 'Last-minute wardrobe pivots before major evenings, galleries, and galas.',
         coordinates: 'Same-day luxury sourcing across SSENSE and NET-A-PORTER, stored sizing checks, and rush courier arrival.',
         msgUser: 'Tab, someone else is wearing my dress to the gala tonight.',
@@ -225,8 +204,8 @@ const FAMILIES = [
       {
         id: 'brand-founder',
         name: 'The Brand Founder',
-        tabKey: 'founder',
-        tabImg: './assets/cast/tab-founder.png',
+        tabKey: 'ad-ceramic-mug',
+        tabImg: './assets/cast/ad-ceramic-mug.png',
         summary: 'Running limited-edition drops, managing inventory, supplier purchase orders, and paid media spend.',
         coordinates: 'Shopify Wave 2 restocks, Meta Ads daily spend caps, QuickBooks supplier POs, and Klaviyo VIP campaigns.',
         msgUser: 'Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.',
@@ -236,24 +215,24 @@ const FAMILIES = [
       {
         id: 'design-partner',
         name: 'The Design Partner',
-        tabKey: 'garden',
-        tabImg: './assets/cast/tab-garden.png',
-        summary: 'Shipping final client rebrands, packaging handoff files, invoicing, and closing studio sprints cleanly.',
-        coordinates: 'Figma exports, Dropbox delivery links, Stripe $8,500 invoicing, Linear sprint closeout, and Slack team sign-off.',
-        msgUser: 'Just wrapped the Solstice rebrand! Ship the Figma files, send the Stripe invoice, and close the sprint.',
-        msgTab: 'Shipped—Figma package live in Dropbox, $8,500 Stripe invoice dispatched, Linear sprint closed, and Slack updated.',
-        adId: 'client-sprint-ship'
+        tabKey: 'ad-studio-handoff',
+        tabImg: './assets/cast/ad-studio-handoff.png',
+        summary: 'Shipping final client rebrands, dispatching invoices, and locking celebratory dinner right after handoff.',
+        coordinates: 'Figma 4× brand kit export, Stripe $9,200 invoice + ACH receipt, Balthazar 8 PM table on Resy, and Slack #design-ship.',
+        msgUser: 'Wrapped the Studio North rebrand! Export Figma, send the Stripe invoice, book dinner, and alert Slack.',
+        msgTab: 'Shipping the rebrand and locking dinner—Figma kit live, $9,200 Stripe invoice sent, Balthazar locked at 8 PM, Slack updated.',
+        adId: 'studio-brand-handoff'
       },
       {
-        id: 'new-home-partners',
-        name: 'The New-Dog Partners',
-        tabKey: 'rain',
-        tabImg: './assets/cast/tab-rain.png',
-        summary: 'Coordinating shared home milestones when life moves faster than expected.',
-        coordinates: 'Proactive rescue email detection, Chewy & Petco essentials, same-day delivery, and partner calendar sync.',
-        msgUser: 'Milo is cleared for 9 AM tomorrow?! Yes—order everything tonight so we’re ready.',
-        msgTab: 'All set—crate, food, and leash scheduled across Chewy and Petco ahead of 9 AM pickup.',
-        adId: 'puppy-pickup-rescue'
+        id: 'weekend-partners',
+        name: 'The Weekend Partners',
+        tabKey: 'ad-hudson-weekend',
+        tabImg: './assets/cast/ad-hudson-weekend.png',
+        summary: 'Turning a busy week into a Friday anniversary getaway without forgetting the dog sitter or dinner.',
+        coordinates: 'Hudson Valley Airbnb glass cabin, verified Rover sitter for Barnaby, Friday 8 PM Via Carota on Resy, and shared Apple Calendar.',
+        msgUser: 'Our anniversary is Friday! Book the Hudson cabin, lock Barnaby’s sitter, grab dinner, and sync calendar.',
+        msgTab: 'Locking Hudson and Barnaby’s weekend—cabin booked, Clara confirmed on Rover, Via Carota at 8 PM, calendar synced.',
+        adId: 'hudson-anniversary-weekend'
       }
     ]
   },
@@ -267,30 +246,30 @@ const FAMILIES = [
       {
         id: 'house-host',
         name: 'The House Host',
-        tabKey: 'chef',
-        tabImg: './assets/cast/tab-chef.png',
-        summary: 'Hosting six friends when the oven breaks two hours before everyone walks through the door.',
-        coordinates: 'Menu rescue via Caviar, missing sides via Instacart, and an appliance repair tech booked on Thumbtack.',
-        msgUser: 'The oven just died before six people get here—rescue dinner and book a repair tech!',
-        msgTab: 'Dinner saved—hot mains locked on Caviar, sides coming via Instacart, and a Thumbtack tech confirmed.',
-        adId: 'dinner-party-oven-rescue'
+        tabKey: 'ad-sunday-vinyl',
+        tabImg: './assets/cast/ad-sunday-vinyl.png',
+        summary: 'Putting together Sunday pasta and vinyl for eight friends in one effortless breath.',
+        coordinates: 'Spotify courtyard vinyl mix, Eataly tagliatelle & burrata via Instacart, 3 chilled pet-nats via Uber Eats, and house iMessage.',
+        msgUser: 'Hosting eight friends Sunday! Order Eataly pasta fixings, cue our vinyl dinner mix, chill wine, and text everyone.',
+        msgTab: 'Setting the Sunday table and vinyl—Eataly ordered, playlist queued, chilled wine en route, and the house is looped in.',
+        adId: 'sunday-vinyl-pasta-night'
       },
       {
         id: 'house-bills',
         name: 'The Shared-Bills Anchor',
-        tabKey: 'rain',
-        tabImg: './assets/cast/tab-rain.png',
-        summary: 'Keeping shared utilities, forgotten subscriptions, insurance rates, and monthly savings lean.',
-        coordinates: 'Rocket Money cancellations ($48/mo), Xfinity fiber match (-$40/mo), GEICO rate drop (-$32/mo), Chase $38 refund, and Wealthfront auto-save.',
-        msgUser: 'My monthly bills are out of control. Cut unused subscriptions, lower my internet bill, and save it!',
-        msgTab: 'Trimmed—$120/mo ($1,440/yr) routed to Wealthfront auto-save plus a $38 duplicate Chase charge refunded.',
-        adId: 'monthly-bill-audit'
+        tabKey: 'ad-house-bills',
+        tabImg: './assets/cast/ad-house-bills.png',
+        summary: 'Keeping shared fiber Wi-Fi, electric autopay, and 4-way house splits spotless without anyone chasing Venmo.',
+        coordinates: 'Splitwise 4-way house ledger ($448 → $112 each), Xfinity fiber rate dropped $95 → $55/mo, Con Edison AutoPay, and Apple Pay splits.',
+        msgUser: 'Monthly house bills hit! Split utilities 4 ways, lock our fiber rate, and send Apple Pay requests.',
+        msgTab: 'Splitting bills and locking fiber—Splitwise posted, Xfinity locked at $55/mo, Con Edison verified, and 3 Apple Pay requests sent.',
+        adId: 'house-bills-wifi-reset'
       },
       {
         id: 'travel-crew',
         name: 'The Travel Crew',
-        tabKey: 'music',
-        tabImg: './assets/cast/tab-music.png',
+        tabKey: 'ad-kyoto-trip',
+        tabImg: './assets/cast/ad-kyoto-trip.png',
         summary: 'Turning a group bucket-list chat into booked stays, rail passes, and a real itinerary.',
         coordinates: 'Kyoto ryokan booking on Airbnb, Shinkansen seats, and mapped day-one routing shared cleanly.',
         msgUser: 'Turn my Kyoto bucket list into a real trip. Book the ryokan, Shinkansen, and map day one!',
@@ -304,24 +283,24 @@ const FAMILIES = [
     tab: 'Long-Distance',
     title: 'Long-Distance Circle',
     meta: '2+ homes · Cross-city & international ties',
-    desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, and traveling friends stay synced across flights, arrivals, and weekend reunions.',
+    desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, and traveling friends stay synced across flights, birthdays, and weekend reunions.',
     archetypes: [
       {
         id: 'family-connector',
         name: 'The Sibling Connector',
-        tabKey: 'nana',
-        tabImg: './assets/cast/tab-nana.png',
-        summary: 'Tracking international family arrivals and pulling together a welcome before customs clears.',
-        coordinates: 'Live British Airways arrival tracking, Uber pickup timing, DoorDash welcome treats, and WhatsApp family updates.',
-        msgUser: 'Chloe landed 90 minutes early?! Rush the whole welcome surprise before she clears customs.',
-        msgTab: 'On it—Uber timed to JFK customs, DoorDash welcome basket en route, and WhatsApp updated.',
-        adId: 'early-arrival-welcome'
+        tabKey: 'ad-birthday-box',
+        tabImg: './assets/cast/ad-birthday-box.png',
+        summary: 'Showing up across states with overnight NYC bagels, synced time zones, and a birthday call.',
+        coordinates: 'Goldbelly NYC bagel & lox box via Apple Pay, FedEx Priority Overnight to Austin, EST/CST FaceTime calendar invite, and Messages.',
+        msgUser: 'My sister’s birthday is tomorrow in Austin! Ship NYC bagels overnight, book FaceTime, and text her.',
+        msgTab: 'Shipping bagels and locking FaceTime—Goldbelly box flying FedEx Overnight to Austin, calendar synced across time zones, Maya texted.',
+        adId: 'cross-country-birthday-box'
       },
       {
         id: 'frequent-traveler',
         name: 'The Frequent Traveler',
-        tabKey: 'founder',
-        tabImg: './assets/cast/tab-founder.png',
+        tabKey: 'ad-chicago-closeout',
+        tabImg: './assets/cast/ad-chicago-closeout.png',
         summary: 'Landing from client cities and closing out receipts, budgets, and corporate card holds cleanly.',
         coordinates: 'Expensify OCR scan ($964.40), Excel budget reconciliation, $435 Ramp hold release, and Gmail closeout to Finance.',
         msgUser: 'Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!',
@@ -331,13 +310,13 @@ const FAMILIES = [
       {
         id: 'weekend-crew',
         name: 'The Weekend Crew',
-        tabKey: 'soccer',
-        tabImg: './assets/cast/tab-soccer.png',
-        summary: 'Saving a long-planned desert reunion when an Airbnb cancels at the last minute.',
-        coordinates: 'Replacement Joshua Tree Airbnb, Turo SUV shift, and Resy dinner rebooking triggered proactively from Gmail.',
-        msgUser: 'Our Joshua Tree Airbnb burst a pipe?! Rescue the whole desert weekend right now.',
-        msgTab: 'Saved—replacement house booked, Turo pickup aligned, and Resy dinner locked for the group.',
-        adId: 'desert-weekend-rescue'
+        tabKey: 'ad-big-sur',
+        tabImg: './assets/cast/ad-big-sur.png',
+        summary: 'Coordinating a coastal reunion house, convertible pickup, sunset terrace, and Highway 1 route.',
+        coordinates: 'Big Sur cliffside Airbnb, Turo 911 Cabriolet pickup in Carmel, Sierra Mar 6:30 PM on Resy, and live Apple Maps Highway 1 route.',
+        msgUser: 'Big Sur weekend! Book the ocean house, reserve a convertible, grab sunset dinner, and map Highway 1.',
+        msgTab: 'Booking Big Sur and Highway 1—cliffside house locked, Turo convertible set, Sierra Mar confirmed at 6:30 PM, ETA sent.',
+        adId: 'big-sur-coast-roadtrip'
       }
     ]
   },
@@ -351,35 +330,35 @@ const FAMILIES = [
       {
         id: 'care-coordinator',
         name: 'The Family Coordinator',
-        tabKey: 'nana',
-        tabImg: './assets/cast/tab-nana.png',
-        summary: 'Coordinating airport pickups, home arrivals, and family check-ins across generations without app friction.',
-        coordinates: 'Flight tracking, trusted car pickups, grocery/meal arrival, and calm group thread updates.',
-        msgUser: 'Track Chloe’s early arrival at JFK, shift the car, and keep the whole family thread posted.',
-        msgTab: 'Handled—driver synced to her early landing, welcome items arriving, and WhatsApp updated for everyone.',
-        adId: 'early-arrival-welcome'
+        tabKey: 'ad-nana-care',
+        tabImg: './assets/cast/ad-nana-care.png',
+        summary: 'Keeping prescriptions, specialist appointments, and trusted rides synced across three working relatives.',
+        coordinates: 'CVS $0 copay 10 AM delivery, Zocdoc shift for Dr. Patel to Thu 11:30 AM, Uber Reserve Black with Driver Marcus, and Apple Calendar sync.',
+        msgUser: 'Keep tabs on Nana’s meds, move Dr. Patel to Thursday, book her black car, and sync family calendar.',
+        msgTab: 'Setting Nana’s meds and Thursday ride—CVS confirmed, Dr. Patel moved to Thu 11:30 AM, Marcus locked on Uber Black, family synced.',
+        adId: 'nana-thursday-care-sync'
       },
       {
         id: 'family-treasurer',
         name: 'The Household Optimizer',
-        tabKey: 'pajama',
-        tabImg: './assets/cast/tab-pajama.png',
-        summary: 'Auditing overlapping internet, insurance, and recurring subscriptions across a multi-member household.',
-        coordinates: 'Recurring bill pruning, provider retention chats, duplicate charge disputes, and automated monthly savings.',
-        msgUser: 'Cut unused subscriptions, lower our internet and auto rates, and route the savings automatically.',
-        msgTab: 'Locked—$120/mo ($1,440/yr) auto-routing into Wealthfront plus a $38 duplicate charge refunded.',
-        adId: 'monthly-bill-audit'
+        tabKey: 'ad-family-audit',
+        tabImg: './assets/cast/ad-family-audit.png',
+        summary: 'Consolidating five family mobile lines, multi-car insurance discounts, and automated monthly savings.',
+        coordinates: 'T-Mobile 5-line consolidation (-$65/mo), GEICO multi-car rate flip (-$55/mo), Chase fee waiver, and Wealthfront $120/mo Auto-Save.',
+        msgUser: 'Audit our family plans! Combine mobile lines, lock our multi-car discount, and auto-save the difference.',
+        msgTab: 'Trimming family plans and auto-saving—T-Mobile & GEICO down $120/mo total, Chase fee waived, and Wealthfront Auto-Save live.',
+        adId: 'family-plan-rate-audit'
       },
       {
         id: 'sunday-host',
         name: 'The Family Host',
-        tabKey: 'chef',
-        tabImg: './assets/cast/tab-chef.png',
-        summary: 'Keeping Sunday dinner for the whole family on track even when kitchen appliances fail mid-afternoon.',
-        coordinates: 'Hot main delivery, missing table staples, and vetted home appliance repair booked in one sequence.',
-        msgUser: 'The oven quit two hours before family dinner—save the meal and get a technician scheduled.',
-        msgTab: 'Handled—Caviar mains and Instacart sides locked in time for dinner, plus a repair visit confirmed.',
-        adId: 'dinner-party-oven-rescue'
+        tabKey: 'ad-sunday-brunch',
+        tabImg: './assets/cast/ad-sunday-brunch.png',
+        summary: 'Bringing three generations together for Sunday brunch with highchair seating, bakery cake, and Nana’s ride.',
+        coordinates: 'OpenTable garden patio for 7 (highchair + accessible), Whole Foods berry cake via Apple Pay, Uber XL for Nana, and Apple Calendar.',
+        msgUser: 'Sunday brunch for 7! Book a patio table, order the bakery cake, get Nana an Uber XL, and sync everyone.',
+        msgTab: 'Locking brunch, cake, and Nana’s ride—OpenTable patio confirmed, Whole Foods cake paid, Uber XL scheduled, family calendar synced.',
+        adId: 'three-gen-sunday-brunch'
       }
     ]
   },
@@ -393,8 +372,8 @@ const FAMILIES = [
       {
         id: 'working-parent',
         name: 'The Working Parent',
-        tabKey: 'soccer',
-        tabImg: './assets/cast/tab-soccer.png',
+        tabKey: 'ad-snow-day',
+        tabImg: './assets/cast/ad-snow-day.png',
         summary: 'Pivoting cleanly when a sudden snow day closes school and delays the morning commute.',
         coordinates: 'Proactive Zoom shift for 9 AM meetings, DoorDash hot cocoa for the kids, thermostat prep, and texting Maya.',
         msgUser: 'Snow day and delayed train?! Move 9 AM to Zoom, order cocoa, heat the house, and text Maya.',
@@ -404,8 +383,8 @@ const FAMILIES = [
       {
         id: 'hiring-founder',
         name: 'The Hiring Founder',
-        tabKey: 'founder',
-        tabImg: './assets/cast/tab-founder.png',
+        tabKey: 'ad-maya-hire',
+        tabImg: './assets/cast/ad-maya-hire.png',
         summary: 'Getting a new engineer completely set up for day one without losing an afternoon to admin.',
         coordinates: 'DocuSign offer execution, Rippling Space Black MacBook Pro 14" with Zero-Touch MDM, GitHub repos, and Slack welcome.',
         msgUser: 'Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!',
@@ -415,8 +394,8 @@ const FAMILIES = [
       {
         id: 'retail-operator',
         name: 'The Retail Operator',
-        tabKey: 'garden',
-        tabImg: './assets/cast/tab-garden.png',
+        tabKey: 'ad-coat-popup',
+        tabImg: './assets/cast/ad-coat-popup.png',
         summary: 'Catching factory delays before they derail a physical pop-up launch.',
         coordinates: 'Gmail delay audit, Shopify 30-coat transfer, Faire rush PO #4821, FedEx First Overnight, and Slack #soho-popup update.',
         msgUser: 'Redirect Soho stock and lock a backup partner so the December coat drop stays on schedule.',
@@ -501,14 +480,8 @@ function renderFamilies() {
         <div class="ad-video-frame family-video-frame">
           <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" controls playsinline preload="auto"></video>
         </div>
-        <div class="player-bar">
-          <div class="player-bar-top">
-            <button type="button" id="family-ad-play">Play Tab Ad</button>
-            <span id="family-ad-time">0.0s / 15.0s</span>
-          </div>
-          <div class="family-ad-meta">
-            <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
-          </div>
+        <div class="family-ad-meta">
+          <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
         </div>
       </div>
     </div>
@@ -527,28 +500,6 @@ function renderFamilies() {
       renderFamilies();
     });
   });
-
-  const fVideo = document.getElementById('family-ad-video');
-  const fPlay = document.getElementById('family-ad-play');
-  const fTime = document.getElementById('family-ad-time');
-  if (fVideo) {
-    const syncFamVideo = () => {
-      const t = Number.isFinite(fVideo.currentTime) ? fVideo.currentTime : 0;
-      const d = Number.isFinite(fVideo.duration) && fVideo.duration > 0 ? fVideo.duration : 15.0;
-      if (fTime) fTime.textContent = `${t.toFixed(1)}s / ${d.toFixed(1)}s`;
-      if (fPlay) fPlay.textContent = fVideo.paused ? 'Play Tab Ad' : 'Pause';
-    };
-    if (fPlay) {
-      fPlay.addEventListener('click', () => {
-        if (fVideo.paused) fVideo.play().catch(() => {});
-        else fVideo.pause();
-      });
-    }
-    ['play', 'pause', 'timeupdate', 'ended', 'loadedmetadata'].forEach((evt) => {
-      fVideo.addEventListener(evt, syncFamVideo);
-    });
-    syncFamVideo();
-  }
 
   refreshLivingTabs();
 }
@@ -834,7 +785,25 @@ const TAB_EYE_SPECS = {
   music:   { eyes: [[0.3904, 0.5247], [0.6010, 0.5246]], r: 0.0423, maxGaze: 0.40 },
   nana:    { eyes: [[0.3569, 0.4595], [0.6342, 0.4602]], r: 0.0500, maxGaze: 0.24 },
   soccer:  { eyes: [[0.3649, 0.4746], [0.6262, 0.4741]], r: 0.0547, maxGaze: 0.36 },
-  pajama:  { eyes: [[0.3061, 0.5581], [0.5184, 0.5572]], r: 0.0441, maxGaze: 0.40 }
+  pajama:  { eyes: [[0.3061, 0.5581], [0.5184, 0.5572]], r: 0.0441, maxGaze: 0.40 },
+  'ad-lost-luggage':      { eyes: [[0.4102, 0.4775], [0.5811, 0.4775]], r: 0.0345, maxGaze: 0.38 },
+  'ad-concert-drop':      { eyes: [[0.4107, 0.4811], [0.5819, 0.4808]], r: 0.0326, maxGaze: 0.38 },
+  'ad-fashion-emergency': { eyes: [[0.4102, 0.4820], [0.5820, 0.4820]], r: 0.0336, maxGaze: 0.38 },
+  'ad-ceramic-mug':       { eyes: [[0.4108, 0.4810], [0.5822, 0.4810]], r: 0.0325, maxGaze: 0.38 },
+  'ad-kyoto-trip':        { eyes: [[0.4104, 0.4806], [0.5816, 0.4805]], r: 0.0344, maxGaze: 0.38 },
+  'ad-chicago-closeout':  { eyes: [[0.4102, 0.4775], [0.5811, 0.4775]], r: 0.0345, maxGaze: 0.38 },
+  'ad-snow-day':          { eyes: [[0.4110, 0.4815], [0.5822, 0.4814]], r: 0.0328, maxGaze: 0.38 },
+  'ad-maya-hire':         { eyes: [[0.4102, 0.4862], [0.5837, 0.4862]], r: 0.0329, maxGaze: 0.38 },
+  'ad-coat-popup':        { eyes: [[0.4102, 0.4805], [0.5819, 0.4807]], r: 0.0337, maxGaze: 0.38 },
+  'ad-studio-handoff':    { eyes: [[0.4102, 0.4805], [0.5820, 0.4805]], r: 0.0335, maxGaze: 0.30 },
+  'ad-hudson-weekend':    { eyes: [[0.4102, 0.4834], [0.5811, 0.4834]], r: 0.0345, maxGaze: 0.38 },
+  'ad-sunday-vinyl':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4795]], r: 0.0347, maxGaze: 0.38 },
+  'ad-house-bills':       { eyes: [[0.4117, 0.4840], [0.5824, 0.4839]], r: 0.0324, maxGaze: 0.30 },
+  'ad-birthday-box':      { eyes: [[0.4107, 0.4839], [0.5843, 0.4852]], r: 0.0325, maxGaze: 0.38 },
+  'ad-big-sur':           { eyes: [[0.4108, 0.4811], [0.5821, 0.4811]], r: 0.0325, maxGaze: 0.38 },
+  'ad-nana-care':         { eyes: [[0.4112, 0.4836], [0.5825, 0.4836]], r: 0.0325, maxGaze: 0.30 },
+  'ad-family-audit':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4805]], r: 0.0349, maxGaze: 0.38 },
+  'ad-sunday-brunch':     { eyes: [[0.4124, 0.4860], [0.5823, 0.4843]], r: 0.0327, maxGaze: 0.38 }
 };
 
 let livingEngine = null;
