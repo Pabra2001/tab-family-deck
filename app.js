@@ -238,8 +238,8 @@ const FAMILIES = [
   },
   {
     id: 'chosen',
-    tab: 'Chosen House',
-    title: 'Chosen House',
+    tab: 'Chosen Family',
+    title: 'Chosen Family',
     meta: '4 members · Shared house & creative circle',
     desc: 'Family is formed through the people you choose to share life with. Friends and housemates share hosting, recurring household bills, and group trips without anyone playing bill collector.',
     archetypes: [
@@ -561,7 +561,7 @@ const ECON_PRESETS = [
   { id: 'one', label: 'Family of One (1)', sub: '1 Full seat', full: 1, light: 0, ops: false },
   { id: 'partners', label: 'Partners (2)', sub: '2 Full seats', full: 2, light: 0, ops: false },
   { id: 'household', label: 'Founder Household (3)', sub: '2 Full + 1 Care', full: 2, light: 1, ops: false },
-  { id: 'chosen', label: 'Chosen House (4)', sub: '4 Full seats', full: 4, light: 0, ops: false },
+  { id: 'chosen', label: 'Chosen Family (4)', sub: '4 Full seats', full: 4, light: 0, ops: false },
   { id: 'multigen', label: 'Multigenerational (5)', sub: '3 Full + 2 Care', full: 3, light: 2, ops: false },
   { id: 'studio', label: 'Studio / Office (6+)', sub: '6 Full + Ops Pool', full: 6, light: 0, ops: true }
 ];
