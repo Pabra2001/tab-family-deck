@@ -378,35 +378,60 @@
         </div>
       </div>
 
-      <!-- Clean Tab Ad Reel (Newest Consistent Batch Only) -->
-      <div class="screening-header" id="screening-room">
-        <div>
-          <p class="chapter">Latest Tab Ad Reel · Consistent new system</p>
-          <h3>Watch the newest Tab Ads across real worlds.</h3>
-        </div>
-        <div class="world-filters-inline" id="ad-world-filters" role="tablist" aria-label="Filter Tab Ads by world"></div>
-      </div>
-
-      <div class="ad-reel-layout">
-        <div class="reel-player-col">
-          <div class="ad-video-frame">
-            <video id="ad-video" controls playsinline preload="auto"></video>
+      <!-- Head-to-Head Video Comparison: OpenAI Reference Ad vs. Tab Ad -->
+      <div class="head-to-head-exhibit" id="ad-comparison">
+        <div class="h2h-head">
+          <div>
+            <p class="chapter">Direct comparison · Same brief, different operational depth</p>
+            <h3>What the category shows vs. what Tab proves.</h3>
+            <p class="h2h-sub">Both ads start from the exact same December coat-factory delay prompt. Watch them side-by-side to see how much more real work, visual specificity, and operational value Tab communicates in the same window.</p>
           </div>
-          <div class="player-bar">
-            <div class="player-bar-top">
-              <button type="button" id="ad-play-btn">Play Tab Ad</button>
-              <span id="ad-timecode">0.0s / 15.0s</span>
+          <div class="h2h-actions">
+            <button type="button" id="compare-sync-btn" class="h2h-sync-btn">Play side-by-side</button>
+            <button type="button" id="compare-reset-btn" class="h2h-reset-btn">Restart both</button>
+          </div>
+        </div>
+
+        <div class="h2h-grid">
+          <article class="h2h-col">
+            <div class="h2h-col-head">
+              <span class="h2h-tag">Base reference</span>
+              <h4>OpenAI · Dots (ChatGPT Ad)</h4>
             </div>
-          </div>
-          <div class="reel-caption" id="reel-caption"></div>
-        </div>
+            <div class="ad-video-frame h2h-video-frame">
+              <video id="compare-ref-video" src="./assets/videos/openai-dots-reference.mp4" poster="./assets/videos/openai-dots-reference-poster.jpg" controls playsinline preload="auto"></video>
+            </div>
+            <dl class="h2h-notes">
+              <div>
+                <dt>Visual representation</dt>
+                <dd>One abstract map card (“Rerouting…”), generic clip-art truck and snowflake, and a final tagline.</dd>
+              </div>
+              <div>
+                <dt>Apps &amp; operational proof</dt>
+                <dd>No real software interfaces, no product photography, no supplier backup, freight booking, or team sync.</dd>
+              </div>
+            </dl>
+          </article>
 
-        <div class="reel-grid-col">
-          <div class="catalog-head">
-            <span id="catalog-count">12 Tab Ads</span>
-            <span>Select any Tab Ad to play</span>
-          </div>
-          <div class="reel-card-grid" id="ad-catalog"></div>
+          <article class="h2h-col is-tab">
+            <div class="h2h-col-head">
+              <span class="h2h-tag is-dark">Tab creative system</span>
+              <h4>Tab · Coat Pop-Up Rescue</h4>
+            </div>
+            <div class="ad-video-frame h2h-video-frame">
+              <video id="compare-tab-video" src="./assets/videos/06-coat-popup-rescue-preview.mp4" poster="./assets/videos/06-coat-popup-rescue-poster.jpg" controls playsinline preload="auto"></video>
+            </div>
+            <dl class="h2h-notes">
+              <div>
+                <dt>Visual representation</dt>
+                <dd>Five authentic workspaces with real Camel Trench &amp; Ivory Boucle photography, live sliders, and PO paperwork.</dd>
+              </div>
+              <div>
+                <dt>Apps &amp; operational proof</dt>
+                <dd><strong>Gmail</strong> delay audit (48 short) → <strong>Shopify</strong> 30-coat shift → <strong>Faire</strong> PO #4821 (24 backup) → <strong>FedEx</strong> First Overnight → <strong>Slack</strong> 54-coat rescue.</dd>
+              </div>
+            </dl>
+          </article>
         </div>
       </div>
     </section>
@@ -523,26 +548,6 @@
             </div>
           </li>
         </ol>
-      </div>
-
-      <!-- Creative Specificity Comparison -->
-      <div class="creative-compare-card">
-        <div class="cc-copy">
-          <p class="chapter">Creative comparison · Communicating operational depth</p>
-          <h3>Visual specificity makes intelligence credible.</h3>
-          <p>The distinction alongside peers like OpenAI’s agent spots is not whether another system can run background tasks. The distinction is how clearly Tab’s creative system communicates the real operational chain.</p>
-          <p>In <strong>Coat Pop-Up Rescue</strong>, Tab catches a Milano factory delay in Gmail, transfers 30 coats across Shopify locations, locks a 24-coat rush PO (#4821) with Porto Loom on Faire, books FedEx First Overnight air cargo, and syncs the SoHo team on Slack—turning invisible multi-app logistics into a Tab Ad anyone immediately trusts.</p>
-          <button type="button" class="inline-film-link" data-open-film="coat-popup-rescue">Watch Coat Pop-Up Rescue →</button>
-        </div>
-        <div class="cc-preview">
-          <figure class="cc-poster-frame">
-            <img src="./assets/videos/06-coat-popup-rescue-poster.jpg" alt="Coat Pop-Up Rescue — Gmail, Shopify, Faire, FedEx, and Slack multi-app execution">
-            <figcaption>
-              <strong>Coat Pop-Up Rescue (Proactive · 5 apps)</strong>
-              <span>Gmail delay → Shopify 30-coat shift → Faire PO #4821 → FedEx Overnight → Slack 54-coat rescue.</span>
-            </figcaption>
-          </figure>
-        </div>
       </div>
 
       <div class="integration-pillars">

@@ -172,15 +172,6 @@ const ADS = [
   }
 ];
 
-const WORLD_FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'Business', label: 'Business' },
-  { id: 'Finance', label: 'Finance' },
-  { id: 'Travel', label: 'Travel' },
-  { id: 'Culture', label: 'Culture' },
-  { id: 'Home & Life', label: 'Home & Life' }
-];
-
 const FAMILIES = [
   {
     id: 'solo-exec',
@@ -565,150 +556,56 @@ function renderFamilies() {
   refreshLivingTabs();
 }
 
-// ---- 2. Chapter 03: Clean Tab Ad Reel (Newest Consistent Batch) ----
-let activeWorldFilter = 'all';
-let activeAdId = ADS[0].id;
+// ---- 2. Chapter 03: Head-to-Head Side-by-Side Comparison Player ----
+function initComparisonPlayer() {
+  const refVid = document.getElementById('compare-ref-video');
+  const tabVid = document.getElementById('compare-tab-video');
+  const syncBtn = document.getElementById('compare-sync-btn');
+  const resetBtn = document.getElementById('compare-reset-btn');
+  if (!refVid || !tabVid) return;
 
-function getFilteredAds() {
-  if (activeWorldFilter === 'all') return ADS;
-  return ADS.filter((a) => a.worlds.includes(activeWorldFilter));
-}
+  const updateBtn = () => {
+    if (!syncBtn) return;
+    const playing = !refVid.paused || !tabVid.paused;
+    syncBtn.textContent = playing ? 'Pause both' : 'Play side-by-side';
+  };
 
-function syncReelVideoUi() {
-  const video = document.getElementById('ad-video');
-  const playBtn = document.getElementById('ad-play-btn');
-  const timeEl = document.getElementById('ad-timecode');
-  if (!video) return;
-
-  const t = Number.isFinite(video.currentTime) ? video.currentTime : 0;
-  const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 15.0;
-  if (timeEl) timeEl.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
-  if (playBtn) playBtn.textContent = video.paused ? 'Play Tab Ad' : 'Pause';
-}
-
-function renderWorldFilters() {
-  const filtersEl = document.getElementById('ad-world-filters');
-  if (!filtersEl) return;
-
-  filtersEl.innerHTML = WORLD_FILTERS.map((w) => {
-    const count = w.id === 'all' ? ADS.length : ADS.filter((a) => a.worlds.includes(w.id)).length;
-    return `
-      <button type="button" aria-pressed="${w.id === activeWorldFilter}" data-world-filter="${w.id}">
-        ${w.label} <span>${count}</span>
-      </button>
-    `;
-  }).join('');
-
-  filtersEl.querySelectorAll('[data-world-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeWorldFilter = btn.dataset.worldFilter;
-      const visible = getFilteredAds();
-      if (visible.length && !visible.some((a) => a.id === activeAdId)) {
-        activeAdId = visible[0].id;
-        renderAdReel(false);
+  if (syncBtn) {
+    syncBtn.addEventListener('click', () => {
+      const playing = !refVid.paused || !tabVid.paused;
+      if (playing) {
+        refVid.pause();
+        tabVid.pause();
       } else {
-        renderWorldFilters();
-        renderAdGrid();
+        if (refVid.ended) refVid.currentTime = 0;
+        if (tabVid.ended) tabVid.currentTime = 0;
+        // Mute reference during synced play so Tab's audio stays clean; user can unmute either anytime
+        refVid.muted = true;
+        tabVid.muted = false;
+        refVid.play().catch(() => {});
+        tabVid.play().catch(() => {});
       }
-    });
-  });
-}
-
-function renderAdGrid() {
-  const gridEl = document.getElementById('ad-catalog');
-  const countEl = document.getElementById('catalog-count');
-  if (!gridEl) return;
-
-  const visible = getFilteredAds();
-  if (countEl) countEl.textContent = `${visible.length} ${visible.length === 1 ? 'Tab Ad' : 'Tab Ads'}`;
-
-  gridEl.innerHTML = visible.map((a) => `
-    <button type="button" class="reel-tile" aria-pressed="${a.id === activeAdId}" data-ad-pick="${a.id}">
-      <div class="reel-tile-thumb">
-        <img src="${a.poster}" alt="${a.title}" loading="lazy">
-        <span class="reel-tile-badge">${a.trigger}</span>
-      </div>
-      <div class="reel-tile-body">
-        <strong>${a.title}</strong>
-        <span>${a.apps}</span>
-      </div>
-    </button>
-  `).join('');
-
-  gridEl.querySelectorAll('[data-ad-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeAdId = btn.dataset.adPick;
-      renderAdReel(true);
-    });
-  });
-}
-
-function renderAdReel(autoPlay = false) {
-  const video = document.getElementById('ad-video');
-  const capEl = document.getElementById('reel-caption');
-  if (!video) return;
-
-  const ad = getAdById(activeAdId);
-  renderWorldFilters();
-  renderAdGrid();
-
-  video.pause();
-  video.poster = ad.poster;
-  video.src = ad.video;
-  video.load();
-  if (autoPlay) {
-    video.play().catch(() => {});
-  }
-
-  if (capEl) {
-    capEl.innerHTML = `
-      <span class="reel-cap-kicker">${ad.trigger} · ${ad.worlds.join(' / ')}</span>
-      <h4>${ad.title}</h4>
-      <p class="reel-cap-quote">${ad.opening}</p>
-      <p class="reel-cap-apps">${ad.apps}</p>
-      <p class="reel-cap-payoff">${ad.payoff}</p>
-    `;
-  }
-
-  syncReelVideoUi();
-}
-
-function openFilmInScreeningRoom(adId) {
-  const ad = ADS.find((a) => a.id === adId);
-  if (!ad) return;
-  activeWorldFilter = 'all';
-  activeAdId = ad.id;
-  renderAdReel(false);
-  const section = document.getElementById('screening-room');
-  if (section) {
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-function bindFilmJumpButtons(root = document) {
-  root.querySelectorAll('[data-open-film]').forEach((btn) => {
-    if (btn.dataset.boundFilm) return;
-    btn.dataset.boundFilm = '1';
-    btn.addEventListener('click', () => {
-      openFilmInScreeningRoom(btn.dataset.openFilm);
-    });
-  });
-}
-
-function initAdControls() {
-  const video = document.getElementById('ad-video');
-  const playBtn = document.getElementById('ad-play-btn');
-  if (!video) return;
-
-  if (playBtn) {
-    playBtn.addEventListener('click', () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
+      updateBtn();
     });
   }
-  ['play', 'pause', 'timeupdate', 'ended', 'loadedmetadata', 'seeked'].forEach((evt) => {
-    video.addEventListener(evt, syncReelVideoUi);
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      refVid.currentTime = 0;
+      tabVid.currentTime = 0;
+      refVid.muted = true;
+      tabVid.muted = false;
+      refVid.play().catch(() => {});
+      tabVid.play().catch(() => {});
+      updateBtn();
+    });
+  }
+
+  ['play', 'pause', 'ended'].forEach((evt) => {
+    refVid.addEventListener(evt, updateBtn);
+    tabVid.addEventListener(evt, updateBtn);
   });
+  updateBtn();
 }
 
 // ---- 3. Chapter 05: Expanded Unit Economics Calculator ----
@@ -1319,9 +1216,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
   renderFamilies();
-  renderAdReel(false);
-  initAdControls();
+  initComparisonPlayer();
   initEconControls();
-  bindFilmJumpButtons(document);
   refreshLivingTabs();
 });

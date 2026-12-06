@@ -2566,6 +2566,132 @@ main > section {
   line-height: 1.32;
 }
 
+/* Chapter 03: Head-to-Head Side-by-Side Comparison (OpenAI Dots vs Tab Coat Pop-Up Rescue) */
+.head-to-head-exhibit {
+  background: var(--exhibit);
+  border-radius: clamp(14px, 1.6vw, 22px);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.h2h-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.h2h-sub {
+  margin-top: 0.55rem;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  color: var(--quiet);
+  line-height: 1.52;
+}
+
+.h2h-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.h2h-sync-btn {
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.86rem;
+  font-weight: 640;
+  transition: opacity 150ms ease;
+}
+.h2h-sync-btn:hover { opacity: 0.88; }
+
+.h2h-reset-btn {
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 560;
+}
+.h2h-reset-btn:hover { border-color: var(--ink); }
+
+.h2h-grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.h2h-col {
+  background: var(--bg);
+  border: 1px solid var(--rule-light);
+  border-radius: 18px;
+  padding: clamp(1.15rem, 2.2vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.h2h-col.is-tab {
+  border-color: var(--ink);
+}
+
+.h2h-col-head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.h2h-col-head h4 {
+  font-size: 1.2rem;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+}
+
+.h2h-tag {
+  font-size: 0.7rem;
+  font-weight: 640;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--quiet);
+}
+.h2h-tag.is-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.h2h-video-frame {
+  max-width: 340px;
+}
+
+.h2h-notes {
+  width: 100%;
+  margin: 1.15rem 0 0;
+}
+.h2h-notes > div {
+  border-top: 1px solid var(--rule-light);
+  padding: 0.7rem 0;
+}
+.h2h-notes dt {
+  font-size: 0.74rem;
+  font-weight: 640;
+  color: var(--quiet);
+}
+.h2h-notes dd {
+  font-size: 0.87rem;
+  line-height: 1.48;
+  margin-top: 0.22rem;
+  color: var(--ink);
+}
+
 .screening-room-v2 {
   display: grid;
   grid-template-columns: minmax(240px, 285px) minmax(290px, 370px) minmax(0, 1fr);
@@ -3278,7 +3404,7 @@ footer.mast-foot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 3.5vw, 2.5rem);
   }
-  .editorial, .family-spread, .archetype-detail-card.is-contained, .ad-reel-layout, .screening-room, .screening-room-v2, .econ-two-col, .modeler-grid, .flatlay-spread, .integration-pillars, .integration-lead-quote, .wearables-kit-spread, .palette-head, .wearables-lifestyle-grid, .persona-stage, .anatomy-head, .fixed-adaptive-grid, .creative-compare-card { grid-template-columns: 1fr; }
+  .editorial, .family-spread, .archetype-detail-card.is-contained, .h2h-grid, .ad-reel-layout, .screening-room, .screening-room-v2, .econ-two-col, .modeler-grid, .flatlay-spread, .integration-pillars, .integration-lead-quote, .wearables-kit-spread, .palette-head, .wearables-lifestyle-grid, .persona-stage, .anatomy-head, .fixed-adaptive-grid, .creative-compare-card { grid-template-columns: 1fr; }
   .family-ad-col, .reel-player-col { align-items: center; }
   .reel-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wearables-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
