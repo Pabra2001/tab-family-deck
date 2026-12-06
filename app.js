@@ -1367,9 +1367,22 @@ function initStripAdVideo() {
   }
 }
 
+function initSilentLoopVideos() {
+  document.querySelectorAll('video[data-silent-loop]').forEach((v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    const play = () => v.play().catch(() => {});
+    play();
+    v.addEventListener('loadeddata', play, { once: true });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
+  initSilentLoopVideos();
   renderFamilies();
   renderPersonaExhibit();
   initComparisonPlayer();

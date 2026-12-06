@@ -303,7 +303,8 @@ main > section {
   margin: 0;
   display: block;
 }
-.system-strip figure img {
+.system-strip figure img,
+.system-strip figure video {
   width: 100%;
   height: auto;
   display: block;
@@ -3355,106 +3356,111 @@ main > section {
   margin-top: 2px;
 }
 
-/* Closing Ecosystem Synthesis */
+/* Closing Ecosystem Synthesis — Swiss Editorial 6-Plate Strip */
 .ecosystem-closing {
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
 }
-
-.ecosystem-diagram {
-  position: relative;
-  background: var(--exhibit);
-  border-radius: clamp(16px, 2vw, 24px);
-  min-height: 490px;
+.eco-strip-head {
+  margin-bottom: 1rem;
+}
+.ecosystem-strip {
   display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 2rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
 }
-.eco-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.eco-lines line {
-  stroke: rgba(23, 23, 25, 0.22);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 6;
-}
-
-.eco-hub {
-  position: relative;
-  z-index: 4;
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 28px;
-  padding: 1.5rem 2.1rem;
-  text-align: center;
+.eco-plate {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  box-shadow: 0 22px 48px rgba(23, 23, 25, 0.16);
-}
-.eco-hub-face { width: 84px; margin-bottom: 0.25rem; }
-.eco-hub strong {
-  font-family: 'TabWordmark', Georgia, serif;
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1.02;
-}
-.eco-hub span {
-  font-size: 0.84rem;
-  color: rgba(240, 239, 235, 0.78);
-}
-
-.eco-spoke {
-  position: absolute;
-  z-index: 3;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  padding: 0.8rem 1.15rem;
-  min-width: 170px;
-  text-align: center;
-  transition: transform 180ms ease, border-color 180ms ease;
-}
-.eco-spoke:hover {
+  color: var(--ink);
   text-decoration: none;
-  border-color: var(--ink);
-  transform: translateY(-2px);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.7rem;
+  transition: border-color 180ms ease;
 }
-.eco-spoke .idx {
+.eco-plate:hover {
+  text-decoration: none;
+  border-top-color: var(--ink);
+}
+.eco-plate .idx {
   display: block;
   font-size: 0.7rem;
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
+  margin-bottom: 0.55rem;
 }
-.eco-spoke strong {
+.eco-plate-media {
+  position: relative;
   display: block;
-  font-size: 0.98rem;
-  font-weight: 650;
-  margin-top: 2px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--exhibit);
+  border: 1px solid var(--exhibit-border);
+  margin-bottom: 0.75rem;
 }
-.eco-spoke small {
+.eco-plate-media img,
+.eco-plate-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eco-plate:hover .eco-plate-media img,
+.eco-plate:hover .eco-plate-media video {
+  transform: scale(1.035);
+}
+.eco-plate-media.is-studio {
+  display: grid;
+  place-items: center;
+  padding: 18%;
+}
+.eco-plate-media.is-studio img {
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(23, 23, 25, 0.1));
+}
+.eco-plate-media.is-family {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding: 0 10%;
+}
+.eco-plate-media.is-family img {
+  width: 125%;
+  height: auto;
+  max-width: none;
+  justify-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(23, 23, 25, 0.12));
+}
+.eco-plate-media.is-family img:nth-child(2) {
+  position: relative;
+  z-index: 2;
+  transform: translateY(-6%) scale(1.12);
+}
+.eco-plate:hover .eco-plate-media.is-family img:nth-child(2) {
+  transform: translateY(-9%) scale(1.15);
+}
+.eco-plate strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 630;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.eco-plate small {
   display: block;
   font-size: 0.76rem;
   color: var(--quiet);
-  margin-top: 2px;
+  margin-top: 0.18rem;
+  line-height: 1.3;
 }
 
-.sp-identity  { top: 28px; left: 50%; transform: translateX(-50%); }
-.sp-identity:hover { transform: translate(-50%, -2px); }
-.sp-world     { top: 112px; right: 7%; }
-.sp-people    { bottom: 112px; right: 7%; }
-.sp-films     { bottom: 28px; left: 50%; transform: translateX(-50%); }
-.sp-films:hover { transform: translate(-50%, -2px); }
-.sp-shared    { bottom: 112px; left: 7%; }
-.sp-wearables { top: 112px; left: 7%; }
-
 .ecosystem-manifesto {
-  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
   max-width: 72ch;
 }
 .ecosystem-manifesto h2 {
@@ -3467,7 +3473,7 @@ main > section {
 }
 .closing-lockup {
   margin-top: 1.75rem;
-  padding-top: 1.35rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--ink);
   display: flex;
   flex-wrap: wrap;
@@ -3488,9 +3494,9 @@ main > section {
 
 footer.mast-foot {
   width: min(1340px, 100% - clamp(32px, 8vw, 128px));
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2rem;
   border-top: 1px solid var(--ink);
-  padding-top: 1.25rem;
+  padding-top: 1.1rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -3579,19 +3585,8 @@ footer.mast-foot {
   .player-col { align-items: center; }
   .film-catalog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  /* Ecosystem diagram stacks cleanly on narrower screens */
-  .ecosystem-diagram {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .eco-lines { display: none; }
-  .eco-hub { grid-column: 1 / -1; order: -1; margin-bottom: 0.5rem; }
-  .eco-spoke {
-    position: static;
-    transform: none !important;
-    min-width: 0;
+  .ecosystem-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -3628,7 +3623,8 @@ footer.mast-foot {
     border-top: 1px solid var(--rule-light);
   }
   .stage-tabs button:nth-child(-n+2) { border-top: 0; }
-  .system-strip, .idiom-strip, .dimensions-strip, .anatomy-steps, .comp-columns, .our-gaps-list, .wearables-pillars, .ecosystem-diagram { grid-template-columns: 1fr; }
+  .system-strip, .idiom-strip, .dimensions-strip, .anatomy-steps, .comp-columns, .our-gaps-list, .wearables-pillars { grid-template-columns: 1fr; }
+  .ecosystem-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .living-face-btn { width: min(54%, 190px); }
   .system-strip figure.family-icon-mosaic { max-width: 280px; margin-inline: auto; }
   .bill-row { grid-template-columns: 1fr 78px 66px; gap: 10px; font-size: 0.84rem; }
