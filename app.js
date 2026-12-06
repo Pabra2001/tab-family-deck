@@ -126,12 +126,12 @@ const ADS = [
     poster: './assets/videos/three-gen-sunday-brunch-poster.jpg'
   },
   {
-    id: 'snow-day-work-pivot',
-    title: 'Snow Day Work Pivot',
-    trigger: 'Proactive',
-    apps: 'Zoom · DoorDash · Thermostat · iMessage',
-    video: './assets/videos/snow-day-work-pivot-preview.mp4',
-    poster: './assets/videos/snow-day-work-pivot-poster.jpg'
+    id: 'snow-day-morning-pivot',
+    title: 'Snow Day Morning Pivot',
+    trigger: 'Reactive',
+    apps: 'Zoom · Nest · DoorDash · iMessage',
+    video: './assets/videos/snow-day-morning-pivot-preview.mp4',
+    poster: './assets/videos/snow-day-morning-pivot-poster.jpg'
   },
   {
     id: 'maya-new-hire',
@@ -142,12 +142,12 @@ const ADS = [
     poster: './assets/videos/10-maya-new-hire-poster.jpg'
   },
   {
-    id: 'coat-popup-rescue',
-    title: 'Coat Pop-Up Rescue',
+    id: 'soho-popup-drop-rescue',
+    title: 'SoHo Pop-Up Drop Rescue',
     trigger: 'Proactive',
-    apps: 'Gmail · Shopify · Faire · FedEx · Slack',
-    video: './assets/videos/06-coat-popup-rescue-preview.mp4',
-    poster: './assets/videos/06-coat-popup-rescue-poster.jpg'
+    apps: 'Shopify · Faire · FedEx · Slack',
+    video: './assets/videos/soho-popup-drop-rescue-preview.mp4',
+    poster: './assets/videos/soho-popup-drop-rescue-poster.jpg'
   }
 ];
 
@@ -374,11 +374,11 @@ const FAMILIES = [
         name: 'The Working Parent',
         tabKey: 'ad-snow-day',
         tabImg: './assets/cast/ad-snow-day.png',
-        summary: 'Pivoting cleanly when a sudden snow day closes school and delays the morning commute.',
-        coordinates: 'Proactive Zoom shift for 9 AM meetings, DoorDash hot cocoa for the kids, thermostat prep, and texting Maya.',
-        msgUser: 'Snow day and delayed train?! Move 9 AM to Zoom, order cocoa, heat the house, and text Maya.',
-        msgTab: 'Handled—9 AM moved to Zoom, DoorDash cocoa on the way, home heated, and Maya already looped in.',
-        adId: 'snow-day-work-pivot'
+        summary: 'Pivoting cleanly when a sudden 7:15 AM snow day closes school right before a 9 AM leadership review.',
+        coordinates: 'Zoom 9:00 AM Leadership Review shift, Nest living room heating 67° → 72°F, DoorDash Maple Street Bakery cocoa & pancakes, and iMessage to Maya.',
+        msgUser: 'Snow day! Move 9 AM review to Zoom, heat the house, get cocoa and pancakes, text Maya.',
+        msgTab: 'Pivoting your snow morning right now—9 AM moved to Zoom, house heating to 72°F, Maple Street cocoa & pancakes arriving 8:10 AM, Maya texted.',
+        adId: 'snow-day-morning-pivot'
       },
       {
         id: 'hiring-founder',
@@ -396,11 +396,11 @@ const FAMILIES = [
         name: 'The Retail Operator',
         tabKey: 'ad-coat-popup',
         tabImg: './assets/cast/ad-coat-popup.png',
-        summary: 'Catching factory delays before they derail a physical pop-up launch.',
-        coordinates: 'Gmail delay audit, Shopify 30-coat transfer, Faire rush PO #4821, FedEx First Overnight, and Slack #soho-popup update.',
-        msgUser: 'Redirect Soho stock and lock a backup partner so the December coat drop stays on schedule.',
-        msgTab: 'Rescued—54 coats secured across Shopify and Porto Loom, FedEx Overnight booked, and #soho-popup updated.',
-        adId: 'coat-popup-rescue'
+        summary: 'Catching supplier shipping delays before they derail tomorrow’s SoHo wool coat pop-up opening.',
+        coordinates: 'Shopify 30-coat Brooklyn → SoHo transfer, Faire rush PO #4821 for 24 coats, FedEx First Overnight 8:00 AM arrival, and Slack #soho-popup crew sync.',
+        msgUser: 'Yes, save tomorrow’s SoHo opening! Pull Brooklyn stock, book the rush backup order, and alert the team.',
+        msgTab: 'Rescued—54 coats secured across Shopify and Faire PO #4821, FedEx Overnight booked for 8:00 AM, and #soho-popup updated.',
+        adId: 'soho-popup-drop-rescue'
       }
     ]
   }
@@ -408,6 +408,97 @@ const FAMILIES = [
 
 function getAdById(id) {
   return ADS.find((a) => a.id === id) || ADS[0];
+}
+
+const PERSONAS = [
+  {
+    id: 'executive',
+    name: 'The Executive',
+    subtitle: 'Work, travel, coordination',
+    tabKey: 'founder',
+    tabImg: './assets/cast/tab-founder.png',
+    appearance: 'Architectural matte-black glasses, tailored cashmere styling, calm focused gaze.',
+    communication: 'Concise morning briefings, proactive delay alerts, approval-first summaries before spending.',
+    context: 'Flight seat preferences, dining regulars, board calendar cadence, corporate card & finance contacts.',
+    execution: 'Fly Delta & Nordstrom rush recovery, Expensify/Excel/Ramp reconciliation, DocuSign & Rippling operations.',
+    physical: 'Leather clasp or discreet watch-band mount carrying the live 38mm OLED core.',
+    films: ['lost-luggage', 'chicago-trip-closeout']
+  },
+  {
+    id: 'music-lover',
+    name: 'The Music Lover',
+    subtitle: 'Culture, events, experiences',
+    tabKey: 'music',
+    tabImg: './assets/cast/tab-music.png',
+    appearance: 'Over-ear studio headphones, varsity collar, expressive catchlight reactions.',
+    communication: 'Immediate proactive drop alerts, conversational energy, fast one-tap group plan sharing.',
+    context: 'Favorite artists, Brooklyn & downtown venues, neighborhood restaurants, close concert crew.',
+    execution: 'DICE floor tickets via Apple Pay, Resy pre-show pacing tables, Spotify playlists & iMessage coordination.',
+    physical: 'Mirror-chrome curb-chain belt carabiner clipped to everyday street carry.',
+    films: ['concert-drop-rescue', 'sunday-vinyl-pasta-night']
+  },
+  {
+    id: 'active',
+    name: 'The Active Individual',
+    subtitle: 'Movement, outdoors, rhythm',
+    tabKey: 'soccer',
+    tabImg: './assets/cast/tab-soccer.png',
+    appearance: 'Terrycloth sweatband, striped athletic jersey, high-contrast active voice halo.',
+    communication: 'Early-morning condition checks, hands-free voice prompts, crisp checklist confirmations.',
+    context: 'Weekend coast routes, weather pivots, early-morning routines, gear sizing, and outdoor crew calendars.',
+    execution: 'Airbnb coast houses, Turo pickups, Apple Maps routing, Zoom snow-day shifts, and rapid local couriers.',
+    physical: 'Electric volt-lime running-vest or backpack clip-on with push-to-talk voice halo.',
+    films: ['big-sur-coast-roadtrip', 'snow-day-work-pivot']
+  },
+  {
+    id: 'creative',
+    name: 'The Creative',
+    subtitle: 'Studio, drops, hosting',
+    tabKey: 'chef',
+    tabImg: './assets/cast/tab-chef.png',
+    appearance: 'Personalized studio wardrobe—French toque, gingham neckerchief, or sun hat depending on the day.',
+    communication: 'Proactive supplier alerts, visual status summaries, effortless client handoffs & group splits.',
+    context: 'Pop-up schedules, ceramic & apparel SKUs, Figma brand kits, favorite purveyors, and studio timelines.',
+    execution: 'Shopify inventory shifts, Faire & QuickBooks POs, Meta Ads caps, Klaviyo VIPs, Figma exports & Stripe billing.',
+    physical: 'Expressive bag charm or saddle-leather clasp attached to a studio tote.',
+    films: ['coat-popup-rescue', 'ceramic-mug-restock', 'studio-brand-handoff']
+  },
+  {
+    id: 'grandparent',
+    name: 'The Grandparent',
+    subtitle: 'Care, clarity, independence',
+    tabKey: 'nana',
+    tabImg: './assets/cast/tab-nana.png',
+    appearance: 'Gold wire-rim spectacles, cable-knit cardigan, familiar calm expression.',
+    communication: 'Large-print clarity, unhurried cadence, zero technical jargon, automatic caregiver sync.',
+    context: 'Pharmacy schedule, trusted physicians, preferred drivers, family birthdays and Sunday brunches.',
+    execution: 'CVS $0 copay refills, Zocdoc rescheduling, Uber Reserve door-to-door rides, shared Apple Calendar sync.',
+    physical: 'Simple open-front clip-on or ribbed wrist mount—direct voice access with zero smartphone friction.',
+    films: ['nana-thursday-care-sync', 'three-gen-sunday-brunch']
+  }
+];
+
+function openFamilyAdById(adId) {
+  for (const fam of FAMILIES) {
+    const match = fam.archetypes.find((a) => a.adId === adId);
+    if (match) {
+      activeFamilyId = fam.id;
+      activeArchetypeByFamily[fam.id] = match.id;
+      renderFamilies();
+      const target = document.getElementById('family-showcase');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  }
+}
+
+function bindFilmJumpButtons(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-open-film]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openFamilyAdById(btn.dataset.openFilm);
+    });
+  });
 }
 
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
@@ -565,6 +656,88 @@ function renderFamilies() {
     });
   });
 
+  refreshLivingTabs();
+}
+
+// ---- 1b. Chapter 02: Identity & Personalization Exhibit ----
+let activePersonaId = PERSONAS[0].id;
+
+function renderPersonaExhibit() {
+  const el = document.getElementById('persona-exhibit');
+  if (!el) return;
+
+  const p = PERSONAS.find((x) => x.id === activePersonaId) || PERSONAS[0];
+
+  el.innerHTML = `
+    <div class="persona-exhibit-head">
+      <div>
+        <p class="chapter">Interactive personalization exhibit · Authentic living Tab cast</p>
+        <h4>Select a person to see how their Tab adapts across four dimensions.</h4>
+      </div>
+      <div class="persona-picker" role="tablist" aria-label="Choose a person">
+        ${PERSONAS.map((item) => `
+          <button type="button" class="persona-card-btn" aria-pressed="${item.id === p.id}" data-persona="${item.id}">
+            <span class="persona-mini-img"><img src="${item.tabImg}" alt="${item.name}"></span>
+            <span>
+              <strong>${item.name}</strong>
+              <small>${item.subtitle}</small>
+            </span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="persona-stage">
+      <div class="persona-hero-col">
+        <button type="button" class="persona-living-stage" data-living-tab="${p.tabKey}" aria-label="Interactive ${p.name} Tab">
+          <img src="${p.tabImg}" alt="${p.name} Tab">
+        </button>
+        <strong>${p.name}</strong>
+        <span>${p.subtitle}</span>
+        <div class="persona-films">
+          <small>Watch their Tab Ads</small>
+          <div class="related-films-row">
+            ${p.films.map((fid) => {
+              const film = getAdById(fid);
+              return `<button type="button" class="film-jump-chip" data-open-film="${film.id}">${film.title} <span>↗</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <dl class="persona-spec-grid">
+        <div>
+          <dt>01 / Appearance <em>Demonstrated</em></dt>
+          <dd>${p.appearance}</dd>
+        </div>
+        <div>
+          <dt>02 / Communication <em>Proposed</em></dt>
+          <dd>${p.communication}</dd>
+        </div>
+        <div>
+          <dt>03 / Context <em>Proposed</em></dt>
+          <dd>${p.context}</dd>
+        </div>
+        <div>
+          <dt>04 / Execution <em>Proposed</em></dt>
+          <dd>${p.execution}</dd>
+        </div>
+        <div class="is-full-span">
+          <dt>Physical expression (Chapter 06 continuity)</dt>
+          <dd>${p.physical}</dd>
+        </div>
+      </dl>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-persona]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePersonaId = btn.dataset.persona;
+      renderPersonaExhibit();
+    });
+  });
+
+  bindFilmJumpButtons(el);
   refreshLivingTabs();
 }
 
@@ -826,9 +999,9 @@ const TAB_EYE_SPECS = {
   'ad-ceramic-mug':       { eyes: [[0.4108, 0.4810], [0.5822, 0.4810]], r: 0.0325, maxGaze: 0.38 },
   'ad-kyoto-trip':        { eyes: [[0.4104, 0.4806], [0.5816, 0.4805]], r: 0.0344, maxGaze: 0.38 },
   'ad-chicago-closeout':  { eyes: [[0.4102, 0.4775], [0.5811, 0.4775]], r: 0.0345, maxGaze: 0.38 },
-  'ad-snow-day':          { eyes: [[0.4110, 0.4815], [0.5822, 0.4814]], r: 0.0328, maxGaze: 0.38 },
+  'ad-snow-day':          { eyes: [[0.4102, 0.4785], [0.5820, 0.4785]], r: 0.0352, maxGaze: 0.38 },
   'ad-maya-hire':         { eyes: [[0.4102, 0.4862], [0.5837, 0.4862]], r: 0.0329, maxGaze: 0.38 },
-  'ad-coat-popup':        { eyes: [[0.4102, 0.4805], [0.5819, 0.4807]], r: 0.0337, maxGaze: 0.38 },
+  'ad-coat-popup':        { eyes: [[0.4092, 0.4775], [0.5811, 0.4775]], r: 0.0342, maxGaze: 0.38 },
   'ad-studio-handoff':    { eyes: [[0.4102, 0.4805], [0.5820, 0.4805]], r: 0.0335, maxGaze: 0.30 },
   'ad-hudson-weekend':    { eyes: [[0.4102, 0.4834], [0.5811, 0.4834]], r: 0.0345, maxGaze: 0.38 },
   'ad-sunday-vinyl':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4795]], r: 0.0347, maxGaze: 0.38 },
@@ -1216,6 +1389,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
   renderFamilies();
+  renderPersonaExhibit();
   initComparisonPlayer();
   initEconControls();
   refreshLivingTabs();
