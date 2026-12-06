@@ -169,28 +169,6 @@ const FAMILIES = [
         msgUser: 'Wait, seriously? Yes—file the bag claim and rush a blazer and shoes over!',
         msgTab: 'Locked—Delta courier + $250 credit filed, Nordstrom 40R blazer & derbies dispatched via Uber Courier, Fairmont steamer armed.',
         adId: 'lost-luggage'
-      },
-      {
-        id: 'music-solo',
-        name: 'The Music Lover',
-        tabKey: 'ad-concert-drop',
-        tabImg: './assets/cast/ad-concert-drop.png',
-        summary: 'Tracking secret concert drops, neighborhood dining, and spontaneous nights out with close friends.',
-        coordinates: 'Proactive ticket drop alerts, Apple Pay floor tickets, pre-show Resy pacing, and group iMessage coordination.',
-        msgUser: 'WAIT WHAT?! Parcels at Brooklyn Steel tonight—grab two right now!',
-        msgTab: 'Front row locked—two GA Floor tickets in Wallet, Lilia at 6:15 PM with pre-show pacing, and Alex already replied.',
-        adId: 'concert-drop-rescue'
-      },
-      {
-        id: 'style-solo',
-        name: 'The Style Insider',
-        tabKey: 'ad-fashion-emergency',
-        tabImg: './assets/cast/ad-fashion-emergency.png',
-        summary: 'Last-minute wardrobe pivots before major evenings, galleries, and galas.',
-        coordinates: 'Same-day luxury sourcing across SSENSE and NET-A-PORTER, stored sizing checks, and rush courier arrival.',
-        msgUser: 'Tab, someone else is wearing my dress to the gala tonight.',
-        msgTab: 'Handled—curated replacements in your size pulled across SSENSE and NET-A-PORTER with same-day courier locked.',
-        adId: 'fashion-emergency'
       }
     ]
   },
@@ -201,28 +179,6 @@ const FAMILIES = [
     meta: '2 members · Shared home, studio, or company',
     desc: 'Two demanding lives sharing a calendar, business, or home. Each partner keeps their own private Tab while sharing studio drops, client deliverables, and life milestones.',
     archetypes: [
-      {
-        id: 'brand-founder',
-        name: 'The Brand Founder',
-        tabKey: 'ad-ceramic-mug',
-        tabImg: './assets/cast/ad-ceramic-mug.png',
-        summary: 'Running limited-edition drops, managing inventory, supplier purchase orders, and paid media spend.',
-        coordinates: 'Shopify Wave 2 restocks, Meta Ads daily spend caps, QuickBooks supplier POs, and Klaviyo VIP campaigns.',
-        msgUser: 'Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.',
-        msgTab: 'Wave two live—400 units published, Meta capped at $85/day, QuickBooks PO #4082 dispatched, and 2,480 VIPs notified.',
-        adId: 'ceramic-mug-restock'
-      },
-      {
-        id: 'design-partner',
-        name: 'The Design Partner',
-        tabKey: 'ad-studio-handoff',
-        tabImg: './assets/cast/ad-studio-handoff.png',
-        summary: 'Shipping final client rebrands, dispatching invoices, and locking celebratory dinner right after handoff.',
-        coordinates: 'Figma 4× brand kit export, Stripe $9,200 invoice + ACH receipt, Balthazar 8 PM table on Resy, and Slack #design-ship.',
-        msgUser: 'Wrapped the Studio North rebrand! Export Figma, send the Stripe invoice, book dinner, and alert Slack.',
-        msgTab: 'Shipping the rebrand and locking dinner—Figma kit live, $9,200 Stripe invoice sent, Balthazar locked at 8 PM, Slack updated.',
-        adId: 'studio-brand-handoff'
-      },
       {
         id: 'weekend-partners',
         name: 'The Weekend Partners',
@@ -244,17 +200,6 @@ const FAMILIES = [
     desc: 'Family is formed through the people you choose to share life with. Friends and housemates share hosting, recurring household bills, and group trips without anyone playing bill collector.',
     archetypes: [
       {
-        id: 'house-host',
-        name: 'The House Host',
-        tabKey: 'ad-sunday-vinyl',
-        tabImg: './assets/cast/ad-sunday-vinyl.png',
-        summary: 'Putting together Sunday pasta and vinyl for eight friends in one effortless breath.',
-        coordinates: 'Spotify courtyard vinyl mix, Eataly tagliatelle & burrata via Instacart, 3 chilled pet-nats via Uber Eats, and house iMessage.',
-        msgUser: 'Hosting eight friends Sunday! Order Eataly pasta fixings, cue our vinyl dinner mix, chill wine, and text everyone.',
-        msgTab: 'Setting the Sunday table and vinyl—Eataly ordered, playlist queued, chilled wine en route, and the house is looped in.',
-        adId: 'sunday-vinyl-pasta-night'
-      },
-      {
         id: 'house-bills',
         name: 'The Shared-Bills Anchor',
         tabKey: 'ad-house-bills',
@@ -264,17 +209,6 @@ const FAMILIES = [
         msgUser: 'Monthly house bills hit! Split utilities 4 ways, lock our fiber rate, and send Apple Pay requests.',
         msgTab: 'Splitting bills and locking fiber—Splitwise posted, Xfinity locked at $55/mo, Con Edison verified, and 3 Apple Pay requests sent.',
         adId: 'house-bills-wifi-reset'
-      },
-      {
-        id: 'travel-crew',
-        name: 'The Travel Crew',
-        tabKey: 'ad-kyoto-trip',
-        tabImg: './assets/cast/ad-kyoto-trip.png',
-        summary: 'Turning a group bucket-list chat into booked stays, rail passes, and a real itinerary.',
-        coordinates: 'Kyoto ryokan booking on Airbnb, Shinkansen seats, and mapped day-one routing shared cleanly.',
-        msgUser: 'Turn my Kyoto bucket list into a real trip. Book the ryokan, Shinkansen, and map day one!',
-        msgTab: 'Booked—Kyoto ryokan confirmed on Airbnb, Shinkansen locked, and day-one map ready for the crew.',
-        adId: 'kyoto-trip-plan'
       }
     ]
   },
@@ -286,17 +220,6 @@ const FAMILIES = [
     desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, and traveling friends stay synced across flights, birthdays, and weekend reunions.',
     archetypes: [
       {
-        id: 'family-connector',
-        name: 'The Sibling Connector',
-        tabKey: 'ad-birthday-box',
-        tabImg: './assets/cast/ad-birthday-box.png',
-        summary: 'Showing up across states with overnight NYC bagels, synced time zones, and a birthday call.',
-        coordinates: 'Goldbelly NYC bagel & lox box via Apple Pay, FedEx Priority Overnight to Austin, EST/CST FaceTime calendar invite, and Messages.',
-        msgUser: 'My sister’s birthday is tomorrow in Austin! Ship NYC bagels overnight, book FaceTime, and text her.',
-        msgTab: 'Shipping bagels and locking FaceTime—Goldbelly box flying FedEx Overnight to Austin, calendar synced across time zones, Maya texted.',
-        adId: 'cross-country-birthday-box'
-      },
-      {
         id: 'frequent-traveler',
         name: 'The Frequent Traveler',
         tabKey: 'ad-chicago-closeout',
@@ -306,17 +229,6 @@ const FAMILIES = [
         msgUser: 'Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!',
         msgTab: 'Books closed—$964.40 Expensify report #408 submitted, budget matched, $435 Ramp holds cleared, Finance emailed.',
         adId: 'chicago-trip-closeout'
-      },
-      {
-        id: 'weekend-crew',
-        name: 'The Weekend Crew',
-        tabKey: 'ad-big-sur',
-        tabImg: './assets/cast/ad-big-sur.png',
-        summary: 'Coordinating a coastal reunion house, convertible pickup, sunset terrace, and Highway 1 route.',
-        coordinates: 'Big Sur cliffside Airbnb, Turo 911 Cabriolet pickup in Carmel, Sierra Mar 6:30 PM on Resy, and live Apple Maps Highway 1 route.',
-        msgUser: 'Big Sur weekend! Book the ocean house, reserve a convertible, grab sunset dinner, and map Highway 1.',
-        msgTab: 'Booking Big Sur and Highway 1—cliffside house locked, Turo convertible set, Sierra Mar confirmed at 6:30 PM, ETA sent.',
-        adId: 'big-sur-coast-roadtrip'
       }
     ]
   },
@@ -337,28 +249,6 @@ const FAMILIES = [
         msgUser: 'Keep tabs on Nana’s meds, move Dr. Patel to Thursday, book her black car, and sync family calendar.',
         msgTab: 'Setting Nana’s meds and Thursday ride—CVS confirmed, Dr. Patel moved to Thu 11:30 AM, Marcus locked on Uber Black, family synced.',
         adId: 'nana-thursday-care-sync'
-      },
-      {
-        id: 'family-treasurer',
-        name: 'The Household Optimizer',
-        tabKey: 'ad-family-audit',
-        tabImg: './assets/cast/ad-family-audit.png',
-        summary: 'Consolidating five family mobile lines, multi-car insurance discounts, and automated monthly savings.',
-        coordinates: 'T-Mobile 5-line consolidation (-$65/mo), GEICO multi-car rate flip (-$55/mo), Chase fee waiver, and Wealthfront $120/mo Auto-Save.',
-        msgUser: 'Audit our family plans! Combine mobile lines, lock our multi-car discount, and auto-save the difference.',
-        msgTab: 'Trimming family plans and auto-saving—T-Mobile & GEICO down $120/mo total, Chase fee waived, and Wealthfront Auto-Save live.',
-        adId: 'family-plan-rate-audit'
-      },
-      {
-        id: 'sunday-host',
-        name: 'The Family Host',
-        tabKey: 'ad-sunday-brunch',
-        tabImg: './assets/cast/ad-sunday-brunch.png',
-        summary: 'Bringing three generations together for Sunday brunch with highchair seating, bakery cake, and Nana’s ride.',
-        coordinates: 'OpenTable garden patio for 7 (highchair + accessible), Whole Foods berry cake via Apple Pay, Uber XL for Nana, and Apple Calendar.',
-        msgUser: 'Sunday brunch for 7! Book a patio table, order the bakery cake, get Nana an Uber XL, and sync everyone.',
-        msgTab: 'Locking brunch, cake, and Nana’s ride—OpenTable patio confirmed, Whole Foods cake paid, Uber XL scheduled, family calendar synced.',
-        adId: 'three-gen-sunday-brunch'
       }
     ]
   },
@@ -370,17 +260,6 @@ const FAMILIES = [
     desc: 'One vivid slice of Tab Family—not the whole definition. Households juggling school closures, company hiring, and retail operations keep work private while household coordination runs smoothly.',
     archetypes: [
       {
-        id: 'working-parent',
-        name: 'The Working Parent',
-        tabKey: 'ad-snow-day',
-        tabImg: './assets/cast/ad-snow-day.png',
-        summary: 'Pivoting cleanly when a sudden 7:15 AM snow day closes school right before a 9 AM leadership review.',
-        coordinates: 'Zoom 9:00 AM Leadership Review shift, Nest living room heating 67° → 72°F, DoorDash Maple Street Bakery cocoa & pancakes, and iMessage to Maya.',
-        msgUser: 'Snow day! Move 9 AM review to Zoom, heat the house, get cocoa and pancakes, text Maya.',
-        msgTab: 'Pivoting your snow morning right now—9 AM moved to Zoom, house heating to 72°F, Maple Street cocoa & pancakes arriving 8:10 AM, Maya texted.',
-        adId: 'snow-day-morning-pivot'
-      },
-      {
         id: 'hiring-founder',
         name: 'The Hiring Founder',
         tabKey: 'ad-maya-hire',
@@ -390,17 +269,6 @@ const FAMILIES = [
         msgUser: 'Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!',
         msgTab: 'Day one ready—DocuSign executed, MacBook Pro MDM armed & shipped, 3 GitHub repos active, Slack welcome live.',
         adId: 'maya-new-hire'
-      },
-      {
-        id: 'retail-operator',
-        name: 'The Retail Operator',
-        tabKey: 'ad-coat-popup',
-        tabImg: './assets/cast/ad-coat-popup.png',
-        summary: 'Catching supplier shipping delays before they derail tomorrow’s SoHo wool coat pop-up opening.',
-        coordinates: 'Shopify 30-coat Brooklyn → SoHo transfer, Faire rush PO #4821 for 24 coats, FedEx First Overnight 8:00 AM arrival, and Slack #soho-popup crew sync.',
-        msgUser: 'Yes, save tomorrow’s SoHo opening! Pull Brooklyn stock, book the rush backup order, and alert the team.',
-        msgTab: 'Rescued—54 coats secured across Shopify and Faire PO #4821, FedEx Overnight booked for 8:00 AM, and #soho-popup updated.',
-        adId: 'soho-popup-drop-rescue'
       }
     ]
   }
@@ -526,7 +394,7 @@ function renderFamilies() {
         <span class="family-meta-pill">${fam.meta}</span>
       </div>
       <p class="family-desc">${fam.desc}</p>
-
+      ${fam.archetypes.length > 1 ? `
       <div class="archetype-selector-block">
         <span class="sub-kicker">Select a person inside ${fam.tab} to watch their Tab Ad</span>
         <div class="archetype-pills" role="tablist" aria-label="Select a person">
@@ -534,7 +402,7 @@ function renderFamilies() {
             <button type="button" class="arch-pill" aria-pressed="${a.id === arch.id}" data-arch="${a.id}">${a.name}</button>
           `).join('')}
         </div>
-      </div>
+      </div>` : ''}
     </div>
 
     <div class="archetype-detail-card is-contained">
