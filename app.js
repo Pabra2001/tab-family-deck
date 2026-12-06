@@ -174,10 +174,10 @@ const FAMILIES = [
   },
   {
     id: 'partners',
-    tab: 'Partners & Founders',
-    title: 'Partners & Founders',
-    meta: '2 members · Shared home, studio, or company',
-    desc: 'Two demanding lives sharing a calendar, business, or home. Each partner keeps their own private Tab while sharing studio drops, client deliverables, and life milestones.',
+    tab: 'Partners',
+    title: 'Partners',
+    meta: '2 members · Shared home & calendar',
+    desc: 'Two demanding lives sharing a home, a calendar, and the plans between them. Each partner keeps their own private Tab while coordinating getaways, pets, dinners, and milestones together.',
     archetypes: [
       {
         id: 'weekend-partners',
