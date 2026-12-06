@@ -1,53 +1,226 @@
-// Tab Family — Interactive Presentation Engine
-// 1. Six Family Structures + Individual Archetypes → Screening Room Bridge
-// 2. Identity & Personalization Exhibit (Living Tab Cast)
-// 3. 12-Film Screening Room with World Filters & 3 Inspection Modes (Watch / Creative / Execution)
-// 4. Expanded Unit Economics Calculator (Hardware Amortization + Usage Sensitivity + Uncapped Seats)
-// 5. Living Expressive Tab Eye-Tracking & Blinking Engine
+// Tab Family — Streamlined Interactive Presentation Engine
+// 1. Six Family Structures + Inline Person-Paired Tab Ads (No Stock Photos, No Repetition)
+// 2. Clean Tab Ad Reel (Newest Consistent Batch Only)
+// 3. Expanded Unit Economics Calculator (Hardware Amortization + Usage Sensitivity + Uncapped Seats)
+// 4. Living Expressive Tab Eye-Tracking & Blinking Engine
+
+const ADS = [
+  {
+    id: 'lost-luggage',
+    title: 'Lost Luggage',
+    trigger: 'Proactive',
+    worlds: ['Travel', 'Business'],
+    apps: 'Fly Delta · Nordstrom · Uber · Slack · Apple Wallet',
+    video: './assets/videos/08-lost-luggage-preview.mp4',
+    poster: './assets/videos/08-lost-luggage-poster.jpg',
+    opening: '“Heads up, your suitcase missed the Dallas connection. Want me to file the bag claim and rush a blazer and shoes over?”',
+    payoff: 'Keynote ready. Right on cue.'
+  },
+  {
+    id: 'chicago-trip-closeout',
+    title: 'Chicago Trip Closeout',
+    trigger: 'Reactive',
+    worlds: ['Finance', 'Travel', 'Business'],
+    apps: 'Expensify · Microsoft Excel · Ramp · Gmail',
+    video: './assets/videos/11-chicago-trip-closeout-preview.mp4',
+    poster: './assets/videos/11-chicago-trip-closeout-poster.jpg',
+    opening: '“Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!”',
+    payoff: 'Every trip receipt, balanced and closed.'
+  },
+  {
+    id: 'maya-new-hire',
+    title: 'Maya New Hire',
+    trigger: 'Reactive',
+    worlds: ['Business'],
+    apps: 'DocuSign · Rippling · GitHub · Slack',
+    video: './assets/videos/10-maya-new-hire-preview.mp4',
+    poster: './assets/videos/10-maya-new-hire-poster.jpg',
+    opening: '“Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!”',
+    payoff: 'New hire day one ready in seconds.'
+  },
+  {
+    id: 'monthly-bill-audit',
+    title: 'Monthly Bill Audit',
+    trigger: 'Reactive',
+    worlds: ['Finance'],
+    apps: 'Rocket Money · Xfinity · Chase · GEICO · Wealthfront',
+    video: './assets/videos/09-monthly-bill-audit-preview.mp4',
+    poster: './assets/videos/09-monthly-bill-audit-poster.jpg',
+    opening: '“My monthly bills are out of control. Cut unused subscriptions, lower my internet bill, and save it!”',
+    payoff: 'Bills slashed, $1,440 saved.'
+  },
+  {
+    id: 'concert-drop-rescue',
+    title: 'Concert Drop Rescue',
+    trigger: 'Proactive',
+    worlds: ['Culture'],
+    apps: 'DICE · Resy · iMessage',
+    video: './assets/videos/07-concert-drop-rescue-preview.mp4',
+    poster: './assets/videos/07-concert-drop-rescue-poster.jpg',
+    opening: '“Heads up! Parcels just dropped secret Brooklyn Steel tickets for tonight at 8 PM. Want me to grab two?”',
+    payoff: 'Front row tonight. Zero scramble.'
+  },
+  {
+    id: 'fashion-emergency',
+    title: 'Fashion Emergency',
+    trigger: 'Reactive',
+    worlds: ['Culture'],
+    apps: 'SSENSE · NET-A-PORTER',
+    video: './assets/videos/fashion-emergency-preview.mp4',
+    poster: './assets/videos/fashion-emergency-poster.jpg',
+    opening: '“Tab, someone else is wearing my dress to the gala tonight.”',
+    payoff: 'Different dress. Same entrance.'
+  },
+  {
+    id: 'ceramic-mug-restock',
+    title: 'Ceramic Mug Restock',
+    trigger: 'Reactive',
+    worlds: ['Business'],
+    apps: 'Shopify · Meta Ads · QuickBooks · Klaviyo',
+    video: './assets/videos/12-ceramic-mug-restock-preview.mp4',
+    poster: './assets/videos/12-ceramic-mug-restock-poster.jpg',
+    opening: '“Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.”',
+    payoff: 'Waitlist notified. Restock ready.'
+  },
+  {
+    id: 'client-sprint-ship',
+    title: 'Client Sprint Ship',
+    trigger: 'Reactive',
+    worlds: ['Business'],
+    apps: 'Figma · Stripe · Linear · Dropbox · Slack',
+    video: './assets/videos/client-sprint-ship-preview.mp4',
+    poster: './assets/videos/client-sprint-ship-poster.jpg',
+    opening: '“Just wrapped the Solstice rebrand! Ship the Figma files, send the Stripe invoice, and close the sprint.”',
+    payoff: 'Rebrand shipped, $8,500 invoiced.'
+  },
+  {
+    id: 'coat-popup-rescue',
+    title: 'Coat Pop-Up Rescue',
+    trigger: 'Proactive',
+    worlds: ['Business'],
+    apps: 'Gmail · Shopify · Faire · FedEx · Slack',
+    video: './assets/videos/06-coat-popup-rescue-preview.mp4',
+    poster: './assets/videos/06-coat-popup-rescue-poster.jpg',
+    opening: '“Your coat factory just emailed: a delay will affect the December pop-up. Redirect stock or lock a backup?”',
+    payoff: 'December coat drop back on track.'
+  },
+  {
+    id: 'dinner-party-oven-rescue',
+    title: 'Dinner Party Oven Rescue',
+    trigger: 'Proactive',
+    worlds: ['Home & Life'],
+    apps: 'Caviar · Thumbtack · Instacart',
+    video: './assets/videos/dinner-party-oven-rescue-preview.mp4',
+    poster: './assets/videos/dinner-party-oven-rescue-poster.jpg',
+    opening: '“Your oven died 2 hours before your 6-guest dinner. Want me to rescue the menu, rush hot mains, and book a tech?”',
+    payoff: 'Dinner is saved. Guests delighted.'
+  },
+  {
+    id: 'snow-day-work-pivot',
+    title: 'Snow Day Work Pivot',
+    trigger: 'Proactive',
+    worlds: ['Home & Life', 'Business'],
+    apps: 'Zoom · DoorDash · Thermostat · iMessage',
+    video: './assets/videos/snow-day-work-pivot-preview.mp4',
+    poster: './assets/videos/snow-day-work-pivot-poster.jpg',
+    opening: '“Snow day! School is closed and your train is delayed. Move 9 AM to Zoom, order cocoa, heat the house, and text Maya?”',
+    payoff: 'Your snow day just got cozy.'
+  },
+  {
+    id: 'puppy-pickup-rescue',
+    title: 'Puppy Pickup Rescue',
+    trigger: 'Proactive',
+    worlds: ['Home & Life'],
+    apps: 'Gmail · Chewy · Petco',
+    video: './assets/videos/puppy-pickup-rescue-preview.mp4',
+    poster: './assets/videos/puppy-pickup-rescue-poster.jpg',
+    opening: '“Big news! Golden Paws Rescue just emailed that Milo is cleared to come home tomorrow at 9 AM. Prep tonight?”',
+    payoff: 'Milo comes home already settled.'
+  },
+  {
+    id: 'early-arrival-welcome',
+    title: 'Early Arrival Welcome',
+    trigger: 'Proactive',
+    worlds: ['Travel', 'Home & Life'],
+    apps: 'British Airways · Uber · DoorDash · WhatsApp',
+    video: './assets/videos/early-arrival-welcome-preview.mp4',
+    poster: './assets/videos/early-arrival-welcome-poster.jpg',
+    opening: '“Just saw Chloe’s London flight touched down 90 mins early at JFK. Want me to rush the welcome surprise before customs?”',
+    payoff: 'Welcome home, before customs.'
+  },
+  {
+    id: 'kyoto-trip-plan',
+    title: 'Kyoto Trip Plan',
+    trigger: 'Reactive',
+    worlds: ['Travel', 'Culture'],
+    apps: 'Airbnb · Shinkansen · Maps',
+    video: './assets/videos/kyoto-trip-plan-preview.mp4',
+    poster: './assets/videos/kyoto-trip-plan-poster.jpg',
+    opening: '“Turn my Kyoto bucket list into a real trip. Book the ryokan, Shinkansen, and map day one!”',
+    payoff: 'Kyoto booked, autumn awaits.'
+  },
+  {
+    id: 'desert-weekend-rescue',
+    title: 'Desert Weekend Rescue',
+    trigger: 'Proactive',
+    worlds: ['Travel', 'Home & Life'],
+    apps: 'Gmail · Airbnb · Turo · Resy',
+    video: './assets/videos/desert-weekend-rescue-preview.mp4',
+    poster: './assets/videos/desert-weekend-rescue-poster.jpg',
+    opening: '“Morning! Your Joshua Tree Airbnb just canceled over a burst pipe. Want me to rescue the whole desert weekend?”',
+    payoff: 'Desert weekend, totally saved.'
+  }
+];
+
+const WORLD_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'Business', label: 'Business' },
+  { id: 'Finance', label: 'Finance' },
+  { id: 'Travel', label: 'Travel' },
+  { id: 'Culture', label: 'Culture' },
+  { id: 'Home & Life', label: 'Home & Life' }
+];
 
 const FAMILIES = [
   {
     id: 'solo-exec',
     tab: 'Family of One',
     title: 'Family of One',
-    census: '30% of U.S. households are solo units · High-output founders, creatives & independent lives',
-    pill: '1 member · Personal operating unit',
-    photo: './assets/family-solo-exec.jpg',
-    desc: 'Living alone is not an exception to Tab Family—it is the natural starting point. One person still coordinates work, travel, personal finances, culture, health, and the people outside their walls. Tab starts with the individual and adapts to every corner of their day.',
-    multiNote: 'A member of a Family of One may also belong to a chosen circle socially and a long-distance care circle for aging parents.',
+    meta: '30% of U.S. households · Solo operating unit',
+    desc: 'Living alone is the natural starting point for Tab Family. One person still balances executive travel, recurring finances, culture, and spontaneous nights out—and Tab adapts to every part of their life.',
     archetypes: [
       {
         id: 'exec-solo',
         name: 'The Executive',
         tabKey: 'founder',
         tabImg: './assets/cast/tab-founder.png',
-        summary: 'Managing early-morning briefs, shifting client travel, and last-minute hospitality across time zones.',
-        coordinates: 'Macro briefs, Mint/Delta One flight changes, hotel contingencies, corporate expense closeouts, and dinner tables.',
-        msgUser: 'Can you keep tabs on my 9 AM Tokyo brief, move tonight’s Carbone table to 8:30, and hold the 6 PM Mint flight?',
-        msgTab: 'Handled—brief queued for 8:15, Carbone moved to 8:30 PM, and JetBlue Mint seat 2A held for your approval.',
-        films: ['solo-exec', 'lost-luggage', 'chicago-trip-closeout']
-      },
-      {
-        id: 'coastal-active',
-        name: 'The Active Individual',
-        tabKey: 'soccer',
-        tabImg: './assets/cast/tab-soccer.png',
-        summary: 'Balancing early-morning ocean sessions, gear orders, fitness routines, and spontaneous plans with friends.',
-        coordinates: 'Dawn swell checks, gear restocks, early alarms, training calendars, and group check-ins.',
-        msgUser: 'Sunrise surf in Malibu! Check Surfline, grab a wetsuit and wax, set 5:30 AM, text Leo.',
-        msgTab: 'Checking swells and packing your gear—Malibu First Point is 4–5 ft clean, Rip Curl M wetsuit ordered, 5:30 AM set, Leo texted.',
-        films: ['malibu-dawn-surf', 'monthly-bill-audit']
+        summary: 'High-stakes client travel where a missed connection or lost bag cannot derail a morning keynote.',
+        coordinates: 'Delayed luggage claims, tailored wardrobe sourcing, local couriers, backstage producer updates, and hotel prep.',
+        msgUser: 'Wait, seriously? Yes—file the bag claim and rush a blazer and shoes over!',
+        msgTab: 'Locked—Delta courier + $250 credit filed, Nordstrom 40R blazer & derbies dispatched via Uber Courier, Fairmont steamer armed.',
+        adId: 'lost-luggage'
       },
       {
         id: 'music-solo',
         name: 'The Music Lover',
         tabKey: 'music',
         tabImg: './assets/cast/tab-music.png',
-        summary: 'Tracking surprise concert drops, vinyl releases, neighborhood dining, and spontaneous nights out.',
-        coordinates: 'Secret ticket drops, pre-show reservations, friend invites, and recurring subscription audits.',
-        msgUser: 'WAIT WHAT?! Parcels at Brooklyn Steel tonight—grab two GA tickets and pre-show dinner right now!',
-        msgTab: 'Locked—two GA Floor tickets in Wallet, Lilia at 6:15 PM with pre-show pacing, and Alex already replied with a heart.',
-        films: ['concert-drop-rescue', 'monthly-bill-audit']
+        summary: 'Tracking secret concert drops, neighborhood dining, and spontaneous nights out with close friends.',
+        coordinates: 'Proactive ticket drop alerts, Apple Pay floor tickets, pre-show Resy pacing, and group iMessage coordination.',
+        msgUser: 'WAIT WHAT?! Parcels at Brooklyn Steel tonight—grab two right now!',
+        msgTab: 'Front row locked—two GA Floor tickets in Wallet, Lilia at 6:15 PM with pre-show pacing, and Alex already replied.',
+        adId: 'concert-drop-rescue'
+      },
+      {
+        id: 'style-solo',
+        name: 'The Style Insider',
+        tabKey: 'classic',
+        tabImg: './assets/brand/tab-face.png',
+        summary: 'Last-minute wardrobe pivots before major evenings, galleries, and galas.',
+        coordinates: 'Same-day luxury sourcing across SSENSE and NET-A-PORTER, stored sizing checks, and rush courier arrival.',
+        msgUser: 'Tab, someone else is wearing my dress to the gala tonight.',
+        msgTab: 'Handled—curated replacements in your size pulled across SSENSE and NET-A-PORTER with same-day courier locked.',
+        adId: 'fashion-emergency'
       }
     ]
   },
@@ -55,44 +228,41 @@ const FAMILIES = [
     id: 'partners',
     tab: 'Partners & Founders',
     title: 'Partners & Founders',
-    census: 'Dual-career partners & co-founders · High schedule overlap across business and home',
-    pill: '2 members · Shared home & business',
-    photo: './assets/family-dink.jpg',
-    desc: 'Two demanding lives sharing a calendar, home, studio, or company. Each partner keeps their own private Tab while sharing travel logistics, recurring household bills, supplier operations, and hiring workflows.',
-    multiNote: 'Shared business and personal contexts stay cleanly separated by permission—never dumping private threads into one inbox.',
+    meta: '2 members · Shared home, studio, or company',
+    desc: 'Two demanding lives sharing a calendar, business, or home. Each partner keeps their own private Tab while sharing studio drops, client deliverables, and life milestones.',
     archetypes: [
       {
-        id: 'retail-founder',
+        id: 'brand-founder',
         name: 'The Brand Founder',
         tabKey: 'founder',
         tabImg: './assets/cast/tab-founder.png',
-        summary: 'Running physical pop-ups, studio drops, inventory, supplier purchase orders, and paid marketing.',
-        coordinates: 'Factory delay alerts, Shopify stock transfers, Faire & QuickBooks POs, Meta spend throttling, and VIP drops.',
+        summary: 'Running limited-edition drops, managing inventory, supplier purchase orders, and paid media spend.',
+        coordinates: 'Shopify Wave 2 restocks, Meta Ads daily spend caps, QuickBooks supplier POs, and Klaviyo VIP campaigns.',
         msgUser: 'Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.',
         msgTab: 'Wave two live—400 units published, Meta capped at $85/day, QuickBooks PO #4082 dispatched, and 2,480 VIPs notified.',
-        films: ['coat-popup-rescue', 'ceramic-mug-restock']
+        adId: 'ceramic-mug-restock'
       },
       {
-        id: 'hiring-lead',
-        name: 'The Operations Lead',
-        tabKey: 'classic',
-        tabImg: './assets/brand/tab-face.png',
-        summary: 'Onboarding new teammates, closing out client travel books, and keeping team systems spotless.',
-        coordinates: 'DocuSign offers, Rippling hardware provisioning, GitHub permissions, Expensify audits, and Ramp holds.',
-        msgUser: 'Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!',
-        msgTab: 'Day one ready—offer executed, Space Black MacBook Pro 14" MDM armed & shipped, 3 GitHub repos active, Slack welcome live.',
-        films: ['maya-new-hire', 'chicago-trip-closeout']
+        id: 'design-partner',
+        name: 'The Design Partner',
+        tabKey: 'garden',
+        tabImg: './assets/cast/tab-garden.png',
+        summary: 'Shipping final client rebrands, packaging handoff files, invoicing, and closing studio sprints cleanly.',
+        coordinates: 'Figma exports, Dropbox delivery links, Stripe $8,500 invoicing, Linear sprint closeout, and Slack team sign-off.',
+        msgUser: 'Just wrapped the Solstice rebrand! Ship the Figma files, send the Stripe invoice, and close the sprint.',
+        msgTab: 'Shipped—Figma package live in Dropbox, $8,500 Stripe invoice dispatched, Linear sprint closed, and Slack updated.',
+        adId: 'client-sprint-ship'
       },
       {
-        id: 'culture-partner',
-        name: 'The Cultural Planner',
-        tabKey: 'music',
-        tabImg: './assets/cast/tab-music.png',
-        summary: 'Curating shared weekends, hard-to-get tables, surprise shows, and recurring home expenses.',
-        coordinates: 'Weekend stays, ticket drops, pre-show dining, pet boarding, and monthly bill optimization.',
-        msgUser: 'Can you keep tabs on Hudson this weekend, Barnaby’s boarding, and two quotes to repaint the loft?',
-        msgTab: 'Locked—Troutbeck suite held, Barnaby booked, and two licensed painters confirmed for Tuesday morning.',
-        films: ['concert-drop-rescue', 'monthly-bill-audit']
+        id: 'new-home-partners',
+        name: 'The New-Dog Partners',
+        tabKey: 'rain',
+        tabImg: './assets/cast/tab-rain.png',
+        summary: 'Coordinating shared home milestones when life moves faster than expected.',
+        coordinates: 'Proactive rescue email detection, Chewy & Petco essentials, same-day delivery, and partner calendar sync.',
+        msgUser: 'Milo is cleared for 9 AM tomorrow?! Yes—order everything tonight so we’re ready.',
+        msgTab: 'All set—crate, food, and leash scheduled across Chewy and Petco ahead of 9 AM pickup.',
+        adId: 'puppy-pickup-rescue'
       }
     ]
   },
@@ -100,44 +270,41 @@ const FAMILIES = [
     id: 'chosen',
     tab: 'Chosen House',
     title: 'Chosen House',
-    census: 'Non-biological support circles, creative studios & shared homes across major cities',
-    pill: '4 members · Shared house & studio',
-    photo: './assets/family-chosen.jpg',
-    desc: 'Family is formed through the relationships and responsibilities people choose to share. Close friends, creative collaborators, and housemates share dinners, utilities, studio drops, and group travel without anyone playing bill collector.',
-    multiNote: 'Tab acts as the neutral house coordinator—splitting shared expenses cleanly while keeping personal finances private.',
+    meta: '4 members · Shared house & creative circle',
+    desc: 'Family is formed through the people you choose to share life with. Friends and housemates share hosting, recurring household bills, and group trips without anyone playing bill collector.',
     archetypes: [
       {
         id: 'house-host',
         name: 'The House Host',
         tabKey: 'chef',
         tabImg: './assets/cast/tab-chef.png',
-        summary: 'Organizing Sunday courtyard dinners, dietary swaps, wine runs, and effortless 4-way splits.',
-        coordinates: 'Specialty groceries, chilled wine delivery, dietary preferences, and instant Apple Pay splits.',
-        msgUser: 'Eight for pasta at 7—keep a tab on Eataly groceries, 3 chilled pet-nats, and the 4-way split?',
-        msgTab: 'Done—Eataly arriving 5:15, Parcelle wine at 5:30, and $41.50 split settled cleanly across the house.',
-        films: ['chosen', 'concert-drop-rescue']
+        summary: 'Hosting six friends when the oven breaks two hours before everyone walks through the door.',
+        coordinates: 'Menu rescue via Caviar, missing sides via Instacart, and an appliance repair tech booked on Thumbtack.',
+        msgUser: 'The oven just died before six people get here—rescue dinner and book a repair tech!',
+        msgTab: 'Dinner saved—hot mains locked on Caviar, sides coming via Instacart, and a Thumbtack tech confirmed.',
+        adId: 'dinner-party-oven-rescue'
       },
       {
-        id: 'studio-maker',
-        name: 'The Studio Maker',
-        tabKey: 'garden',
-        tabImg: './assets/cast/tab-garden.png',
-        summary: 'Designing limited-edition objects, managing online drops, kiln suppliers, and local pop-ups.',
-        coordinates: 'Shopify restocks, supplier POs, freight shipping, ad budgets, and VIP waitlist launches.',
-        msgUser: 'Redirect Soho stock and lock a backup partner so the December coat pop-up stays on schedule.',
-        msgTab: 'Rescued—30 coats shifted in Shopify, 24-coat rush PO #4821 locked on Faire, FedEx Overnight booked, Slack updated.',
-        films: ['ceramic-mug-restock', 'coat-popup-rescue']
-      },
-      {
-        id: 'house-treasurer',
+        id: 'house-bills',
         name: 'The Shared-Bills Anchor',
         tabKey: 'rain',
         tabImg: './assets/cast/tab-rain.png',
-        summary: 'Auditing fiber Wi-Fi, shared subscriptions, insurance renewals, and group trip reimbursements.',
-        coordinates: 'Subscription pruning, internet retention negotiation, duplicate charge disputes, and house savings.',
+        summary: 'Keeping shared utilities, forgotten subscriptions, insurance rates, and monthly savings lean.',
+        coordinates: 'Rocket Money cancellations ($48/mo), Xfinity fiber match (-$40/mo), GEICO rate drop (-$32/mo), Chase $38 refund, and Wealthfront auto-save.',
         msgUser: 'My monthly bills are out of control. Cut unused subscriptions, lower my internet bill, and save it!',
-        msgTab: 'Trimmed—3 unused subs cut ($48/mo), Xfinity lowered to $55 (-$40/mo), GEICO down $32/mo, $38 refunded, $120/mo auto-saving.',
-        films: ['monthly-bill-audit', 'chosen']
+        msgTab: 'Trimmed—$120/mo ($1,440/yr) routed to Wealthfront auto-save plus a $38 duplicate Chase charge refunded.',
+        adId: 'monthly-bill-audit'
+      },
+      {
+        id: 'travel-crew',
+        name: 'The Travel Crew',
+        tabKey: 'music',
+        tabImg: './assets/cast/tab-music.png',
+        summary: 'Turning a group bucket-list chat into booked stays, rail passes, and a real itinerary.',
+        coordinates: 'Kyoto ryokan booking on Airbnb, Shinkansen seats, and mapped day-one routing shared cleanly.',
+        msgUser: 'Turn my Kyoto bucket list into a real trip. Book the ryokan, Shinkansen, and map day one!',
+        msgTab: 'Booked—Kyoto ryokan confirmed on Airbnb, Shinkansen locked, and day-one map ready for the crew.',
+        adId: 'kyoto-trip-plan'
       }
     ]
   },
@@ -145,89 +312,83 @@ const FAMILIES = [
     id: 'blended',
     tab: 'Long-Distance',
     title: 'Long-Distance Circle',
-    census: '40M+ Americans coordinate travel, property & family care across separate zip codes',
-    pill: '2+ homes · Cross-city coordination',
-    photo: './assets/family-blended.jpg',
-    desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, frequent travelers, and adult children caring for relatives across states use Tab to keep schedules, flights, and emergencies synchronized.',
-    multiNote: 'Shared context bridges distance—one person’s delayed connection or flight reroute automatically updates pickup plans.',
+    meta: '2+ homes · Cross-city & international ties',
+    desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, and traveling friends stay synced across flights, arrivals, and weekend reunions.',
     archetypes: [
       {
-        id: 'keynote-traveler',
+        id: 'family-connector',
+        name: 'The Sibling Connector',
+        tabKey: 'nana',
+        tabImg: './assets/cast/tab-nana.png',
+        summary: 'Tracking international family arrivals and pulling together a welcome before customs clears.',
+        coordinates: 'Live British Airways arrival tracking, Uber pickup timing, DoorDash welcome treats, and WhatsApp family updates.',
+        msgUser: 'Chloe landed 90 minutes early?! Rush the whole welcome surprise before she clears customs.',
+        msgTab: 'On it—Uber timed to JFK customs, DoorDash welcome basket en route, and WhatsApp updated.',
+        adId: 'early-arrival-welcome'
+      },
+      {
+        id: 'frequent-traveler',
         name: 'The Frequent Traveler',
         tabKey: 'founder',
         tabImg: './assets/cast/tab-founder.png',
-        summary: 'Flying between cities for client pitches, stages, and family visits where a missed bag cannot derail the day.',
-        coordinates: 'Airline baggage claims, rush wardrobe sourcing, local couriers, hotel steamers, and trip closeouts.',
-        msgUser: 'Wait, my suitcase missed Dallas? File the bag claim and rush a blazer and shoes over before the Austin keynote!',
-        msgTab: 'Locked—Delta courier + $250 credit filed, Nordstrom blazer & derbies dispatched via Uber Courier, Fairmont steamer armed.',
-        films: ['lost-luggage', 'chicago-trip-closeout', 'solo-exec']
+        summary: 'Landing from client cities and closing out receipts, budgets, and corporate card holds cleanly.',
+        coordinates: 'Expensify OCR scan ($964.40), Excel budget reconciliation, $435 Ramp hold release, and Gmail closeout to Finance.',
+        msgUser: 'Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!',
+        msgTab: 'Books closed—$964.40 Expensify report #408 submitted, budget matched, $435 Ramp holds cleared, Finance emailed.',
+        adId: 'chicago-trip-closeout'
       },
       {
-        id: 'remote-caregiver',
-        name: 'The Remote Caregiver',
-        tabKey: 'nana',
-        tabImg: './assets/cast/tab-nana.png',
-        summary: 'Looking after parents or second homes from another city without forty frantic back-and-forth texts.',
-        coordinates: 'Prescription deliveries, specialist rescheduling, vetted local rides, and synchronized family calendars.',
-        msgUser: 'Keep tabs on Dad’s delayed flight from Tampa, shift his pickup, and text him his gate?',
-        msgTab: 'Updated—driver moved to 6:20 PM at Terminal 4, and your dad already has the plate number and pickup gate.',
-        films: ['grandma', 'solo-exec']
-      },
-      {
-        id: 'weekend-connector',
-        name: 'The Weekend Connector',
+        id: 'weekend-crew',
+        name: 'The Weekend Crew',
         tabKey: 'soccer',
         tabImg: './assets/cast/tab-soccer.png',
-        summary: 'Coordinating coastal visits, shared activities, and dinner plans whenever separate households meet up.',
-        coordinates: 'Live surf/weather checks, group gear orders, shared calendars, and dinner tables.',
-        msgUser: 'Line up dawn patrol in Malibu and text Leo so we actually make first light before my afternoon flight.',
-        msgTab: 'Dialed—Surfline swell locked, Rip Curl gear ordered, 5:30 AM alarm set, and Leo confirmed boards loaded.',
-        films: ['malibu-dawn-surf', 'chosen']
+        summary: 'Saving a long-planned desert reunion when an Airbnb cancels at the last minute.',
+        coordinates: 'Replacement Joshua Tree Airbnb, Turo SUV shift, and Resy dinner rebooking triggered proactively from Gmail.',
+        msgUser: 'Our Joshua Tree Airbnb burst a pipe?! Rescue the whole desert weekend right now.',
+        msgTab: 'Saved—replacement house booked, Turo pickup aligned, and Resy dinner locked for the group.',
+        adId: 'desert-weekend-rescue'
       }
     ]
   },
   {
     id: 'multigen',
     tab: 'Multigenerational',
-    title: 'Multigenerational Care Circle',
-    census: 'Multigenerational households have quadrupled since the 1970s (U.S. Census / Pew)',
-    pill: '3 generations · 5 members',
-    photo: './assets/family-multigen.jpg',
-    desc: 'An 80-year-old grandmother, working adults, and younger relatives sharing one calm coordination layer. Older members never have to learn new apps while Tab coordinates prescriptions, appointments, rides, and Sunday gatherings.',
-    multiNote: 'Different generations experience Tab in completely different ways—simple text or voice for elders, rich workflows for caregivers.',
+    title: 'Multigenerational Circle',
+    meta: '3 generations · Zero-app coordination',
+    desc: 'Different generations experience Tab at the exact complexity that fits their life—simple voice or text for older relatives, full multi-app orchestration for the family members coordinating around them.',
     archetypes: [
       {
-        id: 'grandparent',
-        name: 'The Grandparent',
+        id: 'care-coordinator',
+        name: 'The Family Coordinator',
         tabKey: 'nana',
         tabImg: './assets/cast/tab-nana.png',
-        summary: 'Staying independent with reliable prescriptions, clear appointment reminders, and trusted rides—zero app clutter.',
-        coordinates: 'CVS prescription refills, cardiology schedule updates, door-to-door car service, and large-print summaries.',
-        msgUser: 'Can you keep a tab on Nana’s Tuesday meds, move Dr. Patel to Thu, and book her ride?',
-        msgTab: 'Handled—CVS $0 copay refill set for 10 AM, Dr. Patel shifted to Thu 11:30, driver Marcus confirmed, family calendar synced.',
-        films: ['grandma']
+        summary: 'Coordinating airport pickups, home arrivals, and family check-ins across generations without app friction.',
+        coordinates: 'Flight tracking, trusted car pickups, grocery/meal arrival, and calm group thread updates.',
+        msgUser: 'Track Chloe’s early arrival at JFK, shift the car, and keep the whole family thread posted.',
+        msgTab: 'Handled—driver synced to her early landing, welcome items arriving, and WhatsApp updated for everyone.',
+        adId: 'early-arrival-welcome'
       },
       {
-        id: 'sandwich-caregiver',
-        name: 'The Primary Caregiver',
-        tabKey: 'rain',
-        tabImg: './assets/cast/tab-rain.png',
-        summary: 'Juggling full-time work, eldercare coordination across siblings, and household recurring expenses.',
-        coordinates: 'Shared Apple Calendar sync across siblings, insurance & bill audits, and proactive appointment buffers.',
-        msgUser: 'Audit our recurring household bills and make sure Elena and David both see Nana’s Thursday appointment.',
-        msgTab: 'Synced—Thursday 11:30 confirmed across Elena, Sarah, and David, and $120/mo in recurring bill savings routed automatically.',
-        films: ['grandma', 'monthly-bill-audit']
+        id: 'family-treasurer',
+        name: 'The Household Optimizer',
+        tabKey: 'pajama',
+        tabImg: './assets/cast/tab-pajama.png',
+        summary: 'Auditing overlapping internet, insurance, and recurring subscriptions across a multi-member household.',
+        coordinates: 'Recurring bill pruning, provider retention chats, duplicate charge disputes, and automated monthly savings.',
+        msgUser: 'Cut unused subscriptions, lower our internet and auto rates, and route the savings automatically.',
+        msgTab: 'Locked—$120/mo ($1,440/yr) auto-routing into Wealthfront plus a $38 duplicate charge refunded.',
+        adId: 'monthly-bill-audit'
       },
       {
-        id: 'family-gatherer',
-        name: 'The Sunday Anchor',
+        id: 'sunday-host',
+        name: 'The Family Host',
         tabKey: 'chef',
         tabImg: './assets/cast/tab-chef.png',
-        summary: 'Bringing three generations together around the table every week with groceries, dietary notes, and travel synced.',
-        coordinates: 'Multi-household grocery runs, dietary swaps, wine & beverage pacing, and shared event logistics.',
-        msgUser: 'Coordinate Sunday dinner for eight—handle the Eataly list, dietary notes, and split across the adults.',
-        msgTab: 'All set—groceries and dairy-free swaps scheduled for 5:15 PM and clean per-person split sent to the group.',
-        films: ['chosen', 'malibu']
+        summary: 'Keeping Sunday dinner for the whole family on track even when kitchen appliances fail mid-afternoon.',
+        coordinates: 'Hot main delivery, missing table staples, and vetted home appliance repair booked in one sequence.',
+        msgUser: 'The oven quit two hours before family dinner—save the meal and get a technician scheduled.',
+        msgTab: 'Handled—Caviar mains and Instacart sides locked in time for dinner, plus a repair visit confirmed.',
+        adId: 'dinner-party-oven-rescue'
       }
     ]
   },
@@ -235,588 +396,42 @@ const FAMILIES = [
     id: 'founder-kids',
     tab: 'Founder Household',
     title: 'Founder Household',
-    census: '38% of U.S. households include children · High daily collision between work and family schedules',
-    pill: '4 members · Work + home + kids',
-    photo: './assets/family-founder.jpg',
-    desc: 'One vivid slice of Tab Family—not the whole definition. Households balancing executive deadlines, company operations, children’s activities, and recurring finances rely on Tab to handle the 4 PM collisions cleanly.',
-    multiNote: 'Individual work threads stay private while school schedules, couriers, and household budgets connect seamlessly.',
+    meta: 'Work + home + kids · High daily overlap',
+    desc: 'One vivid slice of Tab Family—not the whole definition. Households juggling school closures, company hiring, and retail operations keep work private while household coordination runs smoothly.',
     archetypes: [
       {
         id: 'working-parent',
         name: 'The Working Parent',
         tabKey: 'soccer',
         tabImg: './assets/cast/tab-soccer.png',
-        summary: 'Navigating the 4 PM squeeze between board decks, soccer cleats, partner anniversaries, and school calendars.',
-        coordinates: 'Work deadlines, children’s activities, courier dispatches, florist orders, and partner iMessage check-ins.',
-        msgUser: 'Can you keep tabs on the Q4 deck at 3, Leo’s cleats for 4:30 practice, and peonies for Maya?',
-        msgTab: 'Handled—Keynote 14/14 exported, cleats couriered to Field 2, Bloomist peonies locked for 5 PM, Maya texted.',
-        films: ['malibu', 'monthly-bill-audit']
+        summary: 'Pivoting cleanly when a sudden snow day closes school and delays the morning commute.',
+        coordinates: 'Proactive Zoom shift for 9 AM meetings, DoorDash hot cocoa for the kids, thermostat prep, and texting Maya.',
+        msgUser: 'Snow day and delayed train?! Move 9 AM to Zoom, order cocoa, heat the house, and text Maya.',
+        msgTab: 'Handled—9 AM moved to Zoom, DoorDash cocoa on the way, home heated, and Maya already looped in.',
+        adId: 'snow-day-work-pivot'
       },
       {
-        id: 'household-entrepreneur',
-        name: 'The Entrepreneur',
+        id: 'hiring-founder',
+        name: 'The Hiring Founder',
         tabKey: 'founder',
         tabImg: './assets/cast/tab-founder.png',
-        summary: 'Leading a growing company—hiring engineers, rescuing supply chains, and closing client trips on the move.',
-        coordinates: 'New-hire onboarding, pop-up inventory rescues, supplier POs, and post-trip expense closeouts.',
-        msgUser: 'Close out my Chicago trip receipts and get Maya’s MacBook and GitHub access live before her Monday start.',
-        msgTab: 'Done—$964.40 Expensify report #408 submitted, $435 Ramp holds cleared, and Maya’s MacBook + 3 repos provisioned.',
-        films: ['maya-new-hire', 'coat-popup-rescue', 'chicago-trip-closeout']
+        summary: 'Getting a new engineer completely set up for day one without losing an afternoon to admin.',
+        coordinates: 'DocuSign offer execution, Rippling Space Black MacBook Pro 14" with Zero-Touch MDM, GitHub repos, and Slack welcome.',
+        msgUser: 'Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!',
+        msgTab: 'Day one ready—DocuSign executed, MacBook Pro MDM armed & shipped, 3 GitHub repos active, Slack welcome live.',
+        adId: 'maya-new-hire'
       },
       {
-        id: 'household-coordinator',
-        name: 'The Household Coordinator',
-        tabKey: 'pajama',
-        tabImg: './assets/cast/tab-pajama.png',
-        summary: 'Keeping recurring household bills, insurance discounts, savings transfers, and family routines running smoothly.',
-        coordinates: 'Subscription audits, utility negotiations, insurance rate drops, duplicate charge disputes, and family budgets.',
-        msgUser: 'Audit our monthly household bills—cancel unused subscriptions, match Xfinity fiber, and auto-save the difference.',
-        msgTab: 'Locked—$120/mo ($1,440/yr) routed into Wealthfront auto-save plus a $38 duplicate Chase charge refunded.',
-        films: ['monthly-bill-audit', 'malibu']
+        id: 'retail-operator',
+        name: 'The Retail Operator',
+        tabKey: 'garden',
+        tabImg: './assets/cast/tab-garden.png',
+        summary: 'Catching factory delays before they derail a physical pop-up launch.',
+        coordinates: 'Gmail delay audit, Shopify 30-coat transfer, Faire rush PO #4821, FedEx First Overnight, and Slack #soho-popup update.',
+        msgUser: 'Redirect Soho stock and lock a backup partner so the December coat drop stays on schedule.',
+        msgTab: 'Rescued—54 coats secured across Shopify and Porto Loom, FedEx Overnight booked, and #soho-popup updated.',
+        adId: 'coat-popup-rescue'
       }
-    ]
-  }
-];
-
-const PERSONAS = [
-  {
-    id: 'executive',
-    name: 'The Executive',
-    subtitle: 'Work, travel, coordination',
-    tabKey: 'founder',
-    tabImg: './assets/cast/tab-founder.png',
-    appearance: 'Architectural matte-black glasses, tailored cashmere styling, calm focused gaze.',
-    communication: 'Concise morning briefings, proactive delay alerts, approval-first summaries before spending.',
-    context: 'Flight seat preferences, dining regulars, board calendar cadence, corporate card & finance contacts.',
-    execution: 'JetBlue & Delta rebooking, Expensify/Excel/Ramp reconciliation, DocuSign & Rippling operations.',
-    physical: 'Leather clasp or discreet watch-band mount carrying the live 38mm OLED core.',
-    films: ['solo-exec', 'lost-luggage', 'chicago-trip-closeout']
-  },
-  {
-    id: 'music-lover',
-    name: 'The Music Lover',
-    subtitle: 'Culture, events, experiences',
-    tabKey: 'music',
-    tabImg: './assets/cast/tab-music.png',
-    appearance: 'Over-ear studio headphones, varsity collar, expressive catchlight reactions.',
-    communication: 'Immediate proactive drop alerts, conversational energy, fast one-tap group plan sharing.',
-    context: 'Favorite artists, Brooklyn & downtown venues, neighborhood restaurants, close concert crew.',
-    execution: 'DICE floor tickets via Apple Pay, Resy pre-show pacing tables, iMessage group coordination.',
-    physical: 'Mirror-chrome curb-chain belt carabiner clipped to everyday street carry.',
-    films: ['concert-drop-rescue', 'chosen']
-  },
-  {
-    id: 'active',
-    name: 'The Active Individual',
-    subtitle: 'Movement, outdoors, rhythm',
-    tabKey: 'soccer',
-    tabImg: './assets/cast/tab-soccer.png',
-    appearance: 'Terrycloth sweatband, striped athletic jersey, high-contrast active voice halo.',
-    communication: 'Early-morning condition checks, hands-free voice prompts, crisp checklist confirmations.',
-    context: 'Local surf spots & tracks, wetsuit/shoe sizing, 5:30 AM routines, training partners & kids sports.',
-    execution: 'Surfline swell alerts, Rip Curl gear & Apple Pay, iOS Clock alarms, field-side courier handoffs.',
-    physical: 'Electric volt-lime running-vest or backpack clip-on with push-to-talk voice halo.',
-    films: ['malibu-dawn-surf', 'malibu']
-  },
-  {
-    id: 'creative',
-    name: 'The Creative',
-    subtitle: 'Studio, drops, hosting',
-    tabKey: 'chef',
-    tabImg: './assets/cast/tab-chef.png',
-    appearance: 'Personalized studio wardrobe—French toque, gingham neckerchief, or sun hat depending on the day.',
-    communication: 'Proactive supplier alerts, visual status summaries, effortless group splits without awkwardness.',
-    context: 'Pop-up schedules, ceramic & apparel SKUs, favorite purveyors, housemates’ dietary preferences.',
-    execution: 'Shopify inventory shifts, Faire & QuickBooks POs, Meta Ads throttling, Klaviyo VIPs, Eataly & Apple Pay splits.',
-    physical: 'Expressive bag charm or saddle-leather clasp attached to a studio tote.',
-    films: ['coat-popup-rescue', 'ceramic-mug-restock', 'chosen']
-  },
-  {
-    id: 'grandparent',
-    name: 'The Grandparent',
-    subtitle: 'Care, clarity, independence',
-    tabKey: 'nana',
-    tabImg: './assets/cast/tab-nana.png',
-    appearance: 'Gold wire-rim spectacles, cable-knit cardigan, familiar calm expression.',
-    communication: 'Large-print clarity, unhurried cadence, zero technical jargon, automatic caregiver sync.',
-    context: 'Pharmacy schedule, trusted physicians, preferred drivers, family birthdays and Sunday dinners.',
-    execution: 'CVS $0 copay refills, doctor rescheduling, door-to-door car dispatch, shared Apple Calendar sync.',
-    physical: 'Simple open-front clip-on or ribbed wrist mount—direct voice access with zero smartphone friction.',
-    films: ['grandma']
-  }
-];
-
-const WORLD_FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'Lifestyle', label: 'Lifestyle' },
-  { id: 'Culture', label: 'Culture' },
-  { id: 'Business', label: 'Business' },
-  { id: 'Travel', label: 'Travel' },
-  { id: 'Finance', label: 'Finance' },
-  { id: 'Care', label: 'Care' },
-  { id: 'Shared life', label: 'Shared life' }
-];
-
-const ADS = [
-  {
-    id: 'malibu-dawn-surf',
-    title: 'Malibu Dawn Surf',
-    collection: 'New work',
-    trigger: 'Reactive',
-    worlds: ['Lifestyle'],
-    appsLine: 'Surfline, Rip Curl, iOS Clock, iMessage',
-    archetypes: ['The Active Individual', 'The Weekend Connector'],
-    video: './assets/videos/05-malibu-dawn-surf-preview.mp4',
-    poster: './assets/videos/05-malibu-dawn-surf-poster.jpg',
-    openingLine: '“Sunrise surf in Malibu! Check Surfline, grab a wetsuit and wax, set 5:30 AM, text Leo.”',
-    payoff: 'Dawn patrol is dialed.',
-    creativeSummary: {
-      costume: 'Coastal surf-ready Tab outfit with glossy 3D sunrise wave props',
-      grammar: 'Coastal dawn terraced deck (panoramic Surfline bar over tall Rip Curl storefront, dark Clock wheel, and live iMessage)',
-      visualPremise: 'Surfline live cam shifts from pre-dawn blue to golden sunrise while four real apps resolve in spatial sequence.',
-      heroMoment: 'Leo replies “boards loaded” with a live Tapback as the camera pulls back across all four completed apps crowned by a 3D sunrise wave.'
-    },
-    executionSummary: {
-      headline: '4 apps coordinated from ocean conditions to gear purchase and morning handoff',
-      ledger: [
-        { app: 'Surfline', action: 'Locked Malibu First Point 6:00 AM window', result: '4–5 ft clean · Alert ON' },
-        { app: 'Rip Curl + Apple Pay', action: 'Selected Size M 3×2mm wetsuit + surf wax', result: 'Authorized via Face ID' },
-        { app: 'iOS Clock', action: 'Dialed scroll drum & labeled Dawn Patrol', result: '5:30 AM toggle ON' },
-        { app: 'iMessage', action: 'Sent dawn plan to Leo', result: '“Boards loaded” + Tapback' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Coastal hero reveal', creative: 'Custom coastal Tab styling on clean studio canvas.', execution: 'Establishes the individual’s morning surf persona before the request lands.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'Reactive dawn-patrol text', creative: 'Natural iMessage request bubble with crisp serif captioning.', execution: 'Parses 4 distinct dependencies: swell forecast, gear purchase, alarm, and friend text.' },
-      { t: 5.15, range: '0:05 – 0:06', name: 'Surfline Malibu First Point', creative: 'Panoramic cam shifts from pre-dawn cobalt to golden sunrise.', execution: 'Verifies tide curve and locks 4–5 ft clean 6 AM window with swell alert active.' },
-      { t: 6.18, range: '0:06 – 0:07', name: 'Rip Curl wetsuit & Apple Pay', creative: 'Studio-photographed wetsuit and wax bar with native Face ID sheet slide-up.', execution: 'Selects stored Size M 3×2mm wetsuit + surf wax bar and completes Face ID checkout.' },
-      { t: 7.55, range: '0:07 – 0:09', name: 'iOS Clock 5:30 AM dial', creative: 'Dark native iOS scroll wheel spinning smoothly to 5:30 AM.', execution: 'Labels alarm “Dawn Patrol” and flips master green switch ON.' },
-      { t: 9.12, range: '0:09 – 0:11', name: 'Leo iMessage + 4-app pullback', creative: 'Live blue send, Tapback pop, and full 1.00× pullback with 3D sunrise wave.', execution: 'Confirms Leo’s reply “boards loaded” so all four tasks verify complete.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Dawn patrol is dialed.” transitioning into Tab brand lockup.', execution: 'Closes on the human outcome rather than technical logs.' }
-    ]
-  },
-  {
-    id: 'coat-popup-rescue',
-    title: 'Coat Pop-Up Rescue',
-    collection: 'New work',
-    trigger: 'Proactive',
-    worlds: ['Business'],
-    appsLine: 'Gmail, Shopify, Faire, FedEx, Slack',
-    archetypes: ['The Brand Founder', 'The Studio Maker', 'The Entrepreneur'],
-    video: './assets/videos/06-coat-popup-rescue-preview.mp4',
-    poster: './assets/videos/06-coat-popup-rescue-poster.jpg',
-    openingLine: 'Tab proactive alert: “Your coat factory just emailed: a delay will affect the December pop-up. We can redirect stock or find a new partner. Thoughts?”',
-    payoff: 'December coat drop back on track.',
-    creativeSummary: {
-      costume: 'Atelier fashion Tab styling paired with 3D puffy camel trench coat and cargo jet props',
-      grammar: 'SoHo atelier supply cascade across five real business surfaces',
-      visualPremise: 'Demonstrates proactive detection plus real product photography (Camel Trench, Ivory Boucle) and live transfer sliders.',
-      heroMoment: 'After locking 30 Shopify coats, Faire PO #4821, and FedEx First Overnight, Tab broadcasts the 54-coat rescue to #soho-popup.'
-    },
-    executionSummary: {
-      headline: 'Proactive supply-chain rescue closing a 48-coat shortfall with 54 coats secured',
-      ledger: [
-        { app: 'Gmail', action: 'Detected Milano factory delay email', result: '48 coats short for Dec 8 SoHo drop' },
-        { app: 'Shopify Admin', action: 'Redirected Camel Trench & Ivory Boucle from Brooklyn', result: '30 coats transferred to SoHo' },
-        { app: 'Faire Wholesale', action: 'Filtered 48h Express & issued Rush PO #4821 to Porto Loom', result: '24 backup coats (“Cutting today”)' },
-        { app: 'FedEx Express', action: 'Booked First Overnight air cargo waybill', result: 'Arrival locked Dec 6 · 8:00 AM' },
-        { app: 'Slack (#soho-popup)', action: 'Broadcast consolidated inventory update', result: '54 coats total confirmed (+6 buffer)' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Atelier Tab reveal', creative: 'Fitted studio wardrobe establishing fashion-founder context.', execution: 'Proactive monitor is already watching vendor email threads in the background.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'Proactive factory alert', creative: 'Tab initiates the conversation—proving the system handles proactive openings, not only requests.', execution: 'Founder replies “Redirect Soho stock and lock a backup,” authorizing multi-vendor action.' },
-      { t: 5.10, range: '0:05 – 0:06', name: 'Gmail Milano delay audit', creative: 'Clean inbox card spotlighting the supplier shortfall notice.', execution: 'Extracts exact shortfall (48 coats) and Dec 8 pop-up deadline.' },
-      { t: 6.28, range: '0:06 – 0:07', name: 'Shopify 30-coat transfer', creative: 'Studio photography of Camel Trench & Ivory Boucle with live tactile quantity slider.', execution: 'Reallocates 30 Brooklyn units directly into SoHo pop-up inventory.' },
-      { t: 7.24, range: '0:07 – 0:08', name: 'Faire Rush PO #4821', creative: '48h Express filter opens live PO drawer and supplier reply.', execution: 'Locks Porto Loom for 24 rush coats; vendor replies “Cutting today.”' },
-      { t: 8.44, range: '0:08 – 0:09', name: 'FedEx First Overnight cargo', creative: 'Dispatch booking locks Dec 6 8:00 AM arrival with 3D cargo jet burst.', execution: 'Secures overnight air freight waybill bridging Portugal/warehouse to SoHo.' },
-      { t: 9.54, range: '0:09 – 0:11', name: 'Slack #soho-popup broadcast', creative: 'Live team reactions followed by full 1.00× workspace pullback and 3D trench coat.', execution: 'Posts verified 54-coat tally (30 shifted + 24 rush) to store operations channel.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“December coat drop back on track.” into Tab brand lockup.', execution: 'Turns a five-app emergency into one calm line of resolution.' }
-    ]
-  },
-  {
-    id: 'concert-drop-rescue',
-    title: 'Concert Drop Rescue',
-    collection: 'New work',
-    trigger: 'Proactive',
-    worlds: ['Culture', 'Lifestyle'],
-    appsLine: 'DICE, Resy, iMessage',
-    archetypes: ['The Music Lover', 'The Cultural Planner'],
-    video: './assets/videos/07-concert-drop-rescue-preview.mp4',
-    poster: './assets/videos/07-concert-drop-rescue-poster.jpg',
-    openingLine: 'Tab proactive alert: “Heads up! Parcels just dropped secret Brooklyn Steel tickets for tonight at 8 PM. Want me to grab two?”',
-    payoff: 'Front row tonight. Zero scramble.',
-    creativeSummary: {
-      costume: 'Downtown nightlife Tab styling with glossy 3D concert props and violet accent energy',
-      grammar: 'Concert-night triptych gliding left-to-right across obsidian DICE, cream Resy, and crisp iOS Messages',
-      visualPremise: 'High-contrast tonal shifts between DICE ticketing, Lilia Williamsburg dining, and Alex’s excited iMessage reply.',
-      heroMoment: 'DICE confirms 2 GA tickets in Wallet, Resy locks Lilia at 6:15 PM, and Alex drops a pink heart Tapback before pullback.'
-    },
-    executionSummary: {
-      headline: 'Proactive cultural drop caught and converted into tickets, timed dinner, and friend sync',
-      ledger: [
-        { app: 'DICE + Apple Pay', action: 'Selected 2× GA Floor tickets ($116) for Parcels at Brooklyn Steel', result: 'Face ID approved · Added to Wallet' },
-        { app: 'Resy', action: 'Booked Lilia Williamsburg for 2 at 6:15 PM', result: 'Pre-show pacing enabled ahead of 8 PM doors' },
-        { app: 'iMessage', action: 'Sent ticket chip + dinner itinerary to Alex', result: 'Confirmed with live reply + Heart Tapback' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Music-night hero reveal', creative: 'Expressive culture-forward Tab character reveal.', execution: 'Background monitor watches favorite artist & Brooklyn venue ticket drops.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'Proactive drop alert', creative: 'Spontaneous human reply (“WAIT WHAT?! Grab two right now!”).', execution: 'Approval unlocks immediate ticket checkout and coordinated pre-show dining.' },
-      { t: 5.18, range: '0:05 – 0:06', name: 'DICE 2 GA Floor + Apple Pay', creative: 'Obsidian DICE card spotlights left; acid-yellow CTA triggers dark Apple Pay sheet.', execution: 'Increments quantity to 2 GA Floor ($116) and authorizes Face ID into Apple Wallet.' },
-      { t: 6.82, range: '0:06 – 0:08', name: 'Resy Lilia 6:15 PM pacing', creative: 'Smooth camera glide to cream Resy card with terracotta Reserve confirmation.', execution: 'Toggles “Pre-show pacing” so dinner finishes comfortably ahead of 8:00 PM doors.' },
-      { t: 8.18, range: '0:08 – 0:11', name: 'Messages to Alex + Heart Tapback', creative: 'Live typing into Messages, ticket chip bubble, and springing pink Heart Tapback.', execution: 'Delivers complete evening itinerary and captures friend confirmation.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Front row tonight. Zero scramble.” into Tab brand lockup.', execution: 'Demonstrates speed and taste inside real cultural infrastructure.' }
-    ]
-  },
-  {
-    id: 'lost-luggage',
-    title: 'Lost Luggage',
-    collection: 'New work',
-    trigger: 'Crisis response',
-    worlds: ['Travel', 'Business'],
-    appsLine: 'Fly Delta, Nordstrom, Uber, Slack, Apple Wallet',
-    archetypes: ['The Executive', 'The Frequent Traveler'],
-    video: './assets/videos/08-lost-luggage-preview.mp4',
-    poster: './assets/videos/08-lost-luggage-poster.jpg',
-    openingLine: 'Tab proactive alert: “Heads up, your suitcase missed the Dallas connection. Want me to file the bag claim and rush a blazer and shoes over?”',
-    payoff: 'Keynote ready. Right on cue.',
-    creativeSummary: {
-      costume: 'Travel-ready tailored Tab with glossy 3D luggage and keynote stage props',
-      grammar: 'Runway-to-stage asymmetric five-app flight deck with live dark Austin street routing',
-      visualPremise: 'Five authentic surfaces—navy Fly Delta, white Nordstrom, dark Uber OSRM map, aubergine Slack, and gold-shimmer Apple Wallet.',
-      heroMoment: 'Fairmont Austin Wallet pass ignites Express Steamer for Room 1804 beside Elena’s Slack reply before the 1.00× five-app reveal.'
-    },
-    executionSummary: {
-      headline: 'Five-app travel crisis recovery from missed DFW connection to stage-ready wardrobe',
-      ledger: [
-        { app: 'Fly Delta', action: 'Filed delayed suitcase delivery to Fairmont Austin', result: 'DL 1814 courier + $250 delay credit' },
-        { app: 'Nordstrom + Apple Pay', action: 'Ordered 40R navy wool blazer + 10.5 espresso derbies', result: '$615 Domain pickup · Face ID approved' },
-        { app: 'Uber Courier Express', action: 'Routed Carlos from Domain Northside → Fairmont Austin', result: '22 min ETA · Pickup PIN 8492' },
-        { app: 'Slack (#austin-keynote)', action: 'Messaged backstage producer Elena with live ETA', result: 'Confirmed backstage soundcheck buffer' },
-        { app: 'Apple Wallet (Fairmont)', action: 'Toggled Express Steamer on Room 1804 pass', result: 'Steamer queued before arrival' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Keynote traveler reveal', creative: 'Tailored travel Tab on crisp neutral canvas.', execution: 'Flight & baggage tracker detects missed DFW connection proactively.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'Proactive baggage crisis alert', creative: 'Immediate relief response (“Wait, seriously? Yes, lock it all in!”).', execution: 'Single approval authorizes airline claim, wardrobe purchase, courier, and stage notice.' },
-      { t: 5.06, range: '0:05 – 0:06', name: 'Fly Delta claim & $250 credit', creative: 'Deep-navy Delta card flips emerald upon confirming courier.', execution: 'Routes bag from DL 1814 directly to Fairmont Austin and secures $250 delay credit.' },
-      { t: 5.92, range: '0:06 – 0:07', name: 'Nordstrom 40R blazer & derbies', creative: 'Real studio photography of navy blazer and espresso derbies with Apple Pay Face ID.', execution: 'Uses stored measurements (40R / 10.5) for $615 Domain Northside pickup.' },
-      { t: 7.34, range: '0:07 – 0:08', name: 'Uber Courier Express Austin map', creative: 'Live dark OSRM Austin street path illuminating emerald as Carlos drives.', execution: 'Dispatches 22-minute courier with verified pickup PIN 8492.' },
-      { t: 8.22, range: '0:08 – 0:09', name: 'Slack #austin-keynote + Wallet steamer', creative: 'Producer Elena replies as Fairmont Wallet pass shimmers gold.', execution: 'Aligns backstage crew and triggers Express Steamer for Room 1804.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Keynote ready. Right on cue.” into Tab brand lockup.', execution: 'Proves real-world operational resilience under time pressure.' }
-    ]
-  },
-  {
-    id: 'monthly-bill-audit',
-    title: 'Monthly Bill Audit',
-    collection: 'New work',
-    trigger: 'Optimization',
-    worlds: ['Finance'],
-    appsLine: 'Rocket Money, Xfinity, Chase, GEICO, Wealthfront',
-    archetypes: ['The Household Coordinator', 'The Shared-Bills Anchor', 'The Primary Caregiver'],
-    video: './assets/videos/09-monthly-bill-audit-preview.mp4',
-    poster: './assets/videos/09-monthly-bill-audit-poster.jpg',
-    openingLine: '“My monthly bills are out of control. Cut unused subscriptions, lower my internet bill, and save it!”',
-    payoff: 'Bills slashed, $1,440 saved.',
-    creativeSummary: {
-      costume: 'Crisp finance-audit Tab styling with sky-cyan accent and 3D puffy bill/coin props',
-      grammar: 'Wide-hunt 3D spatial voyage—five finance apps erupt across opposite corners, swipe into wings, and magnetically converge',
-      visualPremise: 'Forces the camera to hunt, dive, and climb over 600px across obsidian Rocket Money, purple Xfinity, blue Chase, 3D-flipping GEICO, and Wealthfront.',
-      heroMoment: 'Mini-Tab drags Wealthfront’s auto-save slider to $120/mo ($1,440/yr) as all five completed cards magnetically converge.'
-    },
-    executionSummary: {
-      headline: 'Verified savings reconciliation: $48 + $40 + $32 = $120/mo ($1,440/yr) + $38 one-time refund',
-      reconciliation: {
-        annualTotal: '$1,440 / yr',
-        monthlyTotal: '$120 / mo recurring',
-        segments: [
-          { label: 'Subscriptions (Rocket Money)', monthly: '$48/mo', annual: '$576/yr', pct: 40, color: '#e11d48' },
-          { label: 'Internet (Xfinity)', monthly: '$40/mo', annual: '$480/yr', pct: 33.3, color: '#7c3aed' },
-          { label: 'Insurance (GEICO)', monthly: '$32/mo', annual: '$384/yr', pct: 26.7, color: '#0284c7' }
-        ],
-        oneTime: 'Additional one-time refund: +$38.00 (Chase duplicate gym charge)'
-      },
-      ledger: [
-        { app: 'Rocket Money', action: 'Canceled Cloud Drive Pro ($19.99), StreamPlus HD ($14.99), News Bundle ($12.99)', result: 'Saves $48/mo ($576/yr)' },
-        { app: 'Xfinity Support', action: 'Negotiated competitor fiber match from $95/mo → $55/mo', result: 'Saves $40/mo ($480/yr)' },
-        { app: 'Chase Mobile', action: 'Disputed duplicate -$38.00 gym charge', result: '+$38.00 instant one-time refund' },
-        { app: 'GEICO Mobile', action: 'Flipped policy card to safe-driver rate ($148 → $116/mo)', result: 'Saves $32/mo ($384/yr)' },
-        { app: 'Wealthfront', action: 'Dragged Monthly Auto-Save slider to exact recurring total', result: '$120/mo ($1,440/yr) at 4.50% APY' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Bill-audit hero reveal', creative: 'Clean Tab character entrance setting sky-cyan tonal palette.', execution: 'Prepares five-app personal finance optimization workflow.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'The recurring-bills prompt', creative: 'Immediate relatable frustration answered by “Trimming the fat right now.”', execution: 'Scopes subscription cancellations, retention negotiation, dispute, insurance check, and savings transfer.' },
-      { t: 5.15, range: '0:05 – 0:06', name: 'Rocket Money — 3 subs cut', creative: 'Obsidian upper-left card cancels 3 rows and swipes off into left 3D wing.', execution: 'Cloud Drive Pro ($19.99) + StreamPlus HD ($14.99) + News Bundle ($12.99) = $48/mo saved ($576/yr).' },
-      { t: 6.56, range: '0:06 – 0:07', name: 'Xfinity — $95 → $55/mo match', creative: 'Camera whips far mid-right to live purple retention chat.', execution: 'Cites $55 competitor fiber rate; loyalty credit drops monthly bill by $40/mo ($480/yr).' },
-      { t: 7.42, range: '0:07 – 0:08', name: 'Chase — $38 duplicate refund', creative: 'Camera dives deep bottom-left as -$38.00 flips emerald +$38.00.', execution: 'Disputes duplicate gym billing for an immediate $38.00 one-time credit (kept separate from recurring math).' },
-      { t: 8.38, range: '0:08 – 0:09', name: 'GEICO — 3D policy flip', creative: 'Diagonal climb up-right into 180° 3D card flip from $148 to $116/mo.', execution: 'Applies safe-driver discount saving $32/mo ($384/yr).' },
-      { t: 9.38, range: '0:09 – 0:11', name: 'Wealthfront — $120/mo convergence', creative: 'Tactile slider drag to $120/mo ($1,440/yr) triggers magnetic five-card convergence.', execution: 'Reconciles $48 + $40 + $32 = $120/mo ($1,440/yr) routed automatically at 4.50% APY.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Bills slashed, $1,440 saved.” rolling into Tab brand lockup.', execution: 'Every single dollar shown on screen reconciles cleanly.' }
-    ]
-  },
-  {
-    id: 'maya-new-hire',
-    title: 'Maya New Hire',
-    collection: 'New work',
-    trigger: 'Coordination',
-    worlds: ['Business'],
-    appsLine: 'DocuSign, Rippling, GitHub, Slack',
-    archetypes: ['The Operations Lead', 'The Entrepreneur'],
-    video: './assets/videos/10-maya-new-hire-preview.mp4',
-    poster: './assets/videos/10-maya-new-hire-poster.jpg',
-    openingLine: '“Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!”',
-    payoff: 'New hire day one ready in seconds.',
-    creativeSummary: {
-      costume: 'Indigo workplace Tab with four dedicated color-coded mini-Tabs (one per app)',
-      grammar: 'Asymmetric 4-app cross-split U-sweep starting top-right in DocuSign and gliding into an aligned onboarding board',
-      visualPremise: 'Each dedicated mini-Tab executes 3 crisp UI mutations—signature tag, MDM toggle on Space Black MacBook Pro, GitHub checkboxes, and live Slack welcome.',
-      heroMoment: 'Rippling’s Space Black MacBook Pro hardware tile lights up with Zero-Touch MDM armed as GitHub activates 3 repositories.'
-    },
-    executionSummary: {
-      headline: 'End-to-end engineering onboarding across legal, hardware security, code permissions, and team comms',
-      ledger: [
-        { app: 'DocuSign', action: 'Verified offer terms, placed signature tag, dispatched envelope', result: 'Status: Sent & Executed ✓' },
-        { app: 'Rippling IT', action: 'Configured MacBook Pro 14" (Space Black) + Zero-Touch MDM encryption', result: 'MDM Armed · Overnight shipping dispatched' },
-        { app: 'GitHub', action: 'Provisioned team access across acme/core-api, acme/ios-client, acme/onboarding-docs', result: '3 Repos Active' },
-        { app: 'Slack (#welcome-team)', action: 'Composed & posted team welcome note', result: 'Live post with confetti reactions' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Onboarding hero reveal', creative: 'Clean indigo accent framing Tab for startup operations.', execution: 'Establishes multi-system employee onboarding sequence.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'The new-hire handoff', creative: 'Energetic founder text answered by “Day one setup for Maya starts now.”', execution: 'Maps 4 distinct enterprise permissions: HR/legal, IT/MDM, source control, and internal comms.' },
-      { t: 5.10, range: '0:05 – 0:06', name: 'DocuSign offer execution', creative: 'Crisp white contract card top-right; blue mini-Tab places signature box.', execution: 'Verifies employment terms and transitions envelope from Send Offer → Sent & Executed ✓.' },
-      { t: 6.35, range: '0:06 – 0:07', name: 'Rippling MacBook Pro + MDM', creative: 'Obsidian hardware tile featuring studio Space Black MacBook Pro 14" and native iOS toggle.', execution: 'Selects MacBook Pro 14" spec, arms Zero-Touch MDM encryption, and books overnight dispatch.' },
-      { t: 7.52, range: '0:07 – 0:08', name: 'GitHub 3-repo permissions', creative: 'Authentic dark GitHub access panel ticking indigo checkboxes.', execution: 'Enables acme/core-api, acme/ios-client, and acme/onboarding-docs → 3 Repos Active.' },
-      { t: 8.62, range: '0:08 – 0:11', name: 'Slack #welcome-team + aligned board', creative: 'Aubergine channel live-typing welcome with reactions before 4-card alignment.', execution: 'Confirms to the team that Maya’s laptop and repos are live for day one.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“New hire day one ready in seconds.” into Tab brand lockup.', execution: 'Compresses an afternoon of IT & HR admin into one visual proof.' }
-    ]
-  },
-  {
-    id: 'chicago-trip-closeout',
-    title: 'Chicago Trip Closeout',
-    collection: 'New work',
-    trigger: 'Reconciliation',
-    worlds: ['Finance', 'Travel', 'Business'],
-    appsLine: 'Expensify, Microsoft Excel, Ramp, Gmail',
-    archetypes: ['The Executive', 'The Operations Lead', 'The Frequent Traveler'],
-    video: './assets/videos/11-chicago-trip-closeout-preview.mp4',
-    poster: './assets/videos/11-chicago-trip-closeout-poster.jpg',
-    openingLine: '“Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!”',
-    payoff: 'Every trip receipt, balanced and closed.',
-    creativeSummary: {
-      costume: 'Lake-cobalt business Tab with laser receipt scan and metallic 3D Ramp Visa card flip',
-      grammar: 'Mid-left parting constellation—upper cards glide apart cleanly around Tab during low Excel and Gmail dives',
-      visualPremise: 'Optical laser sweeps across real receipt photography before diving into a wide Excel ledger, 3D Ramp card flip, and Finance email.',
-      heroMoment: 'Tactile horizontal drag inside Microsoft Excel reconciles trip actuals against budget as Ramp flips 3D to $0.00 Held.'
-    },
-    executionSummary: {
-      headline: 'Verified trip ledger: $964.40 actuals vs. $1,000.00 budget ($35.60 under budget) + $435 holds cleared',
-      reconciliation: {
-        annualTotal: '$964.40 closed',
-        monthlyTotal: '$35.60 under $1,000.00 budget',
-        segments: [
-          { label: 'Receipt 1 · Ground/Transit', monthly: '$142.80', annual: 'vs $150.00 cap', pct: 14.8, color: '#0284c7' },
-          { label: 'Receipt 2 · Lodging', monthly: '$520.00', annual: 'Hotel folio', pct: 53.9, color: '#171719' },
-          { label: 'Receipt 3 · Client Dining', monthly: '$301.60', annual: 'Combined $821.60 vs $850', pct: 31.3, color: '#5c5b57' }
-        ],
-        oneTime: 'Corporate card holds cleared on Ramp: $350 + $85 = $435.00 released ($0.00 held)'
-      },
-      ledger: [
-        { app: 'Expensify', action: 'OCR scanned 3 receipts ($142.80 + $520.00 + $301.60) into Trip #408', result: 'Submitted $964.40 ✓' },
-        { app: 'Microsoft Excel', action: 'Matched actuals ($142.80 & $821.60) against budget ($150 & $850)', result: '$35.60 under budget · Variance reconciled' },
-        { app: 'Ramp', action: 'Cleared two pending hotel/rental holds ($350 + $85)', result: '$435 cleared · $0.00 Held' },
-        { app: 'Gmail', action: 'Composed closeout note & attached PDF summary', result: 'Sent to Finance ✓' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Post-trip hero reveal', creative: 'Lake-cobalt palette signaling clean post-travel bookkeeping.', execution: 'Opens four-app financial closeout workflow.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'The trip closeout text', creative: 'Single natural text answered by “Closing the Chicago books right now.”', execution: 'Chains OCR extraction, spreadsheet matching, card hold release, and finance reporting.' },
-      { t: 5.08, range: '0:05 – 0:06', name: 'Expensify optical receipt scan', creative: 'Laser beam sweeps real receipt photography on tall left card.', execution: 'Extracts $142.80 + $520.00 + $301.60 = $964.40 and submits Report #408.' },
-      { t: 6.48, range: '0:06 – 0:07', name: 'Microsoft Excel budget reconciliation', creative: 'Upper cards part cleanly as camera dives to wide bottom Excel sheet.', execution: 'Matches $142.80 vs $150.00 and $821.60 vs $850.00 ($964.40 total vs $1,000 budget = $35.60 under).' },
-      { t: 7.78, range: '0:07 – 0:08', name: 'Ramp corporate holds cleared', creative: 'Native toggles release holds as metallic Ramp Visa flips 180° in 3D.', execution: 'Clears $350 + $85 = $435 in pending holds; status updates to $0.00 Held.' },
-      { t: 8.86, range: '0:08 – 0:11', name: 'Gmail PDF closeout to Finance', creative: 'Live typed note, attached report PDF, and blue Send confirmation.', execution: 'Delivers audit-ready closeout packet to Finance.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Every trip receipt, balanced and closed.” into Tab brand lockup.', execution: 'Demonstrates exact accounting integrity across four enterprise tools.' }
-    ]
-  },
-  {
-    id: 'ceramic-mug-restock',
-    title: 'Ceramic Mug Restock',
-    collection: 'New work',
-    trigger: 'Commercial operations',
-    worlds: ['Business', 'Culture'],
-    appsLine: 'Shopify, Meta Ads, QuickBooks, Klaviyo',
-    archetypes: ['The Brand Founder', 'The Studio Maker'],
-    video: './assets/videos/12-ceramic-mug-restock-preview.mp4',
-    poster: './assets/videos/12-ceramic-mug-restock-poster.jpg',
-    openingLine: '“Ceramic mug drop sold out! Restock Shopify, dial down Meta spend, fire the PO, and email VIPs.”',
-    payoff: 'Waitlist notified. Restock ready.',
-    creativeSummary: {
-      costume: 'Cobalt kiln Tab paired with studio speckled-terracotta ceramic photography',
-      grammar: 'Pinwheel stepped four-app mosaic sweeping top-left across Shopify, dark Meta Ads, 3D-flipping QuickBooks PO, and Klaviyo Studio',
-      visualPremise: 'Links inventory, paid acquisition efficiency, supplier procurement, and VIP retention in one coherent visual orbit.',
-      heroMoment: 'Mini-Tab drags Meta daily spend from $420 to $85 as the curve flattens, QuickBooks PO #4082 flips 180° into a stamped receipt, and Klaviyo illuminates the mug campaign.'
-    },
-    executionSummary: {
-      headline: 'Synchronized commerce response across inventory, paid media, supplier procurement, and VIP email',
-      ledger: [
-        { app: 'Shopify Admin', action: 'Restocked Terracotta & Sage ceramic mug SKUs', result: 'Live · 400 units (Wave 2)' },
-        { app: 'Meta Ads Manager', action: 'Dragged daily spend cap down while sold-out retargeting paused', result: '$420/d → $85/d (-$335/d waste saved)' },
-        { app: 'QuickBooks PO', action: 'Selected Batch B priority run with Clay Co. & fired PO #4082', result: '400 pcs · $3,400 committed · ETA Thu' },
-        { app: 'Klaviyo Studio', action: 'Drafted Wave 2 subject line & dispatched campaign', result: 'Sent to 2,480 VIP waitlist members' }
-      ]
-    },
-    beats: [
-      { t: 0.6, range: '0:00 – 0:01', name: 'Studio commerce reveal', creative: 'Cobalt-blue commerce accent introducing the studio drop scenario.', execution: 'Prepares four-way operational sync after an instant product sellout.' },
-      { t: 2.2, range: '0:01 – 0:04', name: 'The sellout text', creative: 'Urgent founder ping answered by “Sold out already? Launching wave two now.”', execution: 'Coordinates inventory, paid spend protection, procurement, and customer messaging.' },
-      { t: 5.04, range: '0:05 – 0:06', name: 'Shopify Wave 2 restock', creative: 'Crisp white storefront adds Terracotta and Sage mug quantities.', execution: 'Updates stock to 400 units and flips storefront status to Live · 400 ✓.' },
-      { t: 6.32, range: '0:06 – 0:07', name: 'Meta Ads spend throttle', creative: 'Obsidian analytics card with tactile horizontal drag flattening the spend curve.', execution: 'Drops daily cap from $420/d to $85/d and pauses retargeting so ad dollars are not wasted during transition.' },
-      { t: 7.58, range: '0:07 – 0:08', name: 'QuickBooks PO #4082 3D flip', creative: 'Ledger card flips 180° into a stamped dispatch receipt.', execution: 'Commits Batch B Restock (400 ceramic mugs, $3,400) to Clay Co. with ETA Thursday.' },
-      { t: 8.72, range: '0:08 – 0:11', name: 'Klaviyo 2,480 VIP launch', creative: 'Hero mug preview illuminates in studio glow as subject line types live.', execution: 'Notifies all 2,480 VIP waitlist subscribers simultaneously.' },
-      { t: 12.2, range: '0:12 – 0:15', name: 'Payoff → It’s handled.', creative: '“Waitlist notified. Restock ready.” into Tab brand lockup.', execution: 'Shows how Tab protects margin and momentum across a real DTC stack.' }
-    ]
-  },
-  {
-    id: 'solo-exec',
-    title: '7:15 AM Deal-Day Reset',
-    collection: 'Original deck',
-    trigger: 'Coordination',
-    worlds: ['Travel', 'Business'],
-    appsLine: 'JetBlue, Resy, Apple Wallet',
-    archetypes: ['The Executive', 'The Frequent Traveler'],
-    video: './assets/videos/01-family-of-one-preview.mp4',
-    poster: './assets/videos/01-family-of-one-poster.jpg',
-    openingLine: '“Can you keep tabs on my Tokyo brief, move Carbone to 8:30, and hold the 6 PM flight?”',
-    payoff: 'Brief sent. Flight held. Table moved.',
-    creativeSummary: {
-      costume: 'Executive 1:1 fitted matte-black architectural glasses & cashmere turtleneck',
-      grammar: 'Manhattan boarding unfold with 30 fps 6 PM wing clouds and Apple Wallet Dual-Pass stack',
-      visualPremise: 'Establishes the Family of One—showing executive travel, deal prep, and dining resolved into one crisp Wallet stack.',
-      heroMoment: 'Hinged JetBlue Mint Seat 2A pass unfolds beside Carbone 8:30 PM and Tokyo Brief Confirmed ✓.'
-    },
-    executionSummary: {
-      headline: 'Single-person operating unit coordinating morning macro brief, commercial flight, and evening client dinner',
-      ledger: [
-        { app: 'Brief Synthesis', action: 'Compiled 9:00 AM Tokyo macro brief', result: 'Queued for 8:15 AM review ✓' },
-        { app: 'Resy / Carbone', action: 'Shifted client dinner reservation', result: 'Confirmed 8:30 PM ✓' },
-        { app: 'JetBlue + Apple Wallet', action: 'Held 6:00 PM JFK→MIA Mint Seat 2A', result: 'Dual-Pass stacked for approval ✓' }
-      ]
-    },
-    beats: [
-      { t: 0.5, range: '0:00 – 0:01', name: 'Executive hero reveal', creative: '1:1 fitted architectural glasses & cashmere turtleneck on Tab.', execution: 'Introduces the Family of One personal executive relationship.' },
-      { t: 1.9, range: '0:01 – 0:04', name: 'The 7:15 AM handoff', creative: 'Clean conversational request setting three competing morning priorities.', execution: 'Separates research brief, flight hold, and restaurant shift.' },
-      { t: 5.5, range: '0:05 – 0:07', name: 'Tribeca executive workbench', creative: 'Live Manhattan footage paired with JFK→MIA route draw and brief synthesis.', execution: 'Executes parallel research, flight availability lock, and table modification.' },
-      { t: 7.5, range: '0:07 – 0:09', name: '3D JetBlue Mint unfold', creative: '30 fps wing clouds paired with hinged Mint boarding card.', execution: 'Stages Seat 2A hold prior to final card charge.' },
-      { t: 9.8, range: '0:09 – 0:11', name: 'Apple Wallet Dual-Pass stack', creative: 'Unified Apple Wallet pass with Marcus Cole portrait & green checkmarks.', execution: 'Delivers all three confirmations in native iOS Wallet.' },
-      { t: 11.9, range: '0:11 – 0:15', name: 'Payoff → It’s handled.', creative: '“Brief sent. Flight held. Table moved.” into wink lockup.', execution: 'Reinforces individual-first positioning.' }
-    ]
-  },
-  {
-    id: 'chosen',
-    title: 'Sunday Courtyard for Eight',
-    collection: 'Original deck',
-    trigger: 'Coordination',
-    worlds: ['Shared life', 'Lifestyle'],
-    appsLine: 'Eataly, Parcelle, Apple Pay',
-    archetypes: ['The House Host', 'The Sunday Anchor'],
-    video: './assets/videos/02-sunday-for-eight-preview.mp4',
-    poster: './assets/videos/02-sunday-for-eight-poster.jpg',
-    openingLine: '“Eight for pasta at 7—keep a tab on Eataly groceries, 3 chilled pet-nats, and the 4-way split?”',
-    payoff: 'Dinner for eight. Zero group-chat chaos.',
-    creativeSummary: {
-      costume: 'Sunday Chef 1:1 fitted pleated French toque & red-and-white gingham neckerchief',
-      grammar: 'Courtyard linen menu unfold resolving into an instant Apple Pay 4-Way House Split',
-      visualPremise: 'Preserves downtown creative taste while showing Tab coordinating hosting and expenses across four housemates.',
-      heroMoment: 'Textured Sunday Menu unfolds over sunlit wine footage before settling $166.00 → $41.50 across four portraits.'
-    },
-    executionSummary: {
-      headline: 'Chosen-house hosting combining grocery delivery, dietary memory, wine cold-pack, and 4-way settlement',
-      ledger: [
-        { app: 'Eataly Delivery', action: 'Sourced fresh pasta + Kai’s dairy-free burrata swap', result: 'Delivery locked 5:15 PM' },
-        { app: 'Parcelle Wine', action: 'Ordered 3 chilled pet-nats with cold-pack route', result: 'Arrival locked 5:30 PM' },
-        { app: 'Apple Pay Split', action: 'Divided $166.00 total evenly across 4 housemates', result: '$41.50 each settled cleanly' }
-      ]
-    },
-    beats: [
-      { t: 0.5, range: '0:00 – 0:01', name: 'Sunday Chef hero reveal', creative: '1:1 fitted French toque & gingham neckerchief on Tab.', execution: 'Signals personal taste adapted to Sunday hosting.' },
-      { t: 1.9, range: '0:01 – 0:04', name: 'The hosting text', creative: 'Group-house dinner request sent in one sentence.', execution: 'Triggers grocery sourcing, dietary lookup, wine delivery, and equal split.' },
-      { t: 5.5, range: '0:05 – 0:07', name: 'Mercer House hosting desk', creative: 'Live pasta clip with pit-crew handoff across purveyors.', execution: 'Automatically recalls Kai’s dairy-free preference from shared house context.' },
-      { t: 7.6, range: '0:07 – 0:09', name: '3D Courtyard linen menu unfold', creative: '30 fps sunlit friends toasting paired with unfolding Sunday Menu.', execution: 'Confirms synchronized 5:15 PM and 5:30 PM arrivals.' },
-      { t: 9.8, range: '0:09 – 0:11', name: 'Apple Pay 4-Way Split', creative: 'Crisp native Apple Pay settlement card across 4 housemate portraits.', execution: 'Reconciles $166.00 ÷ 4 = $41.50 per person with zero spreadsheet friction.' },
-      { t: 11.9, range: '0:11 – 0:15', name: 'Payoff → It’s handled.', creative: '“Dinner for eight. Zero group-chat chaos.” into lockup.', execution: 'Shows shared life working cleanly for chosen families.' }
-    ]
-  },
-  {
-    id: 'grandma',
-    title: 'Nana’s Tuesday Refill & Ride',
-    collection: 'Original deck',
-    trigger: 'Care coordination',
-    worlds: ['Care', 'Shared life'],
-    appsLine: 'CVS, Dr. Patel, Apple Calendar',
-    archetypes: ['The Grandparent', 'The Primary Caregiver', 'The Remote Caregiver'],
-    video: './assets/videos/03-nanas-tuesday-preview.mp4',
-    poster: './assets/videos/03-nanas-tuesday-poster.jpg',
-    openingLine: '“Can you keep a tab on Nana’s Tuesday meds, move Dr. Patel to Thu, and book her ride?”',
-    payoff: 'Her meds on time. Her ride waiting. All set.',
-    creativeSummary: {
-      costume: 'Grandparent 1:1 fitted gold wire-rim round spectacles, cable-knit cardigan & lavender silk scarf',
-      grammar: 'Care triptych glide with extruded large-print cards resolving into Shared Apple Calendar',
-      visualPremise: 'Demonstrates accessible multigenerational care—Nana never opens an app while caregivers stay fully synchronized.',
-      heroMoment: 'Large-print prescription & driver cards glide into a shared Apple Calendar synced across Elena, Sarah, and David.'
-    },
-    executionSummary: {
-      headline: 'Zero-app eldercare workflow coordinating pharmacy, specialist clinic, car service, and 3 relatives',
-      ledger: [
-        { app: 'CVS Pharmacy', action: 'Confirmed recurring prescription refill delivery', result: '$0 copay · 10:00 AM delivery' },
-        { app: 'Cardiology Clinic', action: 'Rescheduled Dr. Patel from Tuesday to Thursday', result: 'Confirmed Thu 11:30 AM' },
-        { app: 'Driver Dispatch', action: 'Booked door-to-door sedan with driver Marcus', result: 'Driver text & plate sent' },
-        { app: 'Apple Calendar', action: 'Synced confirmed care timeline across family circle', result: 'Elena, Sarah & David updated ✓' }
-      ]
-    },
-    beats: [
-      { t: 0.5, range: '0:00 – 0:01', name: 'Grandparent Tab reveal', creative: '1:1 fitted gold wire-rim spectacles and cable-knit cardigan.', execution: 'Shows familiar, accessible Tab persona designed for eldercare.' },
-      { t: 1.9, range: '0:01 – 0:04', name: 'The caregiver text', creative: 'Relatable cross-generation care request in plain text.', execution: 'Unpacks pharmacy refill, clinic phone call, car booking, and sibling sync.' },
-      { t: 5.5, range: '0:05 – 0:07', name: 'Family care board', creative: 'Clean visual mapping of pharmacy, specialist slot, and driver route.', execution: 'Confirms $0 copay CVS refill, Thu 11:30 slot, and Driver Marcus pickup.' },
-      { t: 7.6, range: '0:07 – 0:09', name: '3D Care Triptych glide', creative: 'Sunlit living-room window paired with extruded large-print cards.', execution: 'Presents high-legibility confirmation cards suitable for older relatives.' },
-      { t: 9.8, range: '0:09 – 0:11', name: 'Shared Apple Calendar sync', creative: 'Native calendar confirmation across Elena, Sarah & David portraits.', execution: 'Eliminates redundant caregiver check-in texts across households.' },
-      { t: 11.9, range: '0:11 – 0:15', name: 'Payoff → It’s handled.', creative: '“Her meds on time. Her ride waiting. All set.” into lockup.', execution: 'Demonstrates calm coordination across three generations.' }
-    ]
-  },
-  {
-    id: 'malibu',
-    title: 'The Malibu 4 PM Squeeze',
-    collection: 'Original deck',
-    trigger: 'Coordination',
-    worlds: ['Shared life', 'Business'],
-    appsLine: 'Keynote, Courier, Bloomist, iMessage',
-    archetypes: ['The Working Parent', 'The Household Coordinator'],
-    video: './assets/videos/04-malibu-4pm-preview.mp4',
-    poster: './assets/videos/04-malibu-4pm-poster.jpg',
-    openingLine: '“Can you keep tabs on the Q4 deck at 3, Leo’s cleats for 4:30 practice, and peonies for Maya?”',
-    payoff: 'Board deck sent. Cleats on the field.',
-    creativeSummary: {
-      costume: 'Active Field 1:1 fitted terrycloth sweatband & striped knit collar',
-      grammar: 'Golden-hour coastal courier portal culminating in a native iMessage Tapback from Maya',
-      visualPremise: 'Bridges work deadlines and family life inside one Tab Ad ending on a joyful human reaction.',
-      heroMoment: 'Hinged Malibu 4 PM Confirmation Pass transitions into Maya’s candid portrait and springing ❤️ Tapback.'
-    },
-    executionSummary: {
-      headline: 'Simultaneous work & household collision resolved across deck export, courier, florist, and partner thread',
-      ledger: [
-        { app: 'Keynote', action: 'Formatted & exported Q4 investor deck appendix', result: '14/14 slides sent ahead of 3 PM' },
-        { app: 'Local Courier', action: 'Dispatched forgotten soccer cleats Home → Field 2', result: 'Delivered before 4:30 PM practice' },
-        { app: 'Bloomist', action: 'Ordered anniversary peonies ($148)', result: 'Locked for 5:00 PM home delivery' },
-        { app: 'iMessage', action: 'Sent Thursday Family Wrap to Maya', result: 'Confirmed with ❤️ Tapback' }
-      ]
-    },
-    beats: [
-      { t: 0.5, range: '0:00 – 0:01', name: 'Active Field hero reveal', creative: '1:1 fitted sweatband & striped collar on Tab.', execution: 'Sets up the work-plus-family afternoon sprint.' },
-      { t: 1.9, range: '0:01 – 0:04', name: 'The 4 PM collision', creative: 'Three-part request bridging boardroom, soccer field, and anniversary.', execution: 'Splits into document export, physical courier, and floral checkout.' },
-      { t: 5.5, range: '0:05 – 0:07', name: 'Malibu 4 PM workbench', creative: 'Keynote 14/14 export, Home→Field 2 route, and Bloomist peonies.', execution: 'Completes all three tasks concurrently without dropping any thread.' },
-      { t: 7.6, range: '0:07 – 0:09', name: 'Golden-hour coastal portal', creative: '30 fps Pacific sunset paired with foil-sheen Confirmation Pass.', execution: 'Consolidates delivery windows into one glanceable summary.' },
-      { t: 9.8, range: '0:09 – 0:11', name: 'Maya iMessage + ❤️ Tapback', creative: 'Candid portrait, Thursday Family Wrap card, and springing ❤️ Tapback.', execution: 'Closes the loop with the partner at home.' },
-      { t: 11.9, range: '0:11 – 0:15', name: 'Payoff → It’s handled.', creative: '“Board deck sent. Cleats on the field.” into lockup.', execution: 'Shows Tab bridging personal and professional responsibilities.' }
     ]
   }
 ];
@@ -825,7 +440,7 @@ function getAdById(id) {
   return ADS.find((a) => a.id === id) || ADS[0];
 }
 
-// ---- 1. Chapter 02: Six Family Structures + Individual Archetypes → Films ----
+// ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
 let activeFamilyId = FAMILIES[0].id;
 const activeArchetypeByFamily = {};
 
@@ -837,28 +452,39 @@ function renderFamilies() {
   const fam = FAMILIES.find((f) => f.id === activeFamilyId) || FAMILIES[0];
   const archId = activeArchetypeByFamily[fam.id] || fam.archetypes[0].id;
   const arch = fam.archetypes.find((a) => a.id === archId) || fam.archetypes[0];
+  const ad = getAdById(arch.adId);
 
   tabsEl.innerHTML = FAMILIES.map((f) => `
     <button type="button" aria-pressed="${f.id === fam.id}" data-family="${f.id}">${f.tab}</button>
   `).join('');
 
   showcaseEl.innerHTML = `
-    <figure class="family-figure">
-      <img src="${fam.photo}" alt="${fam.title}">
-      <figcaption>
-        <span><strong>${fam.title}</strong> — ${fam.census}</span>
-        <span>${fam.pill}</span>
-      </figcaption>
-      <p class="family-multi-note">${fam.multiNote}</p>
-    </figure>
+    <div class="family-ad-col">
+      <div class="ad-video-frame family-video-frame">
+        <video id="family-ad-video" src="${ad.video}" poster="${ad.poster}" controls playsinline preload="auto"></video>
+      </div>
+      <div class="player-bar">
+        <div class="player-bar-top">
+          <button type="button" id="family-ad-play">Play Tab Ad</button>
+          <span id="family-ad-time">0.0s / 15.0s</span>
+        </div>
+        <div class="family-ad-meta">
+          <strong>${ad.title}</strong> · <span>${ad.trigger}</span>
+          <small>${ad.apps}</small>
+        </div>
+      </div>
+    </div>
 
     <div class="family-detail-col">
-      <h3>${fam.title}</h3>
+      <div class="family-head-inline">
+        <h3>${fam.title}</h3>
+        <span class="family-meta-pill">${fam.meta}</span>
+      </div>
       <p class="family-desc">${fam.desc}</p>
 
       <div class="archetype-selector-block">
-        <span class="sub-kicker">Individual archetypes inside this structure</span>
-        <div class="archetype-pills" role="tablist" aria-label="Select an individual archetype">
+        <span class="sub-kicker">Select a person inside ${fam.tab} to watch their Tab Ad</span>
+        <div class="archetype-pills" role="tablist" aria-label="Select a person">
           ${fam.archetypes.map((a) => `
             <button type="button" class="arch-pill" aria-pressed="${a.id === arch.id}" data-arch="${a.id}">
               <span class="arch-dot" aria-hidden="true"></span>
@@ -874,7 +500,7 @@ function renderFamilies() {
             <img src="${arch.tabImg}" alt="${arch.name} Tab">
           </button>
           <div>
-            <span class="sub-kicker">Selected person &amp; personalized Tab</span>
+            <span class="sub-kicker">Personalized Tab · ${ad.title}</span>
             <h4>${arch.name}</h4>
             <p>${arch.summary}</p>
           </div>
@@ -882,17 +508,8 @@ function renderFamilies() {
 
         <dl class="evidence-notes arch-evidence">
           <div>
-            <dt>What Tab coordinates</dt>
+            <dt>What Tab handles</dt>
             <dd>${arch.coordinates}</dd>
-          </div>
-          <div>
-            <dt>Related creative executions</dt>
-            <dd class="related-films-row">
-              ${arch.films.map((fid) => {
-                const film = getAdById(fid);
-                return `<button type="button" class="film-jump-chip" data-open-film="${film.id}">${film.title} <span>↗</span></button>`;
-              }).join('')}
-            </dd>
           </div>
         </dl>
 
@@ -918,139 +535,50 @@ function renderFamilies() {
     });
   });
 
-  bindFilmJumpButtons(showcaseEl);
-  refreshLivingTabs();
-}
-
-// ---- 2. Chapter 02: Identity & Personalization Exhibit ----
-let activePersonaId = PERSONAS[0].id;
-
-function renderPersonaExhibit() {
-  const el = document.getElementById('persona-exhibit');
-  if (!el) return;
-
-  const p = PERSONAS.find((x) => x.id === activePersonaId) || PERSONAS[0];
-
-  el.innerHTML = `
-    <div class="persona-exhibit-head">
-      <div>
-        <p class="chapter">Interactive personalization exhibit · Authentic living Tab cast</p>
-        <h4>Select a person to see how their Tab adapts across four dimensions.</h4>
-      </div>
-      <div class="persona-picker" role="tablist" aria-label="Choose a person">
-        ${PERSONAS.map((item) => `
-          <button type="button" class="persona-card-btn" aria-pressed="${item.id === p.id}" data-persona="${item.id}">
-            <span class="persona-mini-img"><img src="${item.tabImg}" alt="${item.name}"></span>
-            <span>
-              <strong>${item.name}</strong>
-              <small>${item.subtitle}</small>
-            </span>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-
-    <div class="persona-stage">
-      <div class="persona-hero-col">
-        <button type="button" class="persona-living-stage" data-living-tab="${p.tabKey}" aria-label="Interactive ${p.name} Tab">
-          <img src="${p.tabImg}" alt="${p.name} Tab">
-        </button>
-        <strong>${p.name}</strong>
-        <span>${p.subtitle}</span>
-        <div class="persona-films">
-          <small>Watch in Screening Room</small>
-          <div class="related-films-row">
-            ${p.films.map((fid) => {
-              const film = getAdById(fid);
-              return `<button type="button" class="film-jump-chip" data-open-film="${film.id}">${film.title} <span>↗</span></button>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-
-      <dl class="persona-spec-grid">
-        <div>
-          <dt>01 / Appearance <em>Demonstrated</em></dt>
-          <dd>${p.appearance}</dd>
-        </div>
-        <div>
-          <dt>02 / Communication <em>Proposed</em></dt>
-          <dd>${p.communication}</dd>
-        </div>
-        <div>
-          <dt>03 / Context <em>Proposed</em></dt>
-          <dd>${p.context}</dd>
-        </div>
-        <div>
-          <dt>04 / Execution <em>Proposed</em></dt>
-          <dd>${p.execution}</dd>
-        </div>
-        <div class="is-full-span">
-          <dt>Physical expression (Chapter 06 continuity)</dt>
-          <dd>${p.physical}</dd>
-        </div>
-      </dl>
-    </div>
-  `;
-
-  el.querySelectorAll('[data-persona]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePersonaId = btn.dataset.persona;
-      renderPersonaExhibit();
+  const fVideo = document.getElementById('family-ad-video');
+  const fPlay = document.getElementById('family-ad-play');
+  const fTime = document.getElementById('family-ad-time');
+  if (fVideo) {
+    const syncFamVideo = () => {
+      const t = Number.isFinite(fVideo.currentTime) ? fVideo.currentTime : 0;
+      const d = Number.isFinite(fVideo.duration) && fVideo.duration > 0 ? fVideo.duration : 15.0;
+      if (fTime) fTime.textContent = `${t.toFixed(1)}s / ${d.toFixed(1)}s`;
+      if (fPlay) fPlay.textContent = fVideo.paused ? 'Play Tab Ad' : 'Pause';
+    };
+    if (fPlay) {
+      fPlay.addEventListener('click', () => {
+        if (fVideo.paused) fVideo.play().catch(() => {});
+        else fVideo.pause();
+      });
+    }
+    ['play', 'pause', 'timeupdate', 'ended', 'loadedmetadata'].forEach((evt) => {
+      fVideo.addEventListener(evt, syncFamVideo);
     });
-  });
+    syncFamVideo();
+  }
 
-  bindFilmJumpButtons(el);
   refreshLivingTabs();
 }
 
-// ---- 3. Chapter 03: Expanded 12-Film Screening Room ----
+// ---- 2. Chapter 03: Clean Tab Ad Reel (Newest Consistent Batch) ----
 let activeWorldFilter = 'all';
 let activeAdId = ADS[0].id;
-let activeInspectMode = 'watch'; // 'watch' | 'creative' | 'execution'
-let activeBeatIdx = -1;
 
 function getFilteredAds() {
   if (activeWorldFilter === 'all') return ADS;
   return ADS.filter((a) => a.worlds.includes(activeWorldFilter));
 }
 
-function getBeatIndexForVideo(t, beats) {
-  let idx = 0;
-  for (let i = 0; i < beats.length; i++) {
-    if (t >= beats[i].t - 0.15) idx = i;
-  }
-  return idx;
-}
-
-function syncVideoUi() {
+function syncReelVideoUi() {
   const video = document.getElementById('ad-video');
   const playBtn = document.getElementById('ad-play-btn');
   const timeEl = document.getElementById('ad-timecode');
-  const hintEl = document.getElementById('player-mode-hint');
   if (!video) return;
 
-  const ad = getAdById(activeAdId);
   const t = Number.isFinite(video.currentTime) ? video.currentTime : 0;
   const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 15.0;
-
   if (timeEl) timeEl.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
   if (playBtn) playBtn.textContent = video.paused ? 'Play Tab Ad' : 'Pause';
-
-  if (hintEl) {
-    if (activeInspectMode === 'watch') {
-      hintEl.textContent = 'Watch mode · uninterrupted playback · click any beat to jump and play';
-    } else if (activeInspectMode === 'creative') {
-      hintEl.textContent = 'Creative inspection · clicking any beat pauses cleanly on that exact frame';
-    } else {
-      hintEl.textContent = 'Execution inspection · clicking any beat pauses on that frame to inspect state & logic';
-    }
-  }
-
-  const beatIdx = video.paused && activeBeatIdx >= 0 ? activeBeatIdx : getBeatIndexForVideo(t, ad.beats);
-  document.querySelectorAll('#beat-list button').forEach((btn, i) => {
-    btn.setAttribute('aria-pressed', String(i === beatIdx && (t > 0.05 || !video.paused || activeBeatIdx === i)));
-  });
 }
 
 function renderWorldFilters() {
@@ -1072,194 +600,52 @@ function renderWorldFilters() {
       const visible = getFilteredAds();
       if (visible.length && !visible.some((a) => a.id === activeAdId)) {
         activeAdId = visible[0].id;
-        activeBeatIdx = -1;
-        renderAdScreeningRoom(false);
+        renderAdReel(false);
       } else {
         renderWorldFilters();
-        renderFilmCatalog();
+        renderAdGrid();
       }
     });
   });
 }
 
-function renderFilmCatalog() {
-  const catalogEl = document.getElementById('ad-catalog');
+function renderAdGrid() {
+  const gridEl = document.getElementById('ad-catalog');
   const countEl = document.getElementById('catalog-count');
-  if (!catalogEl) return;
+  if (!gridEl) return;
 
   const visible = getFilteredAds();
   if (countEl) countEl.textContent = `${visible.length} ${visible.length === 1 ? 'Tab Ad' : 'Tab Ads'}`;
 
-  catalogEl.innerHTML = visible.map((a) => `
-    <button type="button" class="catalog-row" aria-pressed="${a.id === activeAdId}" data-ad-pick="${a.id}">
-      <img src="${a.poster}" alt="${a.title} poster frame" loading="lazy">
-      <div class="catalog-row-text">
+  gridEl.innerHTML = visible.map((a) => `
+    <button type="button" class="reel-tile" aria-pressed="${a.id === activeAdId}" data-ad-pick="${a.id}">
+      <div class="reel-tile-thumb">
+        <img src="${a.poster}" alt="${a.title}" loading="lazy">
+        <span class="reel-tile-badge">${a.trigger}</span>
+      </div>
+      <div class="reel-tile-body">
         <strong>${a.title}</strong>
-        <span class="catalog-meta">${a.trigger} · ${a.appsLine}</span>
+        <span>${a.apps}</span>
       </div>
     </button>
   `).join('');
 
-  catalogEl.querySelectorAll('[data-ad-pick]').forEach((btn) => {
+  gridEl.querySelectorAll('[data-ad-pick]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeAdId = btn.dataset.adPick;
-      activeBeatIdx = -1;
-      renderAdScreeningRoom(activeInspectMode === 'watch');
+      renderAdReel(true);
     });
   });
 }
 
-function renderDirectorNotes() {
-  const notesEl = document.getElementById('director-notes');
-  if (!notesEl) return;
-
-  const ad = getAdById(activeAdId);
-
-  let modePanelHtml = '';
-  if (activeInspectMode === 'watch') {
-    modePanelHtml = `
-      <div class="mode-summary-box">
-        <p class="opening-quote-line">${ad.openingLine}</p>
-        <dl class="meta-inline-list">
-          <div><dt>Payoff</dt><dd>${ad.payoff}</dd></div>
-          <div><dt>Applications</dt><dd>${ad.appsLine}</dd></div>
-          <div><dt>Archetypes</dt><dd>${ad.archetypes.join(' · ')}</dd></div>
-        </dl>
-      </div>
-    `;
-  } else if (activeInspectMode === 'creative') {
-    modePanelHtml = `
-      <div class="mode-summary-box">
-        <span class="inspect-badge">Paused frame inspection active</span>
-        <dl class="meta-inline-list">
-          <div><dt>Costume &amp; props</dt><dd>${ad.creativeSummary.costume}</dd></div>
-          <div><dt>Spatial grammar</dt><dd>${ad.creativeSummary.grammar}</dd></div>
-          <div><dt>Visual premise</dt><dd>${ad.creativeSummary.visualPremise}</dd></div>
-          <div><dt>Hero moment</dt><dd>${ad.creativeSummary.heroMoment}</dd></div>
-        </dl>
-      </div>
-    `;
-  } else {
-    const rec = ad.executionSummary.reconciliation;
-    const recHtml = rec ? `
-      <div class="reconciliation-card">
-        <div class="rec-head">
-          <span>Verified reconciliation depicted in Tab Ad</span>
-          <strong>${rec.annualTotal}</strong>
-          <small>${rec.monthlyTotal}</small>
-        </div>
-        <div class="rec-bar" aria-hidden="true">
-          ${rec.segments.map((s) => `<span style="width:${s.pct}%;background:${s.color}"></span>`).join('')}
-        </div>
-        <ul class="rec-legend">
-          ${rec.segments.map((s) => `
-            <li>
-              <i style="background:${s.color}"></i>
-              <span>${s.label}</span>
-              <strong>${s.monthly} <small>(${s.annual})</small></strong>
-            </li>
-          `).join('')}
-        </ul>
-        <p class="rec-footnote">${rec.oneTime}</p>
-      </div>
-    ` : '';
-
-    modePanelHtml = `
-      <div class="mode-summary-box">
-        <span class="inspect-badge">Paused frame inspection active</span>
-        <p class="exec-headline">${ad.executionSummary.headline}</p>
-        ${recHtml}
-        <dl class="exec-ledger">
-          ${ad.executionSummary.ledger.map((row) => `
-            <div>
-              <dt>${row.app}</dt>
-              <dd><span>${row.action}</span><strong>${row.result}</strong></dd>
-            </div>
-          `).join('')}
-        </dl>
-      </div>
-    `;
-  }
-
-  notesEl.innerHTML = `
-    <div class="director-top-meta">
-      <p class="chapter">${ad.collection} · ${ad.trigger} · ${ad.worlds.join(' / ')}</p>
-      <h3>${ad.title}</h3>
-    </div>
-
-    <div class="inspect-mode-tabs" role="tablist" aria-label="Inspection mode">
-      <button type="button" aria-pressed="${activeInspectMode === 'watch'}" data-inspect-mode="watch">Watch</button>
-      <button type="button" aria-pressed="${activeInspectMode === 'creative'}" data-inspect-mode="creative">Creative breakdown</button>
-      <button type="button" aria-pressed="${activeInspectMode === 'execution'}" data-inspect-mode="execution">Execution breakdown</button>
-    </div>
-
-    ${modePanelHtml}
-
-    <div class="beat-list-head">
-      <span>Beat-by-beat timeline</span>
-      <span>${activeInspectMode === 'watch' ? 'Click beat to jump &amp; play' : 'Click beat to pause &amp; inspect frame'}</span>
-    </div>
-    <div class="beat-list" id="beat-list">
-      ${ad.beats.map((b, i) => `
-        <button type="button" data-jump-time="${b.t}" data-beat-idx="${i}" aria-pressed="false">
-          <time>${b.range}</time>
-          <div>
-            <strong>${b.name}</strong>
-            <span>${activeInspectMode === 'execution' ? b.execution : b.creative}</span>
-          </div>
-        </button>
-      `).join('')}
-    </div>
-  `;
-
-  notesEl.querySelectorAll('[data-inspect-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeInspectMode = btn.dataset.inspectMode;
-      const video = document.getElementById('ad-video');
-      if (video && activeInspectMode !== 'watch' && !video.paused) {
-        video.pause();
-      }
-      renderDirectorNotes();
-      syncVideoUi();
-    });
-  });
-
-  notesEl.querySelectorAll('[data-jump-time]').forEach((row) => {
-    row.addEventListener('click', () => {
-      const video = document.getElementById('ad-video');
-      const targetTime = parseFloat(row.dataset.jumpTime);
-      const beatIdx = parseInt(row.dataset.beatIdx, 10);
-      if (!video || !Number.isFinite(targetTime)) return;
-      activeBeatIdx = beatIdx;
-
-      const applySeek = () => {
-        video.currentTime = targetTime;
-        if (activeInspectMode === 'watch') {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-        syncVideoUi();
-      };
-
-      if (video.readyState >= 1) {
-        applySeek();
-      } else {
-        video.addEventListener('loadedmetadata', applySeek, { once: true });
-      }
-    });
-  });
-
-  syncVideoUi();
-}
-
-function renderAdScreeningRoom(autoPlay = false) {
+function renderAdReel(autoPlay = false) {
   const video = document.getElementById('ad-video');
+  const capEl = document.getElementById('reel-caption');
   if (!video) return;
 
   const ad = getAdById(activeAdId);
   renderWorldFilters();
-  renderFilmCatalog();
+  renderAdGrid();
 
   video.pause();
   video.poster = ad.poster;
@@ -1269,16 +655,25 @@ function renderAdScreeningRoom(autoPlay = false) {
     video.play().catch(() => {});
   }
 
-  renderDirectorNotes();
+  if (capEl) {
+    capEl.innerHTML = `
+      <span class="reel-cap-kicker">${ad.trigger} · ${ad.worlds.join(' / ')}</span>
+      <h4>${ad.title}</h4>
+      <p class="reel-cap-quote">${ad.opening}</p>
+      <p class="reel-cap-apps">${ad.apps}</p>
+      <p class="reel-cap-payoff">${ad.payoff}</p>
+    `;
+  }
+
+  syncReelVideoUi();
 }
 
-function openFilmInScreeningRoom(filmId) {
-  const film = ADS.find((a) => a.id === filmId);
-  if (!film) return;
+function openFilmInScreeningRoom(adId) {
+  const ad = ADS.find((a) => a.id === adId);
+  if (!ad) return;
   activeWorldFilter = 'all';
-  activeAdId = film.id;
-  activeBeatIdx = -1;
-  renderAdScreeningRoom(false);
+  activeAdId = ad.id;
+  renderAdReel(false);
   const section = document.getElementById('screening-room');
   if (section) {
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1307,11 +702,11 @@ function initAdControls() {
     });
   }
   ['play', 'pause', 'timeupdate', 'ended', 'loadedmetadata', 'seeked'].forEach((evt) => {
-    video.addEventListener(evt, syncVideoUi);
+    video.addEventListener(evt, syncReelVideoUi);
   });
 }
 
-// ---- 4. Chapter 05: Expanded Unit Economics Calculator ----
+// ---- 3. Chapter 05: Expanded Unit Economics Calculator ----
 const ECON_PRESETS = [
   { id: 'one', label: 'Family of One (1)', sub: '1 Full seat', full: 1, light: 0, ops: false },
   { id: 'partners', label: 'Partners (2)', sub: '2 Full seats', full: 2, light: 0, ops: false },
@@ -1360,10 +755,6 @@ function computeEconomics(full, light, ops, includeHw, usageMult) {
     opsRev,
     totalRev,
     perMember,
-    llmCogs,
-    browserCogs,
-    voiceCogs,
-    monitorCogs,
     directInfra,
     stripeCogs,
     hwCogs,
@@ -1517,7 +908,6 @@ function initEconControls() {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { fn(); renderEconModeler(); });
   };
-  // Uncapped seat scaling (practical UI range 1–50 / 0–50; no artificial 10/6 household ceiling)
   bind('full-dec', () => { econState.full = Math.max(1, econState.full - 1); });
   bind('full-inc', () => { econState.full = Math.min(50, econState.full + 1); });
   bind('light-dec', () => { econState.light = Math.max(0, econState.light - 1); });
@@ -1535,7 +925,7 @@ function initEconControls() {
   renderEconModeler();
 }
 
-// ---- 5. Living Expressive Tab Family Icons (Dynamic Instance Registry) ----
+// ---- 4. Living Expressive Tab Family Icons (Dynamic Instance Registry) ----
 const TAB_EYE_SPECS = {
   classic: { eyes: [[0.3787, 0.4805], [0.6142, 0.4803]], r: 0.0491, maxGaze: 0.42 },
   founder: { eyes: [[0.3631, 0.4735], [0.6244, 0.4741]], r: 0.0544, maxGaze: 0.26 },
@@ -1676,7 +1066,6 @@ function initLivingTabs() {
   }
 
   function registerButtons() {
-    // Prune detached instances from dynamic re-renders
     for (let i = instances.length - 1; i >= 0; i--) {
       if (!document.body.contains(instances[i].btn)) {
         instances.splice(i, 1);
@@ -1925,8 +1314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLivingTabs();
   initStripAdVideo();
   renderFamilies();
-  renderPersonaExhibit();
-  renderAdScreeningRoom(false);
+  renderAdReel(false);
   initAdControls();
   initEconControls();
   bindFilmJumpButtons(document);
