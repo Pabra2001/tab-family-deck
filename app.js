@@ -157,12 +157,13 @@ const FAMILIES = [
     tab: 'Family of One',
     title: 'Family of One',
     meta: 'Independence · 30% of U.S. households',
-    desc: 'Living alone is the natural starting point for Tab Family. One person still balances executive travel, recurring finances, culture, and spontaneous nights out—and Tab adapts to every part of their life.',
+    desc: 'Independence starts here. Living alone is the natural starting point for Tab Family—one person still balances executive travel, recurring finances, culture, and spontaneous nights out, and Tab carries the operational weight without slowing you down.',
     archetypes: [
       {
         id: 'exec-solo',
         name: 'The Executive',
         proposition: 'Independence',
+        propositionLine: 'Tab protects your autonomy so solo life stays effortless even when travel or logistics go sideways.',
         tabKey: 'ad-lost-luggage',
         tabImg: './assets/cast/ad-lost-luggage.png',
         summary: 'High-stakes client travel where a missed connection or lost bag cannot derail a morning keynote.',
@@ -178,12 +179,13 @@ const FAMILIES = [
     tab: 'Partners',
     title: 'Partners',
     meta: 'Intimacy · 2 members · Shared home & calendar',
-    desc: 'Tab protects the time two people have for each other—understanding both partners’ schedules, saved wishlists, pets, and favorite tables without either person playing planner.',
+    desc: 'Intimacy needs protected time. Two demanding lives share a home, a calendar, and the plans between them—each partner keeps their own private Tab while coordinating getaways, pets, dinners, and milestones together.',
     archetypes: [
       {
         id: 'co-conspirators',
         name: 'The Co-Conspirators',
         proposition: 'Intimacy',
+        propositionLine: 'Tab protects the time two people have for each other.',
         proactive: true,
         tabKey: 'ad-hudson-weekend',
         tabImg: './assets/cast/ad-hudson-weekend.png?v=20261207a',
@@ -200,12 +202,13 @@ const FAMILIES = [
     tab: 'Chosen Family',
     title: 'Chosen Family',
     meta: 'Collective responsibility · 4 members · Shared house',
-    desc: 'Tab distributes responsibility across four roommates without burdening one person as the house manager—each housemate messages Tab directly while the whole house stays synced.',
+    desc: 'Collective responsibility without an unpaid house manager. Friends and housemates share a roof, utilities, and supplies—each roommate messages Tab directly while the whole house stays synced.',
     archetypes: [
       {
         id: 'house-producers',
         name: 'The House Producers',
         proposition: 'Collective responsibility',
+        propositionLine: 'Tab distributes responsibility without burdening one person.',
         tabKey: 'ad-house-bills',
         tabImg: './assets/cast/ad-house-bills.png?v=20261207a',
         summary: 'Four roommates. Nobody’s the house manager—Kai, Alex, and Jordan each ping Tab and the whole brownstone runs itself.',
@@ -221,12 +224,13 @@ const FAMILIES = [
     tab: 'Long-Distance',
     title: 'Long-Distance Circle',
     meta: 'Connection · 2+ homes · Across time zones & borders',
-    desc: 'Tab helps people show up for each other despite geographical distance—watching local dates across time zones and coordinating real local services wherever family lives.',
+    desc: 'Connection shouldn’t depend on a shared zip code. Siblings, parents, and loved ones stay present across borders and time zones—coordinating real local services and calls wherever family lives.',
     archetypes: [
       {
         id: 'long-distance-connector',
         name: 'The Long-Distance Connector',
         proposition: 'Connection',
+        propositionLine: 'Tab helps people show up for each other despite geographical distance.',
         proactive: true,
         tabKey: 'ad-lagos-birthday',
         tabImg: './assets/cast/ad-lagos-birthday.png?v=20261207a',
@@ -243,12 +247,13 @@ const FAMILIES = [
     tab: 'Multigenerational',
     title: 'Multigenerational Circle',
     meta: 'Care · 3 generations · Zero-app coordination',
-    desc: 'Tab accommodates different generations without requiring everyone to use technology in the same way—Nana simply speaks to Tab on a phone call while her authorized relatives receive live updates.',
+    desc: 'Care across generations without forcing everyone onto the same apps. Older relatives speak to Tab through a simple phone call while authorized family members receive structured updates automatically.',
     archetypes: [
       {
         id: 'care-coordinator',
         name: 'The Family Care Coordinator',
         proposition: 'Care',
+        propositionLine: 'Tab accommodates different generations without requiring everyone to use technology in the same way.',
         tabKey: 'ad-nana-care',
         tabImg: './assets/cast/ad-nana-care.png?v=20261207a',
         summary: 'Her independence. Everyone’s peace of mind—Nana calls Tab directly by voice while Elena, Sarah, and David stay effortlessly updated.',
@@ -264,12 +269,13 @@ const FAMILIES = [
     tab: 'Founder Household',
     title: 'Founder Household',
     meta: 'Work-life balance · Work + home + kids',
-    desc: 'Tab understands where professional and personal responsibilities intersect—catching morning collisions early so neither the investor room nor the kids’ morning falls apart.',
+    desc: 'Work-life balance when both collide at 7 AM. Households juggling high-stakes careers, school closures, and partners in motion keep work private while household coordination adapts in real time.',
     archetypes: [
       {
         id: 'pitch-deck-parent',
         name: 'The Pitch-Deck Parent',
         proposition: 'Work-life balance',
+        propositionLine: 'Tab understands where professional and personal responsibilities intersect.',
         proactive: true,
         tabKey: 'ad-snow-day',
         tabImg: './assets/cast/ad-snow-day.png?v=20261207a',
@@ -429,6 +435,11 @@ function renderFamilies() {
         </div>
 
         <dl class="evidence-notes arch-evidence">
+          ${arch.propositionLine ? `
+          <div>
+            <dt>Human proposition</dt>
+            <dd><strong>${arch.proposition}</strong> — ${arch.propositionLine}</dd>
+          </div>` : ''}
           <div>
             <dt>What Tab handles</dt>
             <dd>${arch.coordinates}</dd>
