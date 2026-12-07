@@ -106,8 +106,8 @@ const ADS = [
     title: 'Nana’s Thursday',
     trigger: 'Voice call',
     apps: 'Phone Call · Zocdoc · CVS Pharmacy · Uber Reserve · Family Calendar',
-    video: './assets/videos/nana-thursday-phone-care-preview.mp4?v=20261207c',
-    poster: './assets/videos/nana-thursday-phone-care-poster.jpg?v=20261207c'
+    video: './assets/videos/nana-thursday-phone-care-preview.mp4?v=20261207d',
+    poster: './assets/videos/nana-thursday-phone-care-poster.jpg?v=20261207d'
   },
   {
     id: 'family-plan-rate-audit',
@@ -259,8 +259,8 @@ const FAMILIES = [
         tabImg: './assets/cast/ad-nana-care.png?v=20261207c',
         summary: 'Her independence. Everyone’s peace of mind—Nana calls Tab directly by voice while Elena, David, and the shared family calendar stay effortlessly updated.',
         coordinates: 'Direct voice phone call with Nana Ruth, Zocdoc Dr. Priya Patel Thu 2:00 PM check-in, CVS doorstep prescription delivery, Uber Reserve Black Sedan with Marcus, and authorized family calendar sync.',
-        msgTab: 'Nana just called me about her Thursday checkup. Want me to confirm Dr. Patel, refill CVS, book her Uber, and update the family?',
-        msgUser: 'Yes please, keep David and me posted.',
+        msgTab: 'Nana just rang me about Thursday. She wants Dr. Patel, her CVS refill, and Marcus driving. Sort it and loop David in?',
+        msgUser: 'Yes please, keep David and me posted!',
         adId: 'nana-thursday-phone-care'
       }
     ]
