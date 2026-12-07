@@ -46,12 +46,12 @@ const ADS = [
     poster: './assets/videos/studio-brand-handoff-poster.jpg'
   },
   {
-    id: 'hudson-anniversary-weekend',
-    title: 'Hudson Anniversary Weekend',
-    trigger: 'Reactive',
-    apps: 'Airbnb · Rover · Resy · Apple Calendar',
-    video: './assets/videos/hudson-anniversary-weekend-preview.mp4',
-    poster: './assets/videos/hudson-anniversary-weekend-poster.jpg'
+    id: 'hudson-co-conspirators',
+    title: 'The Anniversary Weekend',
+    trigger: 'Proactive',
+    apps: 'Airbnb · Rover · Resy · Shared Apple Calendar',
+    video: './assets/videos/hudson-co-conspirators-preview.mp4',
+    poster: './assets/videos/hudson-co-conspirators-poster.jpg'
   },
   {
     id: 'sunday-vinyl-pasta-night',
@@ -62,12 +62,12 @@ const ADS = [
     poster: './assets/videos/sunday-vinyl-pasta-night-poster.jpg'
   },
   {
-    id: 'house-bills-wifi-reset',
-    title: 'House Bills & Fiber Reset',
-    trigger: 'Reactive',
-    apps: 'Splitwise · Xfinity · Con Edison · Apple Pay',
-    video: './assets/videos/house-bills-wifi-reset-preview.mp4',
-    poster: './assets/videos/house-bills-wifi-reset-poster.jpg'
+    id: 'house-that-runs-itself',
+    title: 'The House That Runs Itself',
+    trigger: 'Shared',
+    apps: 'Xfinity · Con Edison · Splitwise · Instacart · Messages',
+    video: './assets/videos/house-that-runs-itself-preview.mp4',
+    poster: './assets/videos/house-that-runs-itself-poster.jpg'
   },
   {
     id: 'kyoto-trip-plan',
@@ -86,12 +86,12 @@ const ADS = [
     poster: './assets/videos/cross-country-birthday-box-poster.jpg'
   },
   {
-    id: 'chicago-trip-closeout',
-    title: 'Chicago Trip Closeout',
-    trigger: 'Reactive',
-    apps: 'Expensify · Microsoft Excel · Ramp · Gmail',
-    video: './assets/videos/11-chicago-trip-closeout-preview.mp4',
-    poster: './assets/videos/11-chicago-trip-closeout-poster.jpg'
+    id: 'lagos-birthday-across-borders',
+    title: 'A Birthday Across Borders',
+    trigger: 'Proactive',
+    apps: 'Lagos Florist · Ikoyi Patisserie · Wise · WhatsApp Video',
+    video: './assets/videos/lagos-birthday-across-borders-preview.mp4',
+    poster: './assets/videos/lagos-birthday-across-borders-poster.jpg'
   },
   {
     id: 'big-sur-coast-roadtrip',
@@ -102,12 +102,12 @@ const ADS = [
     poster: './assets/videos/big-sur-coast-roadtrip-poster.jpg'
   },
   {
-    id: 'nana-thursday-care-sync',
-    title: 'Nana’s Thursday Care & Ride',
-    trigger: 'Reactive',
-    apps: 'CVS Pharmacy · Zocdoc · Uber Reserve · Apple Calendar',
-    video: './assets/videos/nana-thursday-care-sync-preview.mp4',
-    poster: './assets/videos/nana-thursday-care-sync-poster.jpg'
+    id: 'nana-thursday-phone-care',
+    title: 'Nana’s Thursday',
+    trigger: 'Voice call',
+    apps: 'Phone Call · CVS Pharmacy · Zocdoc · Uber Reserve · Shared Calendar',
+    video: './assets/videos/nana-thursday-phone-care-preview.mp4',
+    poster: './assets/videos/nana-thursday-phone-care-poster.jpg'
   },
   {
     id: 'family-plan-rate-audit',
@@ -126,12 +126,12 @@ const ADS = [
     poster: './assets/videos/three-gen-sunday-brunch-poster.jpg'
   },
   {
-    id: 'snow-day-morning-pivot',
-    title: 'Snow Day Morning Pivot',
-    trigger: 'Reactive',
-    apps: 'Zoom · Nest · DoorDash · iMessage',
-    video: './assets/videos/snow-day-morning-pivot-preview.mp4',
-    poster: './assets/videos/snow-day-morning-pivot-poster.jpg'
+    id: 'snow-day-collision',
+    title: 'The Snow Day Collision',
+    trigger: 'Proactive',
+    apps: 'Brightwheel · Care.com · Zoom · DoorDash · iMessage',
+    video: './assets/videos/snow-day-collision-preview.mp4',
+    poster: './assets/videos/snow-day-collision-poster.jpg'
   },
   {
     id: 'maya-new-hire',
@@ -156,12 +156,13 @@ const FAMILIES = [
     id: 'solo-exec',
     tab: 'Family of One',
     title: 'Family of One',
-    meta: '30% of U.S. households · Solo operating unit',
+    meta: 'Independence · 30% of U.S. households',
     desc: 'Living alone is the natural starting point for Tab Family. One person still balances executive travel, recurring finances, culture, and spontaneous nights out—and Tab adapts to every part of their life.',
     archetypes: [
       {
         id: 'exec-solo',
         name: 'The Executive',
+        proposition: 'Independence',
         tabKey: 'ad-lost-luggage',
         tabImg: './assets/cast/ad-lost-luggage.png',
         summary: 'High-stakes client travel where a missed connection or lost bag cannot derail a morning keynote.',
@@ -176,19 +177,21 @@ const FAMILIES = [
     id: 'partners',
     tab: 'Partners',
     title: 'Partners',
-    meta: '2 members · Shared home & calendar',
-    desc: 'Two demanding lives sharing a home, a calendar, and the plans between them. Each partner keeps their own private Tab while coordinating getaways, pets, dinners, and milestones together.',
+    meta: 'Intimacy · 2 members · Shared home & calendar',
+    desc: 'Tab protects the time two people have for each other—understanding both partners’ schedules, saved wishlists, pets, and favorite tables without either person playing planner.',
     archetypes: [
       {
-        id: 'weekend-partners',
-        name: 'The Weekend Partners',
+        id: 'co-conspirators',
+        name: 'The Co-Conspirators',
+        proposition: 'Intimacy',
+        proactive: true,
         tabKey: 'ad-hudson-weekend',
-        tabImg: './assets/cast/ad-hudson-weekend.png',
-        summary: 'Turning a busy week into a Friday anniversary getaway without forgetting the dog sitter or dinner.',
-        coordinates: 'Hudson Valley Airbnb glass cabin, verified Rover sitter for Barnaby, Friday 8 PM Via Carota on Resy, and shared Apple Calendar.',
-        msgUser: 'Our anniversary is Friday! Book the Hudson cabin, lock Barnaby’s sitter, grab dinner, and sync calendar.',
-        msgTab: 'Locking Hudson and Barnaby’s weekend—cabin booked, Clara confirmed on Rover, Via Carota at 8 PM, calendar synced.',
-        adId: 'hudson-anniversary-weekend'
+        tabImg: './assets/cast/ad-hudson-weekend.png?v=20261207a',
+        summary: 'Two busy lives. One weekend together—Tab spots an open Friday afternoon across both calendars and locks the saved getaway.',
+        coordinates: 'Saved Hudson Valley glass cabin on Airbnb, trusted Rover sitter Clara for Barnaby, Friday 8:00 PM corner booth on Resy, and both calendars synced.',
+        msgTab: 'You both have Friday afternoon free. Should I finally book that cabin you’ve been saving?',
+        msgUser: 'Yes! Book the cabin, Barnaby’s sitter, dinner, and sync both calendars.',
+        adId: 'hudson-co-conspirators'
       }
     ]
   },
@@ -196,19 +199,20 @@ const FAMILIES = [
     id: 'chosen',
     tab: 'Chosen Family',
     title: 'Chosen Family',
-    meta: '4 members · Shared house & creative circle',
-    desc: 'Family is formed through the people you choose to share life with. Friends and housemates share hosting, recurring household bills, and group trips without anyone playing bill collector.',
+    meta: 'Collective responsibility · 4 members · Shared house',
+    desc: 'Tab distributes responsibility across four roommates without burdening one person as the house manager—each housemate messages Tab directly while the whole house stays synced.',
     archetypes: [
       {
-        id: 'house-bills',
-        name: 'The Shared-Bills Anchor',
+        id: 'house-producers',
+        name: 'The House Producers',
+        proposition: 'Collective responsibility',
         tabKey: 'ad-house-bills',
-        tabImg: './assets/cast/ad-house-bills.png',
-        summary: 'Keeping shared fiber Wi-Fi, electric autopay, and 4-way house splits spotless without anyone chasing Venmo.',
-        coordinates: 'Splitwise 4-way house ledger ($448 → $112 each), Xfinity fiber rate dropped $95 → $55/mo, Con Edison AutoPay, and Apple Pay splits.',
-        msgUser: 'Monthly house bills hit! Split utilities 4 ways, lock our fiber rate, and send Apple Pay requests.',
-        msgTab: 'Splitting bills and locking fiber—Splitwise posted, Xfinity locked at $55/mo, Con Edison verified, and 3 Apple Pay requests sent.',
-        adId: 'house-bills-wifi-reset'
+        tabImg: './assets/cast/ad-house-bills.png?v=20261207a',
+        summary: 'Four roommates. Nobody’s the house manager—Kai, Alex, and Jordan each ping Tab and the whole brownstone runs itself.',
+        coordinates: 'Xfinity fiber reset + $40 credit, Con Edison & utilities split 4 ways on Splitwise ($112 each), Instacart house restock at 6:15 PM, and shared house thread update.',
+        msgUser: 'Kai: Wi-Fi’s down again · Alex: Did Con Ed hit? · Jordan: Out of paper towels & dish soap.',
+        msgTab: 'On it—fiber restored (+$40 credit), utilities split $112 each on Splitwise, Instacart drops at 6:15 PM, house thread synced.',
+        adId: 'house-that-runs-itself'
       }
     ]
   },
@@ -216,19 +220,21 @@ const FAMILIES = [
     id: 'blended',
     tab: 'Long-Distance',
     title: 'Long-Distance Circle',
-    meta: '2+ homes · Cross-city & international ties',
-    desc: 'You do not need to share a roof to operate as a Tab Family. Siblings, remote partners, and traveling friends stay synced across flights, birthdays, and weekend reunions.',
+    meta: 'Connection · 2+ homes · Across time zones & borders',
+    desc: 'Tab helps people show up for each other despite geographical distance—watching local dates across time zones and coordinating real local services wherever family lives.',
     archetypes: [
       {
-        id: 'frequent-traveler',
-        name: 'The Frequent Traveler',
-        tabKey: 'ad-chicago-closeout',
-        tabImg: './assets/cast/ad-chicago-closeout.png',
-        summary: 'Landing from client cities and closing out receipts, budgets, and corporate card holds cleanly.',
-        coordinates: 'Expensify OCR scan ($964.40), Excel budget reconciliation, $435 Ramp hold release, and Gmail closeout to Finance.',
-        msgUser: 'Back from Chicago. Scan my receipts, match the budget, submit Expensify, and clear corporate card holds!',
-        msgTab: 'Books closed—$964.40 Expensify report #408 submitted, budget matched, $435 Ramp holds cleared, Finance emailed.',
-        adId: 'chicago-trip-closeout'
+        id: 'long-distance-connector',
+        name: 'The Long-Distance Connector',
+        proposition: 'Connection',
+        proactive: true,
+        tabKey: 'ad-lagos-birthday',
+        tabImg: './assets/cast/ad-lagos-birthday.png?v=20261207a',
+        summary: 'Miles apart. Still together—Tab catches Mum’s birthday in Lagos and coordinates local flowers, cake, payment, and the family call.',
+        coordinates: 'Victoria Island Blooms same-day bouquet, Ikoyi Patisserie birthday cake at 5:00 PM WAT, Wise NGN→USD approval ($118), and 3-time-zone WhatsApp family video call.',
+        msgTab: 'It’s already Mum’s birthday in Lagos. Your sister’s available at noon. Want me to organize something?',
+        msgUser: 'Yes! Send flowers and her cake in Lagos, approve the payment, and set up the family WhatsApp call.',
+        adId: 'lagos-birthday-across-borders'
       }
     ]
   },
@@ -236,19 +242,20 @@ const FAMILIES = [
     id: 'multigen',
     tab: 'Multigenerational',
     title: 'Multigenerational Circle',
-    meta: '3 generations · Zero-app coordination',
-    desc: 'Different generations experience Tab at the exact complexity that fits their life—simple voice or text for older relatives, full multi-app orchestration for the family members coordinating around them.',
+    meta: 'Care · 3 generations · Zero-app coordination',
+    desc: 'Tab accommodates different generations without requiring everyone to use technology in the same way—Nana simply speaks to Tab on a phone call while her authorized relatives receive live updates.',
     archetypes: [
       {
         id: 'care-coordinator',
-        name: 'The Family Coordinator',
+        name: 'The Family Care Coordinator',
+        proposition: 'Care',
         tabKey: 'ad-nana-care',
-        tabImg: './assets/cast/ad-nana-care.png',
-        summary: 'Keeping prescriptions, specialist appointments, and trusted rides synced across three working relatives.',
-        coordinates: 'CVS $0 copay 10 AM delivery, Zocdoc shift for Dr. Patel to Thu 11:30 AM, Uber Reserve Black with Driver Marcus, and Apple Calendar sync.',
-        msgUser: 'Keep tabs on Nana’s meds, move Dr. Patel to Thursday, book her black car, and sync family calendar.',
-        msgTab: 'Setting Nana’s meds and Thursday ride—CVS confirmed, Dr. Patel moved to Thu 11:30 AM, Marcus locked on Uber Black, family synced.',
-        adId: 'nana-thursday-care-sync'
+        tabImg: './assets/cast/ad-nana-care.png?v=20261207a',
+        summary: 'Her independence. Everyone’s peace of mind—Nana calls Tab directly by voice while Elena, Sarah, and David stay effortlessly updated.',
+        coordinates: 'Direct voice phone call with Nana, CVS $0 copay 10:00 AM refill drop, Zocdoc move for Dr. Patel to Thu 11:30 AM, Uber Reserve Black SUV with Marcus, and shared family calendar.',
+        msgUser: 'Nana (phone call): “Hi Tab, can you move Dr. Patel to Thursday, refill my prescription, and book Marcus to drive me?”',
+        msgTab: 'All set, Nana—CVS drops at 10 AM, Dr. Patel moved to Thu 11:30 AM, Marcus booked at 11:05 AM, and Elena, Sarah & David updated.',
+        adId: 'nana-thursday-phone-care'
       }
     ]
   },
@@ -256,19 +263,21 @@ const FAMILIES = [
     id: 'founder-kids',
     tab: 'Founder Household',
     title: 'Founder Household',
-    meta: 'Work + home + kids · High daily overlap',
-    desc: 'One vivid slice of Tab Family—not the whole definition. Households juggling school closures, company hiring, and retail operations keep work private while household coordination runs smoothly.',
+    meta: 'Work-life balance · Work + home + kids',
+    desc: 'Tab understands where professional and personal responsibilities intersect—catching morning collisions early so neither the investor room nor the kids’ morning falls apart.',
     archetypes: [
       {
-        id: 'hiring-founder',
-        name: 'The Hiring Founder',
-        tabKey: 'ad-maya-hire',
-        tabImg: './assets/cast/ad-maya-hire.png',
-        summary: 'Getting a new engineer completely set up for day one without losing an afternoon to admin.',
-        coordinates: 'DocuSign offer execution, Rippling Space Black MacBook Pro 14" with Zero-Touch MDM, GitHub repos, and Slack welcome.',
-        msgUser: 'Maya accepted our offer! Send her DocuSign contract, ship her MacBook, open GitHub, and welcome her!',
-        msgTab: 'Day one ready—DocuSign executed, MacBook Pro MDM armed & shipped, 3 GitHub repos active, Slack welcome live.',
-        adId: 'maya-new-hire'
+        id: 'pitch-deck-parent',
+        name: 'The Pitch-Deck Parent',
+        proposition: 'Work-life balance',
+        proactive: true,
+        tabKey: 'ad-snow-day',
+        tabImg: './assets/cast/ad-snow-day.png?v=20261207a',
+        summary: 'The world changed. Your day didn’t have to fall apart—Tab coordinates backup care, Zoom pitch prep, breakfast, and both parents at once.',
+        coordinates: 'Brightwheel snow-day alert, vetted Care.com sitter Hannah (8:30 AM–1 PM), 9:00 AM Series A Zoom shift with deck preloaded, DoorDash pancakes & cocoa, and iMessage sync with Maya.',
+        msgTab: 'School’s closed. You have an investor call at 9, and Maya is already on her way to the office.',
+        msgUser: 'Save my morning—book backup care, shift my 9 AM to Zoom, order breakfast, and update Maya.',
+        adId: 'snow-day-collision'
       }
     ]
   }
@@ -305,7 +314,8 @@ const OUTFIT_GALLERY = [
   { key: 'ad-maya-hire', img: './assets/cast/ad-maya-hire.png', who: 'Kenji · Seed-stage founder', voice: '“She signed!! Let’s actually look like a real company by Monday—laptop’s already on a truck.”' },
   { key: 'ad-coat-popup', img: './assets/cast/ad-coat-popup.png', who: 'Noemi · Independent coat label', voice: '“Milan customs is being dramatic again. Don’t panic—I already raided SoHo stock and found us a backup mill.”' },
   { key: 'ad-malibu-surf', img: './assets/cast/ad-malibu-surf.png', who: 'Kai · Dawn patrol before work', voice: '“Clean four-foot sets at Surfrider and zero wind. Tell your 9 AM you’re ‘in transit.’”' },
-  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Guy buying your 35mm lens actually shoots Portra and didn’t lowball you. Miracle. Ship it before he ghosts.”' }
+  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Guy buying your 35mm lens actually shoots Portra and didn’t lowball you. Miracle. Ship it before he ghosts.”' },
+  { key: 'ad-lagos-birthday', img: './assets/cast/ad-lagos-birthday.png?v=20261207a', who: 'Tobi · NYC to Lagos', voice: '“It’s already Mum’s birthday in Lagos—flowers and cake are locked and your sister’s free at noon.”' }
 ];
 
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
@@ -412,7 +422,7 @@ function renderFamilies() {
             <img src="${arch.tabImg}" alt="${arch.name} Tab">
           </button>
           <div>
-            <span class="sub-kicker">Personalized Tab · ${ad.title}</span>
+            <span class="sub-kicker">${arch.proposition ? `${arch.proposition} · ` : ''}${ad.title}</span>
             <h4>${arch.name}</h4>
             <p>${arch.summary}</p>
           </div>
@@ -430,8 +440,13 @@ function renderFamilies() {
         </dl>
 
         <div class="family-thread">
-          <div class="imsg-blue">${arch.msgUser}</div>
-          <div class="imsg-gray">${arch.msgTab}</div>
+          ${arch.proactive ? `
+            <div class="imsg-gray">${arch.msgTab}</div>
+            <div class="imsg-blue">${arch.msgUser}</div>
+          ` : `
+            <div class="imsg-blue">${arch.msgUser}</div>
+            <div class="imsg-gray">${arch.msgTab}</div>
+          `}
         </div>
       </div>
 
@@ -847,20 +862,21 @@ const TAB_EYE_SPECS = {
   'ad-ceramic-mug':       { eyes: [[0.4108, 0.4810], [0.5822, 0.4810]], r: 0.0325, maxGaze: 0.38 },
   'ad-kyoto-trip':        { eyes: [[0.4104, 0.4806], [0.5816, 0.4805]], r: 0.0344, maxGaze: 0.38 },
   'ad-chicago-closeout':  { eyes: [[0.4102, 0.4775], [0.5811, 0.4775]], r: 0.0345, maxGaze: 0.38 },
-  'ad-snow-day':          { eyes: [[0.4102, 0.4785], [0.5820, 0.4785]], r: 0.0352, maxGaze: 0.38 },
+  'ad-snow-day':          { eyes: [[0.4004, 0.5752], [0.5918, 0.5762]], r: 0.0388, maxGaze: 0.36 },
   'ad-maya-hire':         { eyes: [[0.4102, 0.4862], [0.5837, 0.4862]], r: 0.0329, maxGaze: 0.38 },
   'ad-coat-popup':        { eyes: [[0.4092, 0.4775], [0.5811, 0.4775]], r: 0.0342, maxGaze: 0.38 },
   'ad-studio-handoff':    { eyes: [[0.4102, 0.4805], [0.5820, 0.4805]], r: 0.0335, maxGaze: 0.30 },
-  'ad-hudson-weekend':    { eyes: [[0.4102, 0.4834], [0.5811, 0.4834]], r: 0.0345, maxGaze: 0.38 },
+  'ad-hudson-weekend':    { eyes: [[0.4102, 0.4795], [0.5820, 0.4795]], r: 0.0347, maxGaze: 0.38 },
   'ad-sunday-vinyl':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4795]], r: 0.0347, maxGaze: 0.38 },
-  'ad-house-bills':       { eyes: [[0.4117, 0.4840], [0.5824, 0.4839]], r: 0.0324, maxGaze: 0.30 },
+  'ad-house-bills':       { eyes: [[0.4102, 0.4805], [0.5820, 0.4805]], r: 0.0352, maxGaze: 0.30 },
   'ad-birthday-box':      { eyes: [[0.4107, 0.4839], [0.5843, 0.4852]], r: 0.0325, maxGaze: 0.38 },
   'ad-big-sur':           { eyes: [[0.4108, 0.4811], [0.5821, 0.4811]], r: 0.0325, maxGaze: 0.38 },
-  'ad-nana-care':         { eyes: [[0.4112, 0.4836], [0.5825, 0.4836]], r: 0.0325, maxGaze: 0.30 },
+  'ad-nana-care':         { eyes: [[0.4102, 0.4775], [0.5811, 0.4775]], r: 0.0345, maxGaze: 0.30 },
   'ad-family-audit':      { eyes: [[0.4102, 0.4795], [0.5820, 0.4805]], r: 0.0349, maxGaze: 0.38 },
   'ad-sunday-brunch':     { eyes: [[0.4124, 0.4860], [0.5823, 0.4843]], r: 0.0327, maxGaze: 0.38 },
   'ad-malibu-surf':       { eyes: [[0.4105, 0.4802], [0.5819, 0.4807]], r: 0.0352, maxGaze: 0.38 },
-  'ad-camera-gear':       { eyes: [[0.4105, 0.4810], [0.5819, 0.4805]], r: 0.0352, maxGaze: 0.38 }
+  'ad-camera-gear':       { eyes: [[0.4105, 0.4810], [0.5819, 0.4805]], r: 0.0352, maxGaze: 0.38 },
+  'ad-lagos-birthday':    { eyes: [[0.4102, 0.4795], [0.5820, 0.4805]], r: 0.0349, maxGaze: 0.38 }
 };
 
 let livingEngine = null;
