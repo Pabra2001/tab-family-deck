@@ -321,8 +321,7 @@ const OUTFIT_GALLERY = [
   { key: 'ad-maya-hire', img: './assets/cast/ad-maya-hire.png', who: 'Kenji · Seed-stage founder', voice: '“She signed!! Let’s actually look like a real company by Monday—laptop’s already on a truck.”' },
   { key: 'ad-coat-popup', img: './assets/cast/ad-coat-popup.png', who: 'Noemi · Independent coat label', voice: '“Milan customs is being dramatic again. Don’t panic—I already raided SoHo stock and found us a backup mill.”' },
   { key: 'ad-malibu-surf', img: './assets/cast/ad-malibu-surf.png', who: 'Kai · Dawn patrol before work', voice: '“Clean four-foot sets at Surfrider and zero wind. Tell your 9 AM you’re ‘in transit.’”' },
-  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Guy buying your 35mm lens actually shoots Portra and didn’t lowball you. Miracle. Ship it before he ghosts.”' },
-  { key: 'ad-lagos-birthday', img: './assets/cast/ad-lagos-birthday.png?v=20261207a', who: 'Tobi · NYC to Lagos', voice: '“It’s already Mum’s birthday in Lagos—flowers and cake are locked and your sister’s free at noon.”' }
+  { key: 'ad-camera-gear', img: './assets/cast/ad-camera-gear.png', who: 'Tomas · Shoots 35mm on weekends', voice: '“Guy buying your 35mm lens actually shoots Portra and didn’t lowball you. Miracle. Ship it before he ghosts.”' }
 ];
 
 // ---- 1. Chapter 02: Family Structures + Inline Person-Paired Tab Ads ----
