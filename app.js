@@ -106,8 +106,8 @@ const ADS = [
     title: 'Nana’s Thursday',
     trigger: 'Voice call',
     apps: 'Phone Call · Zocdoc · CVS Pharmacy · Uber Reserve · Family Calendar',
-    video: './assets/videos/nana-thursday-phone-care-preview.mp4?v=20261207d',
-    poster: './assets/videos/nana-thursday-phone-care-poster.jpg?v=20261207d'
+    video: './assets/videos/nana-thursday-phone-care-preview.mp4?v=20261207e',
+    poster: './assets/videos/nana-thursday-phone-care-poster.jpg?v=20261207e'
   },
   {
     id: 'family-plan-rate-audit',
