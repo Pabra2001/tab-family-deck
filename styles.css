@@ -218,7 +218,7 @@ p + p { margin-top: 1em; }
 
 .journey {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
   border-block: 1px solid var(--ink);
 }
@@ -3360,7 +3360,7 @@ main > section {
   margin-top: 2px;
 }
 
-/* Closing Ecosystem Synthesis — Swiss Editorial 6-Plate Strip */
+/* Closing Ecosystem Synthesis — Swiss Editorial 5-Plate Strip */
 .ecosystem-closing {
   padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
 }
@@ -3369,7 +3369,7 @@ main > section {
 }
 .ecosystem-strip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.4vw, 1.25rem);
   padding-bottom: clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rule);
@@ -3582,9 +3582,9 @@ footer.mast-foot {
   .reel-player-col { align-items: center; }
   .reel-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wearables-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journey a { border-left: 0 !important; padding: 0.7rem 0.5rem; border-top: 1px solid var(--rule-light); }
-  .journey a:nth-child(-n+3) { border-top: 0; }
+  .journey a:nth-child(-n+2) { border-top: 0; }
   .metrics-grid { grid-template-columns: 1fr; }
   .player-col { align-items: center; }
   .film-catalog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3614,9 +3614,6 @@ footer.mast-foot {
   .cd-branch-lines::after, .cd-merge-lines::before, .ra-connectors-top::after, .ra-connectors-dashed::before { display: none; }
   .ra-connectors-dashed span { display: none; }
   .opening-world { aspect-ratio: 15 / 11; }
-  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey a:nth-child(-n+3) { border-top: 1px solid var(--rule-light); }
-  .journey a:nth-child(-n+2) { border-top: 0; }
   .stage-tabs {
     grid-auto-flow: unset;
     grid-template-columns: repeat(2, minmax(0, 1fr));
